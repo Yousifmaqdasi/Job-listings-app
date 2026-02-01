@@ -50,7 +50,7 @@ export const jobs = [
       role: "Frontend",
       level: "Junior",
       postedAt: "5d ago",
-      contract: "Contract",
+      contract: "Part Time",
       location: "USA Only",
       languages: ["CSS", "JavaScript"],
       tools: []

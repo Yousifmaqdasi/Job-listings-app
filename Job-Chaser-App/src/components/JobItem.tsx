@@ -23,14 +23,14 @@ const JobItem = ({job}: JobProps) => {
 
 
             <ul className="job-items-ul">
-                <li><span className="job-info-span">Job Position:</span> {job.position}</li>
-                <li><span className="job-info-span">Job Role:</span>{job.role}</li>
-                <li><span className="job-info-span"></span>{job.postedAt}</li>
-                <li><span className="job-info-span"></span>{job.contract}</li>
-                <li><span className="job-info-span"></span>{job.languages}</li>
-                <li><span className="job-info-span"></span>{job.level}</li>
-                <li><span className="job-info-span"></span>{job.location}</li>
-                <li><span className="job-info-span"></span>{job.tools}</li>
+                <li><span className="job-info-span">Position: </span>{job.position}</li>
+                <li><span className="job-info-span">Role: </span>{job.role}</li>
+                <li><span className="job-info-span">Posted At: </span>{job.postedAt}</li>
+                <li><span className="job-info-span">Contract: </span>{job.contract}</li>
+                <li><span className="job-info-span">Languages: </span>{job.languages.join(", ")}</li>
+                <li><span className="job-info-span">Level:</span> {job.level}</li>
+                <li><span className="job-info-span">Location: </span> {job.location}</li>
+                {job.tools.length !== 0 && <li><span className="job-info-span">Tools: </span> {job.tools.join(", ")}</li>}
             </ul>
 
 
