@@ -3,21 +3,21 @@
 
 
 import JobItem from "./JobItem";
-import type { Job } from "../types";
+import type { Job } from "../types/jobType";
 
 
 type JobListProps = {
-    jobs: Job[]
+  jobs: Job[]
 }
 
 const JobList = ({jobs}: JobListProps) => {
   return (
 
     <>
-        {!jobs ? <p>No Jobs Available</p> : 
+        {jobs.length === 0 ? <p>No Jobs Available</p> : 
 
         <div className="card-container">
-            {jobs.map(job => (<JobItem key={job.id} job={job}/>))}
+          {jobs.map(job => (<JobItem key={job.id} job={job}/>))}
         </div>
         }
     </>

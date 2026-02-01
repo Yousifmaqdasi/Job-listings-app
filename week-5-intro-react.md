@@ -1,4 +1,4 @@
-# Vecka 5 – React-grunder 
+<!-- # Vecka 5 – React-grunder 
 
 ## User stories
 - Som användare vill jag kunna se en lista av jobb.
@@ -22,10 +22,11 @@
    - Använd `map` för att skapa en lista med `JobItem`-komponenter.
    - Använd semantiska HTML-element. För styling använder antingen global CSS (vanlig), CSS moduler eller Tailwind CSS
 5. Implementera konditionell rendering:
-   - Om listan är tom ska texten "Inga jobb" visas.
+   - Om listan är tom ska texten "Inga jobb" visas. -->
 
 
 ## Teori / reflektionsfrågor
+
 Besvara kortfattat i denna fil eller i en separat `theory-week-5.md`:
 - Hur och varför uppstod React?
 - Vad är JSX?
