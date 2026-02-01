@@ -28,13 +28,43 @@
 ## Teori / reflektionsfrågor
 
 Besvara kortfattat i denna fil eller i en separat `theory-week-5.md`:
+
 - Hur och varför uppstod React?
+React skapades av facebook för att snabbare och mer effektivt kunna bygga interaktiva webbapplikationer
+
 - Vad är JSX?
+JSX är bara ett sätt att skriva HTML liknande kod i JS
+
 - Vad är en komponent i React?
+En komponent är en del av sidan. Det kan vara en knapp, formulär etc. 
+
 - Vad är props och hur används de?
+Props är datan som skickas till en komponent
+
 - Vad menas med "one-way data flow" i React? 
+One way data flow innebär att data rör sig bara åt ett håll. 
+
 - Vad är ett komponentträd? Rita ett och hur datan går genom komponenterna.
+Komponentträd är hur komponenter sitter inuti varandra. 
+
+Exempel: 
+
+App -> Container -> Button
+
+App
+   └─ Container
+      └─ Button
+
+
 - Hur kan man använda konditionell rendering i React?
+Antigen använder man ? operator eller &&
+
+Exemepl 1: {isLoggedIn && <.../>} 
+Exemepl 2: {isLoggedIn ? <.../> : "You are not logged in" }
+
 - Vad menas med en återanvändbar komponent?
+En komponent som kan återanvändas 
+
 - Vad är React Fragment (</>)?
+Om man inte vill använda en div så kan man istället använda </> fragments. Dessa syns inte i DOMen.
 
