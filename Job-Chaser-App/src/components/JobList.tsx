@@ -1,30 +1,25 @@
 
 
-type Job = {
-    id: number;
-    company: string;
-    logo: string;
-    position: string;
-    role: string;
-    level: string;
-    postedAt: string;
-    contract: string;
-    location: string;
-    languages: string[];
-    tools: string[];
-}
 
-type JobProps = {
+
+import JobItem from "./JobItem"
+import type { Job } from "../types"
+
+type JobListProps = {
     jobs: Job[]
 }
 
-
-const JobList = () => {
+const JobList = ({jobs}: JobListProps) => {
   return (
 
-    <div>
-        
-    </div>
+    <>
+        {!jobs ? <p>No Jobs Available</p> : 
+
+        <div>
+            {jobs.map(job => (<JobItem key={job.id} job={job}/>))}
+        </div>
+        }
+    </>
   )
 }
 

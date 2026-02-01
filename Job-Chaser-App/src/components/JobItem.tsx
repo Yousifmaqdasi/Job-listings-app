@@ -1,13 +1,24 @@
 
 
 
+import type { Job } from "../types"
 
-const JobItem = () => {
+
+
+type JobProps = {
+    job: Job;
+}
+
+
+const JobItem = ({job}: JobProps) => {
   return (
-    
-    <div>
-        
-    </div>
+
+    <>
+        <div>
+            {job.company}
+            {job.logo}
+        </div>
+    </>
   )
 }
 
