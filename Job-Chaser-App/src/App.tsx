@@ -1,5 +1,6 @@
 
 
+
 import "./App.css";
 import JobList from "./components/JobList";
 import JobSearchBar from "./components/JobSearchBar";
@@ -14,11 +15,23 @@ function App() {
 
   useEffect(() => {
     const fetchJobs = async () => {
-      const res = await fetch("/data/jobs.data.json");
-      const data = await res.json();
 
-      setJobs(data);
-      setLoading(false);
+      try {
+        const response = await fetch("/data/jobs.data.json");
+
+        if(!response.ok) {
+          throw new Error("Could not fetch data")
+        }
+
+        const data = await response.json();
+        
+        setJobs(data);
+        setLoading(false);
+      } 
+      
+      catch (error) {
+        console.error(error)
+      }
     };
     fetchJobs();
   }, []);
