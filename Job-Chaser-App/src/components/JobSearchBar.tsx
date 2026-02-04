@@ -2,20 +2,21 @@
 
 
 
-import { useState } from "react";
-import { jobs } from '../data/jobsData'
+const JobSearchBar = ({setSearchJob}: any) => {
+    
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setSearchJob(e.target.value);
+    }
 
-
-const JobSearchBar = () => {
-
-const [searchJob, setSearchJob] = useState();
-
-
-  return (
-    <div className="job-input">
-        <input type="text" placeholder="Enter job title or company name" />
-    </div>
-  )
+    return (
+        <> 
+            <div className="job-input">
+                <input onChange={handleInputChange} type="text" placeholder="Enter job title or company name" />
+            </div>
+        </>
+    )
 }
 
 export default JobSearchBar
+
+

@@ -46,9 +46,7 @@ const JobItem = ({job}: JobProps) => {
                 
                 {job.tools.length !== 0 && <li><span className="job-info-span">Tools: </span> {job.tools.join(", ")}</li>}
             </ul>
-
-
-
+            
         </div>
     </>
   )
