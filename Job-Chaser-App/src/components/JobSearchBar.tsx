@@ -1,8 +1,11 @@
 
 
+interface SearchBarProps {
+    setSearchJob: React.Dispatch<React.SetStateAction<string>>
+}
 
 
-const JobSearchBar = ({setSearchJob}: any) => {
+const JobSearchBar = ({setSearchJob}: SearchBarProps) => {
     
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setSearchJob(e.target.value);

@@ -4,8 +4,8 @@
 import './App.css'
 import JobList from './components/JobList'
 import JobSearchBar from './components/JobSearchBar'
-import {jobs} from './data/jobsData'
 import { useState } from 'react'
+import {jobs} from './data/jobsData'
 
 
 function App() {
