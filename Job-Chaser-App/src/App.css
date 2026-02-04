@@ -15,6 +15,13 @@ h1{
     margin: 3.5rem;
 }
 
+.main-container{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
 .job-card{
     display: flex;
     justify-content: space-around;
@@ -97,4 +104,12 @@ h1{
 
 .job-input input::placeholder{
     color: rgba(0, 0, 0, 0.5);
+}
+
+.no-jobs{
+    margin-top: 5rem;
+    font-size: 1.35rem;
+    color: #777;
+    font-weight: 600;
+    letter-spacing: 0.3px;
 }
