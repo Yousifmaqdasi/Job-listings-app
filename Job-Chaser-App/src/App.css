@@ -13,7 +13,6 @@ body{
 
 h1{
     text-align: center;
-    margin: 3.5rem;
 }
 
 .main-container{
@@ -109,7 +108,7 @@ h1{
 }
 
 .job-input input::placeholder{
-    color: white;
+    color: rgba(255, 255, 255, 0.65);
 }
 
 .no-jobs{
@@ -118,4 +117,20 @@ h1{
     color: #777;
     font-weight: 600;
     letter-spacing: 0.3px;
+}
+
+.nav-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 75%;
+    margin: 3.5rem 
+}
+
+.link-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    font-size: 1.35rem;
 }

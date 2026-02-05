@@ -4,7 +4,6 @@
 import type { Job } from "../types/jobType"
 
 
-
 type JobProps = {
     job: Job;
 }

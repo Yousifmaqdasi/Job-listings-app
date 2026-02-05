@@ -6,6 +6,7 @@ import JobList from "./components/JobList";
 import JobSearchBar from "./components/JobSearchBar";
 import { useState, useEffect } from "react";
 import type { Job } from "./types/jobType";
+import { Routes, Route, Link } from "react-router-dom";
 
 function App() {
   
@@ -43,21 +44,44 @@ function App() {
       job.company.toLowerCase().includes(searchJob.toLowerCase()),
   );
 
+
+
   return (
-
-    <div className="main-container">
-      <h1>JOB CHASER</h1>
-
-      {loading ? (
-        <p>Loading...</p>
-      ) : (
-        <>
-          <JobSearchBar setSearchJob={setSearchJob} />
-          <JobList jobs={filteredJobs} />
-        </>
-      )}
-    </div>
+  
+  <div className="main-container">
     
+    
+    
+    <nav className="nav-container">
+      <h1>JOB CHASER</h1>
+      <ul className="link-container">
+        <Link to='/jobs'>Jobs</Link>
+        <Link to='/signup'>Sign Up</Link>
+        <Link to='/signin'>Sign In</Link>
+      </ul>
+    </nav>
+    
+    <Routes>
+
+      <Route
+      path="/"
+      element={
+        loading ? (
+          <p>Loading...</p>
+        ) : (
+          <>
+            <JobSearchBar setSearchJob={setSearchJob} />
+            <JobList jobs={filteredJobs} />
+          </>
+        )
+      }
+      />
+
+
+
+    </Routes>
+  </div>
+
   );
 }
 
