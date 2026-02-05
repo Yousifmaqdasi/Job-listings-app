@@ -7,8 +7,8 @@
 
 body{
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-     background: #0f1115;
-  color: #e5e7eb;
+    background: #0f1115;
+    color: #e5e7eb;
 }
 
 h1{
@@ -132,5 +132,28 @@ h1{
     justify-content: center;
     align-items: center;
     gap: 2rem;
-    font-size: 1.35rem;
+    font-size: 1.5rem;
+    color: white;
+}
+
+a{
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+}
+
+.fa-solid.fa-rocket{
+    font-size: 5rem;
+    padding: 3.5rem;
+}
+
+.icon-rocket{
+    width: 100%;
+    background-color: #191c22;
+    border-radius: 10rem;
+    transition: 0.25s all ease-in-out;
+}
+
+.icon-rocket:hover{
+    box-shadow: 0 0 22px #3f454f;
+    transform: scale(1.01);
 }

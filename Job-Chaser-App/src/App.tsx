@@ -1,12 +1,13 @@
 
 
-
 import "./App.css";
 import JobList from "./components/JobList";
 import JobSearchBar from "./components/JobSearchBar";
 import { useState, useEffect } from "react";
 import type { Job } from "./types/jobType";
 import { Routes, Route, Link } from "react-router-dom";
+import HomePage from "./components/HomePage";
+
 
 function App() {
   
@@ -50,21 +51,22 @@ function App() {
   
   <div className="main-container">
     
-    
-    
     <nav className="nav-container">
-      <h1>JOB CHASER</h1>
+      <Link to='/'><h1>JOB CHASER</h1></Link>
       <ul className="link-container">
         <Link to='/jobs'>Jobs</Link>
-        <Link to='/signup'>Sign Up</Link>
-        <Link to='/signin'>Sign In</Link>
+        <Link to='/signup'>Sign up</Link>
+        <Link to='/signin'>Sign in</Link>
       </ul>
     </nav>
     
+
     <Routes>
 
+      <Route path="/" element={<HomePage/>}/>
+
       <Route
-      path="/"
+      path="jobs"
       element={
         loading ? (
           <p>Loading...</p>
