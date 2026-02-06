@@ -141,19 +141,19 @@ a{
     text-decoration: none;
 }
 
-.fa-solid.fa-rocket{
-    font-size: 5rem;
-    padding: 3.5rem;
+.hero-section, .hero-section-text{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    gap: 2.5rem;
+    margin-top: 2rem;
+    font-size: 1.5rem;
 }
 
-.icon-rocket{
-    width: 100%;
-    background-color: #191c22;
-    border-radius: 10rem;
-    transition: 0.25s all ease-in-out;
-}
-
-.icon-rocket:hover{
-    box-shadow: 0 0 22px #3f454f;
-    transform: scale(1.01);
+.feature-item{
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
 }
