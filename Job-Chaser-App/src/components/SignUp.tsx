@@ -3,6 +3,7 @@
 
 import { Link } from "react-router"
 import {useForm, type SubmitHandler} from 'react-hook-form'
+import { validateForm } from "../schemas/FormSchema";
 
 
 type FormFields = {
@@ -19,12 +20,20 @@ const SignUp = () => {
   const {register, handleSubmit} = useForm<FormFields>()
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
+    const result = validateForm(data)
+
+    if(!result.success) {
+      console.log(result.error.issues) 
+      return
+    }
+
     console.log(data)
   }
 
-
+ 
 
   return (
+    
 
     <div className="sign-up-container">
 
@@ -55,7 +64,7 @@ const SignUp = () => {
           
           <div className="sign-up-fields">
             <label htmlFor="phone">Phone number:</label>
-            <input {...register('phoneNumber')} type="text" id="phone" placeholder="Enter phone number" />
+            <input {...register('phoneNumber')} type="text" id="phone" placeholder="e.g. +46701234567" />
           </div>
 
          
