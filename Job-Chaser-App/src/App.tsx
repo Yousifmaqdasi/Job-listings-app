@@ -55,7 +55,7 @@ function App() {
   <div className="main-container">
     
     <nav className="nav-container">
-      <Link to='/'><h1>JOB CHASER</h1></Link>
+      <Link to='/'><h1 className="header-title">JOB CHASER</h1></Link>
 
       <ul className="link-container">
         <Link to='/jobs'>Jobs</Link>
