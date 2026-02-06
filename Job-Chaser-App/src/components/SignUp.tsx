@@ -2,9 +2,22 @@
 
 
 import { Link } from "react-router"
+import {useForm} from 'react-hook-form'
+
+
+type FormFields = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string
+  password: string
+}
 
 
 const SignUp = () => {
+
+  const {register} = useForm<FormFields>()
+
   return (
 
     <div className="sign-up-container">
@@ -18,31 +31,31 @@ const SignUp = () => {
           <div className="sign-up-name">
             <div className="name-input">
                 <label htmlFor="firstName">First Name:</label>
-                <input type="text" name="firstName" id="firstName" placeholder="Enter first name" />
+                <input {...register('firstName')} type="text" name="firstName" id="firstName" placeholder="Enter first name" />
             </div>
             
             <div className="name-input">
                 <label htmlFor="lastName">Last Name:</label>
-                <input type="text" name="lastName" id="lastName" placeholder="Enter last name" />
+                <input {...register('lastName')} type="text" name="lastName" id="lastName" placeholder="Enter last name" />
             </div>
           </div>
 
 
           <div className="sign-up-fields">
             <label htmlFor="email">E-mail:</label>
-            <input type="email" name="email" id="email" placeholder="Enter e-mail" autoComplete="email" />
+            <input {...register('email')} type="email" name="email" id="email" placeholder="Enter e-mail" autoComplete="email" />
           </div>
 
           
           <div className="sign-up-fields">
             <label htmlFor="phone">Phone number:</label>
-            <input type="text" name="phone" id="phone" placeholder="Enter phone number" />
+            <input {...register('phoneNumber')} type="text" name="phone" id="phone" placeholder="Enter phone number" />
           </div>
 
          
          <div className="sign-up-fields">
             <label htmlFor="password">Password:</label>
-            <input type="password" name="password" id="password" placeholder="Enter password" autoComplete="new-password"/>
+            <input {...register('password')} type="password" name="password" id="password" placeholder="Enter password" autoComplete="new-password"/>
          </div>
 
 

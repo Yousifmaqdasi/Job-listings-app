@@ -7,9 +7,11 @@ import { Link } from "react-router"
 const SignIn = () => {
   return (
 
+    
+
     <div className="sign-up-container">
 
-        <h3 className="sign-up-title">Sign In Account</h3>
+        <h3 className="sign-up-title">Log in Account</h3>
 
       <form>
 
@@ -27,7 +29,7 @@ const SignIn = () => {
          </div>
 
 
-          <button className="sign-up-button">Sign In</button>
+          <button className="sign-up-button">Log in</button>
           
           <div className="no-account">
             <p>No account yet?</p>
@@ -43,3 +45,7 @@ const SignIn = () => {
 }
 
 export default SignIn
+
+
+
+
