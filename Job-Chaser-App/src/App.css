@@ -112,7 +112,7 @@ h1{
 }
 
 .job-input input::placeholder, .sign-up-form input::placeholder{
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(255, 255, 255, 0.35);
 }
 
 .no-jobs{
@@ -256,4 +256,19 @@ input, a{
 
 .sign-up-button:hover {
   background-color: #2563EB;
+}
+
+.have-account {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    color: #9aa4b2; 
+}
+
+.have-account span{
+    color: #6EA8FF;
+}
+
+.have-account span:hover{
+  text-decoration: underline;
 }

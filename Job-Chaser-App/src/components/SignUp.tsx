@@ -1,6 +1,7 @@
 
 
 
+import { Link } from "react-router"
 
 
 const SignUp = () => {
@@ -29,7 +30,7 @@ const SignUp = () => {
 
           <div className="sign-up-fields">
             <label htmlFor="email">E-mail:</label>
-            <input type="email" name="email" id="email" placeholder="Enter e-mail" />
+            <input type="email" name="email" id="email" placeholder="Enter e-mail" autoComplete="email" />
           </div>
 
           
@@ -41,11 +42,17 @@ const SignUp = () => {
          
          <div className="sign-up-fields">
             <label htmlFor="password">Password:</label>
-            <input type="password" name="password" id="password" placeholder="Enter password" />
+            <input type="password" name="password" id="password" placeholder="Enter password" autoComplete="new-password"/>
          </div>
-          
+
 
           <button className="sign-up-button">Register</button>
+          
+          <div className="have-account">
+            <p>Already have an account?</p>
+            <Link to='/signin'><span>Sign in</span></Link>
+          </div>
+
 
         </div>
       </form>
