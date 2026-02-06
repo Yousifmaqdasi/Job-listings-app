@@ -199,10 +199,9 @@ input, a{
 }
 
 .sign-up-container{
-    background: #161a20;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 2rem rgba(0, 0, 0, 0.6);
     border-radius: 1rem;
-    padding: 3rem;
+    padding: 3.4rem;
     cursor: pointer;
     margin-bottom: 4rem;
 }
@@ -258,17 +257,17 @@ input, a{
   background-color: #2563EB;
 }
 
-.have-account {
+.have-account, .no-account {
     display: flex;
     justify-content: center;
     gap: 0.5rem;
     color: #9aa4b2; 
 }
 
-.have-account span{
+.have-account span, .no-account span{
     color: #6EA8FF;
 }
 
-.have-account span:hover{
+.have-account span:hover, .no-account span:hover{
   text-decoration: underline;
 }
