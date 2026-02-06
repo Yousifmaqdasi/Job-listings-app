@@ -5,10 +5,54 @@
 
 const SignUp = () => {
   return (
-    <div>
-        
-    </div>
-  )
-}
 
-export default SignUp
+    <div className="sign-up-container">
+
+        <h3 className="sign-up-title">Create Account</h3>
+
+      <form>
+
+        <div className="sign-up-form">
+
+          <div className="sign-up-name">
+            <div className="name-input">
+                <label htmlFor="firstName">First Name:</label>
+                <input type="text" name="firstName" id="firstName" />
+            </div>
+            
+            <div className="name-input">
+                <label htmlFor="lastName">Last Name:</label>
+                <input type="text" name="lastName" id="lastName" />
+            </div>
+          </div>
+
+
+          <div className="sign-up-fields">
+            <label htmlFor="email">E-mail:</label>
+            <input type="email" name="email" id="email" />
+          </div>
+
+          
+          <div className="sign-up-fields">
+            <label htmlFor="phone">Phone number:</label>
+            <input type="text" name="phone" id="phone" />
+          </div>
+
+         
+         <div className="sign-up-fields">
+            <label htmlFor="password">Password:</label>
+            <input type="password" name="password" id="password" />
+         </div>
+          
+
+          <button>Register</button>
+
+        </div>
+      </form>
+
+    </div>
+
+  );
+};
+
+export default SignUp;

@@ -160,7 +160,7 @@ a{
 }
 
 .browse-button {
-  background: #0f1f42;          
+  background: #161a20;          
   color: white;
   padding: 0.85rem 2rem;
   border: none;
@@ -169,11 +169,12 @@ a{
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  border: 1px solid #2a2f3a;
 }
 
 .browse-button:hover {
-  background: #122550;          
-  transform: translateY(-1px);  
+    box-shadow: 0 0 15px #3f454f;       
+    transform: translateY(-1px);  
 }
 
 .browse-button:active {
@@ -186,6 +187,36 @@ a{
     gap: 2rem;
     width: 50%;
     margin: 0.75rem;
+}
+
+input, a{
+    outline: none;
+}
+
+.sign-up-form{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2.25rem;
+    min-width: 35rem;
+}
+
+.sign-up-fields, .name-input{
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    width: 100%;
+}
+
+.sign-up-name{
+    display: flex;
+    gap: 2rem;
+}
+
+.sign-up-title{
+    text-align: center;
+    margin-bottom: 2.5rem;
+    
 }
 
 
