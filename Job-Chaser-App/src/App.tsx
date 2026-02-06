@@ -7,6 +7,9 @@ import { useState, useEffect } from "react";
 import type { Job } from "./types/jobType";
 import { Routes, Route, Link } from "react-router-dom";
 import HomePage from "./components/HomePage";
+import SignUp from "./components/SignUp";
+import SignIn from "./components/SignIn";
+
 
 
 function App() {
@@ -53,6 +56,7 @@ function App() {
     
     <nav className="nav-container">
       <Link to='/'><h1>JOB CHASER</h1></Link>
+
       <ul className="link-container">
         <Link to='/jobs'>Jobs</Link>
         <Link to='/signup'>Sign up</Link>
@@ -61,9 +65,11 @@ function App() {
     </nav>
     
 
+
     <Routes>
 
       <Route path="/" element={<HomePage/>}/>
+
 
       <Route
       path="jobs"
@@ -80,10 +86,18 @@ function App() {
       />
 
 
+      <Route path="signup" element={<SignUp/>}/>
+
+
+      <Route path="signin" element={<SignIn/>}/>
+
+
+
+
 
     </Routes>
-  </div>
 
+  </div>
   );
 }
 

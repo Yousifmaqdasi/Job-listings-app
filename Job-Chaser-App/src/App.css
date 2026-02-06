@@ -148,7 +148,7 @@ a{
     text-align: center;
     flex-direction: column;
     gap: 2.5rem;
-    margin-top: 2rem;
+    margin-top: 1rem;
     font-size: 1.5rem;
 }
 
@@ -160,9 +160,9 @@ a{
 }
 
 .browse-button {
-  background: #122651;          
+  background: #0f1f42;          
   color: white;
-  padding: 0.85rem 3rem;
+  padding: 0.85rem 2rem;
   border: none;
   border-radius: 8px;
   font-size: 16px;
@@ -172,7 +172,7 @@ a{
 }
 
 .browse-button:hover {
-  background: #162e63;          
+  background: #122550;          
   transform: translateY(-1px);  
 }
 
@@ -180,7 +180,13 @@ a{
   transform: translateY(0);
 }
 
-
+.homepage-buttons{
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    width: 50%;
+    margin: 0.75rem;
+}
 
 
 
