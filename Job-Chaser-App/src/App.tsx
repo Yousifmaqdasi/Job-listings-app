@@ -4,7 +4,7 @@ import "./App.css";
 import JobList from "./components/JobList";
 import JobSearchBar from "./components/JobSearchBar";
 import { useState, useEffect } from "react";
-import type { Job } from "./types/jobType";
+import type { Job } from "./types/JobType";
 import { Routes, Route, Link } from "react-router-dom";
 import HomePage from "./components/HomePage";
 import SignUp from "./components/SignUp";

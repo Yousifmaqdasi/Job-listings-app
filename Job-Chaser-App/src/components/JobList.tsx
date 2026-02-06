@@ -3,7 +3,7 @@
 
 
 import JobItem from "./JobItem";
-import type { Job } from "../types/jobType";
+import type { Job } from "../types/JobType";
 
 
 type JobListProps = {

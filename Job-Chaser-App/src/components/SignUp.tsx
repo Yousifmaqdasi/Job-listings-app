@@ -4,15 +4,8 @@
 import { Link } from "react-router"
 import {useForm, type SubmitHandler} from 'react-hook-form'
 import { validateForm } from "../schemas/FormSchema";
+import type { FormFields } from "../types/SignUpFormType";
 
-
-type FormFields = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phoneNumber: string
-  password: string
-}
 
 
 const SignUp = () => {
@@ -26,11 +19,8 @@ const SignUp = () => {
       console.log(result.error.issues) 
       return
     }
-
-    console.log(data)
   }
 
- 
 
   return (
     

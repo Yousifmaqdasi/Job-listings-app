@@ -1,7 +1,7 @@
 
 
 
-import type { Job } from "../types/jobType"
+import type { Job } from "../types/JobType"
 
 
 type JobProps = {
