@@ -2,7 +2,7 @@
 
 
 import { Link } from "react-router"
-import {useForm} from 'react-hook-form'
+import {useForm, type SubmitHandler} from 'react-hook-form'
 
 
 type FormFields = {
@@ -16,7 +16,13 @@ type FormFields = {
 
 const SignUp = () => {
 
-  const {register} = useForm<FormFields>()
+  const {register, handleSubmit} = useForm<FormFields>()
+
+  const onSubmit: SubmitHandler<FormFields> = (data) => {
+    console.log(data)
+  }
+
+
 
   return (
 
@@ -24,38 +30,38 @@ const SignUp = () => {
 
         <h3 className="sign-up-title">Create Account</h3>
 
-      <form>
+      <form onSubmit={handleSubmit(onSubmit)}>
 
         <div className="sign-up-form">
 
           <div className="sign-up-name">
             <div className="name-input">
-                <label htmlFor="firstName">First Name:</label>
-                <input {...register('firstName')} type="text" name="firstName" id="firstName" placeholder="Enter first name" />
+              <label htmlFor="firstName">First Name:</label>
+              <input {...register('firstName')} type="text" id="firstName" placeholder="Enter first name" />
             </div>
             
             <div className="name-input">
-                <label htmlFor="lastName">Last Name:</label>
-                <input {...register('lastName')} type="text" name="lastName" id="lastName" placeholder="Enter last name" />
+              <label htmlFor="lastName">Last Name:</label>
+              <input {...register('lastName')} type="text" id="lastName" placeholder="Enter last name" />
             </div>
           </div>
 
 
           <div className="sign-up-fields">
             <label htmlFor="email">E-mail:</label>
-            <input {...register('email')} type="email" name="email" id="email" placeholder="Enter e-mail" autoComplete="email" />
+            <input {...register('email')} type="email" id="email" placeholder="Enter e-mail" autoComplete="email" />
           </div>
 
           
           <div className="sign-up-fields">
             <label htmlFor="phone">Phone number:</label>
-            <input {...register('phoneNumber')} type="text" name="phone" id="phone" placeholder="Enter phone number" />
+            <input {...register('phoneNumber')} type="text" id="phone" placeholder="Enter phone number" />
           </div>
 
          
          <div className="sign-up-fields">
             <label htmlFor="password">Password:</label>
-            <input {...register('password')} type="password" name="password" id="password" placeholder="Enter password" autoComplete="new-password"/>
+            <input {...register('password')} type="password" id="password" placeholder="Enter password" autoComplete="new-password"/>
          </div>
 
 
