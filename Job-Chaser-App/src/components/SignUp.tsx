@@ -3,22 +3,18 @@
 
 import { Link } from "react-router"
 import {useForm, type SubmitHandler} from 'react-hook-form'
-import { validateForm } from "../schemas/FormSchema";
+import { formSchema } from "../schemas/FormSchema";
 import type { FormFields } from "../types/SignUpFormType";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 
 
 const SignUp = () => {
 
-  const {register, handleSubmit} = useForm<FormFields>()
+  const {register, handleSubmit, formState: {errors}} = useForm<FormFields>({resolver: zodResolver(formSchema)})
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
-    const result = validateForm(data)
-
-    if(!result.success) {
-      console.log(result.error.issues) 
-      return
-    }
+    console.log(data)
   }
 
 
@@ -37,11 +33,13 @@ const SignUp = () => {
             <div className="name-input">
               <label htmlFor="firstName">First Name:</label>
               <input {...register('firstName')} type="text" id="firstName" placeholder="Enter first name" />
+              {errors.firstName && <div>{errors.firstName.message}</div>}
             </div>
             
             <div className="name-input">
               <label htmlFor="lastName">Last Name:</label>
               <input {...register('lastName')} type="text" id="lastName" placeholder="Enter last name" />
+              {errors.lastName && <div>{errors.lastName.message}</div>}
             </div>
           </div>
 
@@ -49,18 +47,21 @@ const SignUp = () => {
           <div className="sign-up-fields">
             <label htmlFor="email">E-mail:</label>
             <input {...register('email')} type="email" id="email" placeholder="Enter e-mail" autoComplete="email" />
+            {errors.email && <div>{errors.email.message}</div>}
           </div>
 
           
           <div className="sign-up-fields">
             <label htmlFor="phone">Phone number:</label>
             <input {...register('phoneNumber')} type="text" id="phone" placeholder="e.g. +46701234567" />
+            {errors.phoneNumber && <div>{errors.phoneNumber.message}</div>}
           </div>
 
          
          <div className="sign-up-fields">
             <label htmlFor="password">Password:</label>
             <input {...register('password')} type="password" id="password" placeholder="Enter password" autoComplete="new-password"/>
+            {errors.password && <div>{errors.password.message}</div>}
          </div>
 
 

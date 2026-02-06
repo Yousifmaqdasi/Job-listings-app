@@ -271,3 +271,8 @@ input, a{
 .have-account span:hover, .no-account span:hover{
   text-decoration: underline;
 }
+
+.error-message{
+    color: red;
+    font-weight: 500;
+}
