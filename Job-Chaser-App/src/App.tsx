@@ -3,12 +3,14 @@
 import "./App.css";
 import JobList from "./components/JobList";
 import JobSearchBar from "./components/JobSearchBar";
-import { useState, useEffect } from "react";
-import type { Job } from "./types/JobType";
-import { Routes, Route, Link } from "react-router-dom";
 import HomePage from "./components/HomePage";
 import SignUp from "./components/SignUp";
 import SignIn from "./components/SignIn";
+import NotFound from "./components/NotFound";
+import { useState, useEffect } from "react";
+import type { Job } from "./types/JobType";
+import { Routes, Route, Link } from "react-router-dom";
+
 
 
 
@@ -55,21 +57,32 @@ function App() {
   <div className="main-container">
     
     <nav className="nav-container">
-      <Link to='/'><h1 className="header-title">JOB CHASER</h1></Link>
+      
+      <Link to='/'>
+      <h1 className="header-title">JOB CHASER</h1>
+      </Link>
 
       <ul className="link-container">
-        <Link to='/jobs'>Jobs</Link>
-        <Link to='/signup'>Sign up</Link>
-        <Link to='/signin'>Sign in</Link>
+        <li>
+          <Link to='/jobs'>Jobs</Link>
+        </li>
+        
+        <li>
+          <Link to='/signup'>Sign up</Link>
+        </li>
+
+        <li>
+          <Link to='/signin'>Sign in</Link>
+        </li> 
       </ul>
+
     </nav>
     
-
 
     <Routes>
 
       <Route path="/" element={<HomePage/>}/>
-
+  
 
       <Route
       path="jobs"
@@ -88,9 +101,9 @@ function App() {
 
       <Route path="signup" element={<SignUp/>}/>
 
-
       <Route path="signin" element={<SignIn/>}/>
 
+      <Route path="*" element={<NotFound/>}></Route>
 
 
     </Routes>

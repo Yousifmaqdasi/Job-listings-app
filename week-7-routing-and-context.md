@@ -15,7 +15,7 @@
 - Context API
 - Globalt tema (dark/light)
 - React Hook Form 
-
+<!-- 
 ## Uppgift
 1. Installera och konfigurera React Router ELLER Tanstack Router i frontend-projektet.
 2. Skapa följande routes:
@@ -25,7 +25,7 @@
 3. Skapa en `Header`/`Nav`-komponent:
    - Länkar till `/jobs`, `/signup`, `/signin`.
    - Visas på alla sidor.
-4. Använd React Hook Form för att hantera registrerings- och login-formuläret
+4. Använd React Hook Form för att hantera registrerings- och login-formuläret -->
 4. Skapa ett Theme Context:
    - Global state för `theme` (`"light"`/`"dark"`).
    - En knapp i headern/nav som växlar tema.

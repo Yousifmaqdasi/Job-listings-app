@@ -141,6 +141,10 @@ h1{
     font-weight: bold;
 }
 
+.link-container li{
+    list-style: none;
+}
+
 a{
     color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
@@ -281,4 +285,38 @@ input, a{
     display: flex;
     align-items: center;
     gap: 6px;
+}
+
+.not-found-container{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 1.2rem;
+    font-weight: 200;
+
+}
+
+.ghost-icon{
+    width: 10.5rem;
+    height: 10.5rem;
+}
+
+.not-found-404{
+    font-size: 3.4rem;
+    font-weight: bold;
+}
+
+.return-home-link{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: bold;
+}
+
+.ghost-404{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 0.5rem;
 }

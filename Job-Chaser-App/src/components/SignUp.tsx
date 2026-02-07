@@ -10,13 +10,34 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 const SignUp = () => {
 
-  const {register, handleSubmit, formState: {errors}} = 
+  const {register, handleSubmit, formState: {errors, isSubmitting}} = 
     useForm<signUpForm>({
       resolver: zodResolver(signUpformSchema)
-    })
+  })
 
-  const onSubmit: SubmitHandler<signUpForm> = (data) => {
-    console.log(data)
+    
+  const onSubmit: SubmitHandler<signUpForm> = async (data) => {
+
+    // ENABLE THIS ONCE A BACKEND SERVER IS CREATED
+
+    // try {
+    //   const response = await fetch('http://localhost:3000/signup', {
+    //     method: 'POST',
+    //     headers: {'Content-Type': 'application/json'},
+    //     body: JSON.stringify(data)
+    //   });
+
+    //   if(!response.ok) {
+    //     throw new Error('Sign up failed');
+    //   }
+
+    //   const result = await response.json();
+    //   console.log(result)
+    // } 
+    
+    // catch (error) {
+    //   console.error(error)
+    // }
   }
 
 
@@ -67,7 +88,9 @@ const SignUp = () => {
          </div>
 
 
-          <button className="sign-up-button">Register</button>
+          <button disabled={isSubmitting} className="sign-up-button">
+            {isSubmitting ? "Loading..." : "Register"}
+            </button>
           
           <div className="have-account">
             <p>Already have an account?</p>
