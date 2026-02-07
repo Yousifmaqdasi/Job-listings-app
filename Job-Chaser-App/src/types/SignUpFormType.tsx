@@ -1,6 +1,6 @@
 
 
-export type FormFields = {
+export type signUpForm = {
   firstName: string;
   lastName: string;
   email: string;

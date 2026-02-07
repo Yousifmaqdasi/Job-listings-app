@@ -4,7 +4,7 @@
 import * as z from 'zod';
 
 
-export const SignUpformSchema = z.object({
+export const signUpformSchema = z.object({
 
     firstName: z
     .string()
@@ -27,6 +27,18 @@ export const SignUpformSchema = z.object({
     password: z
     .string()
     .min(8, 'Password must be 8 or more characters')
-    .max(40, 'Too long! Password must be 40 characters or less')
+    .max(30, 'Too long! Password must be 30 characters or less')
+})
+
+
+
+export const signInFormSchema = z.object({
+    
+    email: z.email(),
+
+    password: z
+    .string()
+    .min(8, 'Password must be 8 or more characters')
+    .max(30, 'Too long! Password must be 30 characters or less')
 })
 

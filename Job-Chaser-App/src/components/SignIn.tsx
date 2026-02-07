@@ -1,31 +1,50 @@
 
 
 
-import { Link } from "react-router"
+import { Link } from "react-router";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { signInFormSchema } from "../schemas/FormSchema";
+import type { signInForm } from "../types/SignInFormType";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+
 
 
 const SignIn = () => {
+
+  const {register, handleSubmit, formState: {errors}} = 
+    useForm<signInForm>({
+      resolver: zodResolver(signInFormSchema)
+  })
+  
+
+  const onSubmit: SubmitHandler<signInForm> = (data) => {
+    console.log(data)
+  }
+
+
   return (
 
-    
 
     <div className="sign-up-container">
 
         <h3 className="sign-up-title">Log in Account</h3>
 
-      <form>
+      <form onSubmit={handleSubmit(onSubmit)}>
 
         <div className="sign-up-form">
 
           <div className="sign-up-fields">
             <label htmlFor="email">E-mail:</label>
-            <input type="email" name="email" id="email" placeholder="Enter e-mail" autoComplete="email" />
+            <input {...register('email')} type="email" name="email" id="email" placeholder="Enter e-mail" autoComplete="email" />
+            {errors.email && <div className="error-message">{errors.email.message}</div>}
           </div>
 
          
          <div className="sign-up-fields">
             <label htmlFor="password">Password:</label>
-            <input type="password" name="password" id="password" placeholder="Enter password" autoComplete="new-password"/>
+            <input {...register('password')} type="password" name="password" id="password" placeholder="Enter password" autoComplete="new-password"/>
+            {errors.password && <div className="error-message">{errors.password.message}</div>}
          </div>
 
 

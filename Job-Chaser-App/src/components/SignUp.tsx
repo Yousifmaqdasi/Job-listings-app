@@ -1,21 +1,21 @@
 
 
 
-import { Link } from "react-router"
-import {useForm, type SubmitHandler} from 'react-hook-form'
-import { SignUpformSchema } from "../schemas/FormSchema";
-import type { FormFields } from "../types/SignUpFormType";
+import { Link } from "react-router";
+import {useForm, type SubmitHandler} from 'react-hook-form';
+import { signUpformSchema } from "../schemas/FormSchema";
+import type { signUpForm } from "../types/SignUpFormType";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 
 const SignUp = () => {
 
   const {register, handleSubmit, formState: {errors}} = 
-    useForm<FormFields>({
-      resolver: zodResolver(SignUpformSchema)
+    useForm<signUpForm>({
+      resolver: zodResolver(signUpformSchema)
     })
 
-  const onSubmit: SubmitHandler<FormFields> = (data) => {
+  const onSubmit: SubmitHandler<signUpForm> = (data) => {
     console.log(data)
   }
 
