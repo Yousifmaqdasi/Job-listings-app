@@ -1,7 +1,7 @@
 
 
 
-# Vecka 7 – Routing och Context
+ <!-- # Vecka 7 – Routing och Context
 
 ## User stories
 - Som användare vill jag kunna besöka sidan `/jobs` där jag ser listan av jobb.
@@ -15,7 +15,7 @@
 - Context API
 - Globalt tema (dark/light)
 - React Hook Form 
-<!-- 
+
 ## Uppgift
 1. Installera och konfigurera React Router ELLER Tanstack Router i frontend-projektet.
 2. Skapa följande routes:
@@ -25,11 +25,11 @@
 3. Skapa en `Header`/`Nav`-komponent:
    - Länkar till `/jobs`, `/signup`, `/signin`.
    - Visas på alla sidor.
-4. Använd React Hook Form för att hantera registrerings- och login-formuläret -->
+4. Använd React Hook Form för att hantera registrerings- och login-formuläret 
 4. Skapa ett Theme Context:
    - Global state för `theme` (`"light"`/`"dark"`).
    - En knapp i headern/nav som växlar tema.
-   - Tillämpa tema på hela appen (val av metod beroende hur du använder CSS)
+   - Tillämpa tema på hela appen (val av metod beroende hur du använder CSS) -->
 
 
 ## Teori / reflektionsfrågor
@@ -40,7 +40,7 @@
 - Vilket problem med props löser Context?
 
 
-## Extrauppgifter
+<!-- ## Extrauppgifter
 1. Implentera formulärvalidering med biblioteket Zod
 2. Implementera både filbaserad routing och kodbaserad och utvärdera produktivitet och andra fördelar / nackdelar
 3. Nested Routes – Skapa /jobs/:id för att visa detaljer om ett specifikt jobb
@@ -50,4 +50,4 @@
 7. History Navigation – Lägg till "Tillbaka"-knapp som använder browser history API
 8. Skapa ett Context för toast-meddelanden (t.ex. "Jobb tillagt!" när man lägger till ett jobb)
 
-## Bra att veta: Authentisering kommer att göras i vecka 10 med JWT. 
+## Bra att veta: Authentisering kommer att göras i vecka 10 med JWT.  -->

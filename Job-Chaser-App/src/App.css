@@ -11,7 +11,28 @@
   --box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   --hover-box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
   --sign-up-container-shadow: 0px 0px 18px rgba(0, 0, 0, 0.9);
+  --custom-hr-color: rgba(255, 255, 255, 0.08);
 }
+
+/* LIGHT MODE STYLING */
+
+.light-mode {
+  --bg-main: #f5f7fb;    
+  --bg-card: #ffffff;   
+  --bg-input: #f8fafc;  
+  --text-main: #0f1115;
+   --text-main-hover: #272c33;
+  --border-main: #e2e8f0; 
+  --text-muted: #64748b;
+  --box-shadow: 0 6px 18px rgba(15, 17, 21, 0.12);
+  --hover-box-shadow: 0 14px 32px rgba(15, 17, 21, 0.18);
+  --sign-up-container-shadow: 0px 0px 18px rgba(0, 0, 0, 0.2);
+  --custom-hr-color: rgba(0, 0, 0, 0.08)
+}
+
+/* LIGHT MODE STYLING */
+
+
 
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
@@ -109,7 +130,7 @@ h1{
 }
 
 .job-custom-hr{
-    border: 0.5px solid rgba(0, 0, 0, 0.075);
+    border: 0.5px solid var(--custom-hr-color);
     margin-bottom: 0.5rem;
 }
 
@@ -200,16 +221,15 @@ a{
   background: #161a20;          
   color: #e5e7eb;
   padding: 0.75rem 2rem;
-  border: none;
   border-radius: 8px;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.2s ease-in-out;
   border: 1px solid #2a2f3a;
 }
 
-.browse-button:hover, .sign-up-button:hover, .return-home-link:hover{
+.browse-button:hover, .sign-up-button:hover, .return-home-link:hover, .apply-button:hover{
     box-shadow: var(--hover-box-shadow);       
     transform: translateY(-1px); 
     background-color: rgba(27, 32, 39, 1)
@@ -343,8 +363,9 @@ input, a{
     gap: 0.5rem;
 }
 
-
-/* LIGHT MODE STYLING */
+.toggle-theme-btn{
+    all: unset;
+}
 
 .sun-moon-icon{
     display: flex;
@@ -354,25 +375,4 @@ input, a{
     height: 2.15rem;
     cursor: pointer;
 }
-
-.toggle-theme-btn{
-    all: unset;
-}
-
-.light-mode {
-  --bg-main: #f5f7fb;    
-  --bg-card: #ffffff;   
-  --bg-input: #f8fafc;  
-  --text-main: #0f1115;
-   --text-main-hover: #272c33;
-  --border-main: #e2e8f0; 
-  --text-muted: #64748b;
-  --box-shadow: 0 6px 18px rgba(15, 17, 21, 0.12);
-  --hover-box-shadow: 0 14px 32px rgba(15, 17, 21, 0.18);
-  --sign-up-container-shadow: 0px 0px 18px rgba(0, 0, 0, 0.2);
-}
-
-/* LIGHT MODE STYLING */
-
-
 
