@@ -53,11 +53,17 @@ function App() {
       job.company.toLowerCase().includes(searchJob.toLowerCase()),
   );
 
+  
+
+  useEffect(() => {
+  document.body.className = darkMode ? "" : "light-mode";
+}, [darkMode]);
+
 
 
   return (
   
-  <div className={darkMode ? "main-container" : "light-mode"}>
+  <div className="main-container">
     
     <nav className="nav-container">
       

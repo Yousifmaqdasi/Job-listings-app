@@ -27,6 +27,8 @@ input:-webkit-autofill:active{
 
 body{
     font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
 }
 
 h1{
@@ -34,12 +36,6 @@ h1{
 }
 
 .main-container{
-    background: var(--bg-main);
-    color: var(--text-main);
-    height: 100vh;
-}
-
-.main-container, .light-mode{
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -367,7 +363,6 @@ input, a{
 }
 
 
-
 /* LIGHT MODE STYLING */
 
 .sun-moon-icon{
@@ -394,3 +389,6 @@ input, a{
 
 
 /* LIGHT MODE STYLING */
+
+
+
