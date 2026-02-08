@@ -1,16 +1,12 @@
 
 
 import "./App.css";
-import JobList from "./components/JobList";
-import JobSearchBar from "./components/JobSearchBar";
-import HomePage from "./components/HomePage";
-import SignUp from "./components/SignUp";
-import SignIn from "./components/SignIn";
-import NotFound from "./components/NotFound";
+
 import { useState, useEffect } from "react";
 import type { Job } from "./types/JobType";
-import { Routes, Route, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import ThemeToggle from "./components/ThemeToggle";
+import AppRoutes from "./components/AppRoutes";
 
 
 
@@ -89,33 +85,7 @@ function App() {
     </nav>
     
 
-    <Routes>
-
-      <Route path="/" element={<HomePage/>}/>
-  
-      <Route
-      path="jobs"
-      element={
-        loading ? (
-          <p>Loading...</p>
-        ) : (
-          <>
-            <JobSearchBar setSearchJob={setSearchJob} />
-            <JobList jobs={filteredJobs} />
-          </>
-        )
-      }
-      />
-
-
-      <Route path="signup" element={<SignUp/>}/>
-
-      <Route path="signin" element={<SignIn/>}/>
-
-      <Route path="*" element={<NotFound/>}></Route>
-
-
-    </Routes>
+    <AppRoutes loading={loading} setSearchJob={setSearchJob} filteredJobs={filteredJobs}/>
 
   </div>
   );
