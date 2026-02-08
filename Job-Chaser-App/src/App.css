@@ -5,19 +5,24 @@
   --bg-card: #161a20;
   --bg-input: #1a1d23;
   --text-main: #e5e7eb;
+  --text-main-hover: #f3f4f6;
   --border-main: #2a2f3a;
-  --hover-shadow: 0 0 15px #3f454f;
   --text-muted: #FFFFFF80;
+  --box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --hover-box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
 }
 
 input:-webkit-autofill,
-input:-webkit-autofill:hover, 
-input:-webkit-autofill:focus, 
-input:-webkit-autofill:active{
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: var(--text-main);
-    transition: background-color 99999s ease-in-out 0s;
-    -webkit-box-shadow: 0 0 0 30px #1a1d23 inset !important;
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--text-main);
+  caret-color: var(--text-main);
+
+  box-shadow: 0 0 0 1000px var(--bg-input) inset !important;
+  border: 1px solid var(--border-main);
+
+  transition: background-color 9999s ease-in-out 0s;
 }
 
 *{
@@ -55,12 +60,11 @@ h1{
     min-width: 17rem;
     min-height: 22rem;
     cursor: pointer;
-    transition: 0.2s all ease-in-out;
     gap: 2rem;
     background: var(--bg-card);
     color: var(--text-main);
     border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    box-shadow: var(--box-shadow);
 }
 
 .job-card-title{
@@ -72,17 +76,12 @@ h1{
 
 .job-card-title img{
     width: 2.8rem;
-    box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.75);
+    box-shadow: var(--box-shadow);
     border-radius: 10rem;
 }
 
 .job-card-title h2 {
     font-size: 1.75rem;
-}
-
-.job-card:hover{
-    box-shadow: var(--hover-shadow);
-    transform: scale(1.01);
 }
 
 .card-container{
@@ -128,7 +127,7 @@ h1{
     background: var(--bg-input);
     color: var(--text-main);
     border: 1px solid var(--border-main);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    box-shadow: var(--box-shadow);
 }
 
 .job-input input::placeholder, .sign-up-form input::placeholder{
@@ -170,7 +169,7 @@ h1{
 }
 
 .link-container a:hover, .sun-moon-icon:hover{
-    color: var(--text-main);
+    color: var(--text-main-hover)
 }
 
 a{
@@ -196,22 +195,23 @@ a{
     font-weight: bold;
 }
 
-.browse-button, .sign-up-button {
+.browse-button, .sign-up-button, .return-home-link {
   background: #161a20;          
   color: #e5e7eb;
   padding: 0.75rem 2rem;
   border: none;
   border-radius: 8px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: bold;
   cursor: pointer;
   transition: all 0.2s ease;
   border: 1px solid #2a2f3a;
 }
 
-.browse-button:hover {
-    box-shadow: var(--hover-shadow);       
-    transform: translateY(-1px);  
+.browse-button:hover, .sign-up-button:hover, .return-home-link:hover{
+    box-shadow: var(--hover-box-shadow);       
+    transform: translateY(-1px); 
+    background-color: rgba(27, 32, 39, 1)
 }
 
 .browse-button:active {
@@ -231,11 +231,12 @@ input, a{
 }
 
 .sign-up-container{
-    box-shadow: 0 0 2rem rgba(0, 0, 0, 0.6);
+    box-shadow: var(--box-shadow);
     border-radius: 1rem;
     padding: 3.4rem;
     cursor: pointer;
     margin-bottom: 4rem;
+    border: 1px solid rgba(15, 17, 21, 0.06);
 }
 
 .sign-up-form{
@@ -253,7 +254,7 @@ input, a{
     color: var(--text-main);
     border: 1px solid var(--border-main);
     font-size: 1rem;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--box-shadow);
 }
 
 .sign-up-form label{
@@ -282,11 +283,8 @@ input, a{
     width: 40%;
     margin: auto;
     margin-top: 1rem;
-    background-color: var(--bg-card);
-}
-
-.sign-up-button:hover {
-  background-color: #1e242c;
+    background: #161a20;
+    color: #e5e7eb;
 }
 
 .have-account, .no-account {
@@ -336,24 +334,6 @@ input, a{
     font-weight: bold;
 }
 
-.return-home-link{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: bold;
-    background: var(--bg-card);
-    padding: 0.75rem 2rem;
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: all 0.2s ease;
-    border: 1px solid var(--border-main);
-}
-
-.return-home-link:hover{
-    box-shadow: var(--hover-shadow);       
-    transform: translateY(-1px);  
-}
 
 .ghost-404{
     display: flex;
@@ -379,14 +359,16 @@ input, a{
 }
 
 .light-mode {
-  --bg-main: #e2e6ec;
-  --bg-card: #ffffff;
-  --bg-input: #ffffff;
+  --bg-main: #f5f7fb;    
+  --bg-card: #ffffff;   
+  --bg-input: #f8fafc;  
   --text-main: #0f1115;
-  --border-main: #cbd5e1;
-  --hover-shadow: none;
+   --text-main-hover: #272c33;
+  --border-main: #e2e8f0; 
+  --text-muted: #64748b;
+  --box-shadow: 0 6px 18px rgba(15, 17, 21, 0.12);
+  --hover-box-shadow: 0 14px 32px rgba(15, 17, 21, 0.18);
 }
-
 
 /* LIGHT MODE STYLING */
 
