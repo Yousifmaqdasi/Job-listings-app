@@ -8,6 +8,7 @@ import type { signUpForm } from "../types/SignUpFormType";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 
+
 const SignUp = () => {
 
   const {register, handleSubmit, formState: {errors, isSubmitting}} = 

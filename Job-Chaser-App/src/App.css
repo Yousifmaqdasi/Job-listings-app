@@ -1,14 +1,32 @@
 
 
+:root {
+  --bg-main: #0f1115;
+  --bg-card: #161a20;
+  --bg-input: #1a1d23;
+  --text-main: #e5e7eb;
+  --border-main: #2a2f3a;
+  --hover-shadow: 0 0 15px #3f454f;
+  --text-muted: #FFFFFF80;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: var(--text-main);
+    transition: background-color 99999s ease-in-out 0s;
+    -webkit-box-shadow: 0 0 0 30px #1a1d23 inset !important;
+}
+
 *{
     margin: 0;
     padding: 0;
 }
 
 body{
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background: #0f1115;
-    color: #e5e7eb;
+    font-family: 'Inter', system-ui, sans-serif;
 }
 
 h1{
@@ -16,6 +34,12 @@ h1{
 }
 
 .main-container{
+    background: var(--bg-main);
+    color: var(--text-main);
+    height: 100vh;
+}
+
+.main-container, .light-mode{
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -37,8 +61,8 @@ h1{
     cursor: pointer;
     transition: 0.2s all ease-in-out;
     gap: 2rem;
-    background: #161a20;
-    color: #e5e7eb;
+    background: var(--bg-card);
+    color: var(--text-main);
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.6);
 }
@@ -61,7 +85,7 @@ h1{
 }
 
 .job-card:hover{
-    box-shadow: 0 0 15px #3f454f;
+    box-shadow: var(--hover-shadow);
     transform: scale(1.01);
 }
 
@@ -84,7 +108,7 @@ h1{
 .job-info-span{
     font-weight: 600;
     font-size: 1.15rem;
-    color: rgb(135, 135, 135);
+    color: var(--text-muted);
     padding-right: 0.4rem;
 }
 
@@ -105,20 +129,20 @@ h1{
     border-radius: 8px;
     outline: none;
     font-size: 1rem;
-    background: #1a1d23;
-    color: #f9fafb;
-    border: 1px solid #2a2f3a;
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-main);
     box-shadow: 0 8px 20px rgba(0,0,0,0.4);
 }
 
 .job-input input::placeholder, .sign-up-form input::placeholder{
-    color: rgba(255, 255, 255, 0.35);
+    color: var(--text-muted);
 }
 
 .no-jobs{
     margin-top: 5rem;
     font-size: 1.35rem;
-    color: #777;
+    color: var(--text-muted);
     font-weight: 600;
     letter-spacing: 0.3px;
 }
@@ -137,16 +161,24 @@ h1{
     align-items: center;
     gap: 2rem;
     font-size: 1.35rem;
-    color: white;
     font-weight: bold;
 }
 
 .link-container li{
     list-style: none;
+    transition: 0.25s all ease-in-out;
+}
+
+.link-container li:hover{
+    transform: translateY(-2.5px);
+}
+
+.link-container a:hover, .sun-moon-icon:hover{
+    color: var(--text-main);
 }
 
 a{
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--text-main);
     text-decoration: none;
 }
 
@@ -170,7 +202,7 @@ a{
 
 .browse-button, .sign-up-button {
   background: #161a20;          
-  color: white;
+  color: #e5e7eb;
   padding: 0.75rem 2rem;
   border: none;
   border-radius: 8px;
@@ -182,7 +214,7 @@ a{
 }
 
 .browse-button:hover {
-    box-shadow: 0 0 15px #3f454f;       
+    box-shadow: var(--hover-shadow);       
     transform: translateY(-1px);  
 }
 
@@ -221,9 +253,9 @@ input, a{
 .sign-up-form input{
     padding: 0.6rem;
     border-radius: 6px;
-    background: #1a1d23;
-    color: #f9fafb;
-    border: 1px solid #2a2f3a;
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-main);
     font-size: 1rem;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
@@ -254,18 +286,18 @@ input, a{
     width: 40%;
     margin: auto;
     margin-top: 1rem;
-    background-color: #3B82F6;
+    background-color: var(--bg-card);
 }
 
 .sign-up-button:hover {
-  background-color: #2563EB;
+  background-color: #1e242c;
 }
 
 .have-account, .no-account {
     display: flex;
     justify-content: center;
     gap: 0.5rem;
-    color: #9aa4b2; 
+    color: var(--text-muted); 
 }
 
 .have-account span, .no-account span{
@@ -291,14 +323,16 @@ input, a{
     display: flex;
     align-items: center;
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 3rem;
     font-weight: 200;
+    font-size: 1.1rem;
 
 }
 
 .ghost-icon{
-    width: 10.5rem;
-    height: 10.5rem;
+    width: 9.5rem;
+    height: 9.5rem;
+    cursor: pointer;
 }
 
 .not-found-404{
@@ -312,6 +346,17 @@ input, a{
     align-items: center;
     gap: 0.5rem;
     font-weight: bold;
+    background: var(--bg-card);
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    border: 1px solid var(--border-main);
+}
+
+.return-home-link:hover{
+    box-shadow: var(--hover-shadow);       
+    transform: translateY(-1px);  
 }
 
 .ghost-404{
@@ -320,3 +365,32 @@ input, a{
     flex-direction: column;
     gap: 0.5rem;
 }
+
+
+
+/* LIGHT MODE STYLING */
+
+.sun-moon-icon{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.15rem;
+    height: 2.15rem;
+    cursor: pointer;
+}
+
+.toggle-theme-btn{
+    all: unset;
+}
+
+.light-mode {
+  --bg-main: #e2e6ec;
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+  --text-main: #0f1115;
+  --border-main: #cbd5e1;
+  --hover-shadow: none;
+}
+
+
+/* LIGHT MODE STYLING */

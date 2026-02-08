@@ -10,7 +10,7 @@ import NotFound from "./components/NotFound";
 import { useState, useEffect } from "react";
 import type { Job } from "./types/JobType";
 import { Routes, Route, Link } from "react-router-dom";
-
+import ThemeToggle from "./components/ThemeToggle";
 
 
 
@@ -19,6 +19,8 @@ function App() {
   const [searchJob, setSearchJob] = useState("");
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
+  const [darkMode, setDarkMode] = useState(true);
+
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -42,6 +44,7 @@ function App() {
     };
     fetchJobs();
   }, []);
+  
 
 
   const filteredJobs = jobs.filter(
@@ -54,7 +57,7 @@ function App() {
 
   return (
   
-  <div className="main-container">
+  <div className={darkMode ? "main-container" : "light-mode"}>
     
     <nav className="nav-container">
       
@@ -74,16 +77,18 @@ function App() {
         <li>
           <Link to='/signin'>Sign in</Link>
         </li> 
-      </ul>
 
+        <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode}/>
+      </ul>
     </nav>
     
+
+      {/* MOVE ROUTES TO A NEW FILE - Routes.tsx*/}
 
     <Routes>
 
       <Route path="/" element={<HomePage/>}/>
   
-
       <Route
       path="jobs"
       element={
