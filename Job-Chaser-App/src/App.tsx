@@ -89,8 +89,6 @@ function App() {
     </nav>
     
 
-      {/* MOVE ROUTES TO A NEW FILE - Routes.tsx*/}
-
     <Routes>
 
       <Route path="/" element={<HomePage/>}/>
