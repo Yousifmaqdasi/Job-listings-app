@@ -5,7 +5,7 @@ import "./App.css";
 import { useState, useEffect } from "react";
 import type { Job } from "./types/JobType";
 import AppRoutes from "./components/AppRoutes";
-import AppLinks from "./components/AppLinks";
+import AppLinks from "./components/NavBar";
 
 
 function App() {
