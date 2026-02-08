@@ -34,10 +34,21 @@
 
 ## Teori / reflektionsfrågor
 - Vad menas med routing i en webapp?
+Routing styr sidan som visas med beroende på URL. Till exempel <Route path="/" element={<HomePage/>}/> som navigerar användaren till homepage och  <Route path="signup" element={<SignUp/>}/> som tar användaren till sign up sidan.
+
 - Vad är fördelar / nackdelar med kodbaserad routing vs. filbaserad?
+Fördelar med kodbaserad routing är att man är mer flexibel. Alltså att man själv bestämmer vilka sidor och komponenter man visar. Nackdelen är att det blir mer kod att skriva och kan växa betydligt mycket på större projekt. Andra sidan har vi filbaserad routing och det innebär att URL:er skapas baserat på mappar och filer i projektet. Det är snabbare och kräver mindre kod, men den är mindre flexibel. 
+
+
 - Vad är fördelarna med att använda React Hook Form?
+Några fördelar med react hook form är att man inte gör saker manuellt och skriver mer onödig kod. Till exemepl så behöver man inte skapa states för varenda variabel utan man låter reakt hook form sköta det. Det blir mindre re-renders, mindre kod, smidigare för formulär, och man kan också använda zod för att enkelt validera koden. 
+
 - Vad är syftet med Context API?
+Syftet med context api är att kunna dela data globalt utan att använda props genom alla komponenter
+
 - Vilket problem med props löser Context?
+Prop drilling. Problemet är att props måste skickas genom många komponenter tills man når den sista komponenten. 
+
 
 
 <!-- ## Extrauppgifter
