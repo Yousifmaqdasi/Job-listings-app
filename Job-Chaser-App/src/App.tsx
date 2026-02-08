@@ -4,10 +4,8 @@ import "./App.css";
 
 import { useState, useEffect } from "react";
 import type { Job } from "./types/JobType";
-import { Link } from "react-router-dom";
-import ThemeToggle from "./components/ThemeToggle";
 import AppRoutes from "./components/AppRoutes";
-
+import AppLinks from "./components/AppLinks";
 
 
 function App() {
@@ -41,6 +39,11 @@ function App() {
     fetchJobs();
   }, []);
   
+  
+  useEffect(() => {
+    document.body.className = darkMode ? "" : "light-mode";
+  }, [darkMode]);
+
 
 
   const filteredJobs = jobs.filter(
@@ -51,44 +54,16 @@ function App() {
 
   
 
-  useEffect(() => {
-  document.body.className = darkMode ? "" : "light-mode";
-}, [darkMode]);
-
-
-
   return (
   
   <div className="main-container">
-    
-    <nav className="nav-container">
-      
-      <Link to='/'>
-      <h1 className="header-title">JOB CHASER</h1>
-      </Link>
 
-      <ul className="link-container">
-        <li>
-          <Link to='/jobs'>Jobs</Link>
-        </li>
-        
-        <li>
-          <Link to='/signup'>Sign up</Link>
-        </li>
-
-        <li>
-          <Link to='/signin'>Sign in</Link>
-        </li> 
-
-        <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode}/>
-      </ul>
-    </nav>
-    
-
+    <AppLinks darkMode={darkMode} setDarkMode={setDarkMode}/>
     <AppRoutes loading={loading} setSearchJob={setSearchJob} filteredJobs={filteredJobs}/>
 
   </div>
-  );
+
+  )
 }
 
 export default App;
