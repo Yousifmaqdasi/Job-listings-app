@@ -47,7 +47,7 @@ Några fördelar med react hook form är att man inte gör saker manuellt och sk
 Syftet med context api är att kunna dela data globalt utan att använda props genom alla komponenter
 
 - Vilket problem med props löser Context?
-Prop drilling. Problemet är att props måste skickas genom många komponenter tills man når den sista komponenten. 
+Prop drilling. Problemet är att props måste skickas genom många komponenter. 
 
 
 
