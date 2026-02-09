@@ -1,14 +1,14 @@
 
 
 
+
 import { Routes, Route } from "react-router-dom";
-import JobList from "../components/JobList";
-import JobSearchBar from "../components/JobSearchBar";
 import HomePage from "../pages/HomePage";
-import SignUp from "../pages/SignUpPage";
-import SignIn from "../pages/SignInPage";
-import NotFound from "../pages/NotFoundPage";
+import SignUpPage from "../pages/SignUpPage";
+import SignInPage from "../pages/SignInPage";
+import NotFoundPage from "../pages/NotFoundPage";
 import type { Job } from "../types/JobType";
+import JobsPage from "../pages/JobsPage";
 
 
 type Props = {
@@ -27,25 +27,13 @@ const AppRoutes = ({loading, setSearchJob, filteredJobs}: Props) => {
 
       <Route path="/" element={<HomePage/>}/>
   
-      <Route
-      path="jobs"
-      element={
-        loading ? (
-          <p>Loading...</p>
-        ) : (
-          <>
-            <JobSearchBar setSearchJob={setSearchJob} />
-            <JobList jobs={filteredJobs} />
-          </>
-        )
-      }
-      />
+      <Route path="jobs" element={<JobsPage loading={loading} setSearchJob={setSearchJob} filteredJobs={filteredJobs}/>}/>
 
-      <Route path="signup" element={<SignUp/>}/>
+      <Route path="signup" element={<SignUpPage/>}/>
 
-      <Route path="signin" element={<SignIn/>}/>
+      <Route path="signin" element={<SignInPage/>}/>
 
-      <Route path="*" element={<NotFound/>}></Route>
+      <Route path="*" element={<NotFoundPage/>}></Route>
 
 
     </Routes>
