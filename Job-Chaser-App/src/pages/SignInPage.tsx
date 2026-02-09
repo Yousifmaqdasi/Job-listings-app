@@ -10,7 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 
 
-const SignIn = () => {
+const SignInPage = () => {
 
   const {register, handleSubmit, formState: {errors, isSubmitting}} = 
     useForm<signInForm>({
@@ -44,6 +44,7 @@ const SignIn = () => {
 
 
   return (
+
 
     <div className="sign-up-container">
 
@@ -82,7 +83,7 @@ const SignIn = () => {
   )
 }
 
-export default SignIn
+export default SignInPage
 
 
 

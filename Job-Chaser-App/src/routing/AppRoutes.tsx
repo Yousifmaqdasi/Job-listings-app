@@ -2,19 +2,19 @@
 
 
 import { Routes, Route } from "react-router-dom";
-import JobList from "./JobList";
-import JobSearchBar from "./JobSearchBar";
-import HomePage from "./HomePage";
-import SignUp from "./SignUp";
-import SignIn from "./SignIn";
-import NotFound from "./NotFound";
+import JobList from "../components/JobList";
+import JobSearchBar from "../components/JobSearchBar";
+import HomePage from "../pages/HomePage";
+import SignUp from "../pages/SignUpPage";
+import SignIn from "../pages/SignInPage";
+import NotFound from "../pages/NotFoundPage";
 import type { Job } from "../types/JobType";
 
 
 type Props = {
-    loading: boolean;
-    setSearchJob: React.Dispatch<React.SetStateAction<string>>;
-    filteredJobs: Job[]
+  loading: boolean;
+  setSearchJob: React.Dispatch<React.SetStateAction<string>>;
+  filteredJobs: Job[]
 }
 
 

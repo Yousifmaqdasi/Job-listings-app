@@ -3,7 +3,7 @@
 import { Ghost } from "lucide-react";
 import { Link } from "react-router";
 
-const NotFound = () => {
+const NotFoundPage = () => {
   return (
 
     <div className="not-found-container">
@@ -22,4 +22,4 @@ const NotFound = () => {
   );
 };
 
-export default NotFound;
+export default NotFoundPage;
