@@ -15,31 +15,31 @@
 
 ## Uppgift
 
-### 1. Skapa ett nytt backend-projekt
+<!-- ### 1. Skapa ett nytt backend-projekt
    - Skapa en ny mapp för ditt backend-projekt (t.ex. `jobchaser-api` eller `server`).
    - Installera Express med `npm install express`.
-   - Skapa en `index.ts`-fil som startpunkt för din server.
+   - Skapa en `index.ts`-fil som startpunkt för din server. -->
 
-### 2. Designa databasmodellen för JobChaser
+<!-- ### 2. Designa databasmodellen för JobChaser
    - Skapa minst två tabeller: `users` och `jobs`.
    - Definiera en **one-to-many-relation**: en användare kan ha flera jobbansökningar.
    - Planera vilka kolumner varje tabell behöver (t.ex. `id`, `name`, `email` för users).
-   - Skissa gärna ett enkelt ER-diagram för att visualisera relationerna.
+   - Skissa gärna ett enkelt ER-diagram för att visualisera relationerna. -->
 
-### 3. Sätt upp en PostgreSQL-databas
+<!-- ### 3. Sätt upp en PostgreSQL-databas
    - Installera PostgreSQL lokalt 
    - Skapa en ny databas för projektet.
-   - Notera anslutningsuppgifterna (host, port, användarnamn, lösenord, databasnamn).
+   - Notera anslutningsuppgifterna (host, port, användarnamn, lösenord, databasnamn). -->
 
 ### 4. Anslut till databasen och skriv SQL i koden
-   - Installera PostgreSQL-klienten med `npm install pg`.
-   - Skapa en databasanslutning i din kod med hjälp av `pg`-paketet.
-   - Skapa tabellerna med `CREATE TABLE`-satser.
+   <!-- - Installera PostgreSQL-klienten med `npm install pg`.
+   - Skapa en databasanslutning i din kod med hjälp av `pg`-paketet. -->
+   <!-- - Skapa tabellerna med `CREATE TABLE`-satser.
    - Testa grundläggande CRUD-operationer:
      - **C**reate: `INSERT INTO`
      - **R**ead: `SELECT`
      - **U**pdate: `UPDATE`
-     - **D**elete: `DELETE`
+     - **D**elete: `DELETE` -->
 
 ### 5. Skapa en Express-server med health-check
    - Konfigurera en Express-server som lyssnar på en port (t.ex. 3000).

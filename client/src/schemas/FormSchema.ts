@@ -10,14 +10,14 @@ export const signUpformSchema = z.object({
     .string()
     .trim()
     .min(3, 'First name must be at least 3 characters')
-    .max(20, 'Too long! First name must be 20 characters or less')
+    .max(40, 'Too long! First name must be 40 characters or less')
     .regex(/^[A-Za-z]+$/, 'First name can only contain letters'),
 
     lastName: z
     .string()
     .trim()
     .min(3, 'Last name must be at least 3 characters')
-    .max(20, 'Too long! Last name must be 20 characters or less')
+    .max(40, 'Too long! Last name must be 40 characters or less')
     .regex(/^[A-Za-z]+$/, 'Last name can only contain letters'),
     
     email: z

@@ -9,7 +9,7 @@ type AppLinkProps = {
   setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-const AppLinks = ({ darkMode, setDarkMode }: AppLinkProps) => {
+const NavBar = ({ darkMode, setDarkMode }: AppLinkProps) => {
   return (
 
     <>
@@ -40,4 +40,4 @@ const AppLinks = ({ darkMode, setDarkMode }: AppLinkProps) => {
   )
 }
 
-export default AppLinks;
+export default NavBar;

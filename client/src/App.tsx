@@ -5,7 +5,7 @@ import "./App.css";
 import { useState, useEffect } from "react";
 import type { Job } from "./types/JobType";
 import AppRoutes from "./routing/AppRoutes";
-import AppLinks from "./components/NavBar";
+import NavBar from "./components/NavBar";
 
 
 function App() {
@@ -15,6 +15,9 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [darkMode, setDarkMode] = useState(true);
 
+
+  // API TO USE LATER IN BACKEND
+  // const API_URL = 'https://www.arbeitnow.com/api/job-board-api'
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -57,7 +60,7 @@ function App() {
   
   <div className="main-container">
 
-    <AppLinks darkMode={darkMode} setDarkMode={setDarkMode}/>
+    <NavBar darkMode={darkMode} setDarkMode={setDarkMode}/>
     <AppRoutes loading={loading} setSearchJob={setSearchJob} filteredJobs={filteredJobs}/>
 
   </div>
