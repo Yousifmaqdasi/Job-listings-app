@@ -14,6 +14,7 @@ function App() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   const [darkMode, setDarkMode] = useState(true);
+  const [backendData, setBackendData] = useState([{}])
 
 
   // API TO USE LATER IN BACKEND

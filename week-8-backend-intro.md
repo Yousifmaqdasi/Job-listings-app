@@ -41,11 +41,14 @@
      - **U**pdate: `UPDATE`
      - **D**elete: `DELETE` -->
 
-### 5. Skapa en Express-server med health-check
-   - Konfigurera en Express-server som lyssnar på en port (t.ex. 3000).
-   - Skapa en health-check-route (`GET /health`) som returnerar `{ status: "ok" }`.
-   - Verifiera att servern startar korrekt genom att besöka `http://localhost:3000/health`.
 
+### 5. Skapa en Express-server med health-check
+   <!-- - Konfigurera en Express-server som lyssnar på en port (t.ex. 3000). -->
+   <!-- - Skapa en health-check-route (`GET /health`) som returnerar `{ status: "ok" }`.
+   - Verifiera att servern startar korrekt genom att besöka `http://localhost:3000/health`. -->
+
+
+<!-- 
 ### 6. Implementera CRUD-routes för users och jobs
    - Skapa routes för alla CRUD-operationer:
      - `GET /users` – Hämta alla användare
@@ -53,13 +56,18 @@
      - `POST /users` – Skapa en ny användare
      - `PUT /users/:id` – Uppdatera en användare
      - `DELETE /users/:id` – Ta bort en användare
-   - Implementera motsvarande routes för `jobs`.
+   - Implementera motsvarande routes för `jobs`. -->
    - Koppla varje route till rätt SQL-fråga mot databasen.
 
 ### 7. Testa alla routes med Thunder Client eller Postman
    - Installera Thunder Client som ett tillägg i VS Code, eller använd Postman.
    - Testa varje endpoint och verifiera att rätt data returneras.
    - Kontrollera att HTTP-statuskoderna är korrekta (t.ex. 200 för OK, 201 för skapad, 404 för ej hittad).
+
+
+
+
+
 
 ## Teori och reflektionsfrågor
 
