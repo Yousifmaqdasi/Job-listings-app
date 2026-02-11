@@ -25,7 +25,7 @@ const JobItem = ({job}: JobProps) => {
                 <li><span className="job-info-span">Position: </span>{job.job_title}</li>
                 <div className="job-custom-hr"></div>
 
-                <li><span className="job-info-span">Posted At: </span>{job.job_posted_at}</li>
+                <li><span className="job-info-span">Posted: </span>{job.job_posted_at}</li>
                 <div className="job-custom-hr"></div>
 
                 <li><span className="job-info-span">Contract: </span>{job.job_employment_type}</li>

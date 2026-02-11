@@ -19,24 +19,25 @@ const SignUpPage = () => {
 
   const onSubmit: SubmitHandler<signUpForm> = async (data) => {
 
-    try {
-      const response = await fetch('http://localhost:3000/api/users', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(data)
-      });
+    // ENABLE THIS LATER
+    // try {
+    //   const response = await fetch('http://localhost:3000/api/users', {
+    //     method: 'POST',
+    //     headers: {'Content-Type': 'application/json'},
+    //     body: JSON.stringify(data)
+    //   });
 
-      if(!response.ok) {
-        throw new Error('Sign up failed');
-      }
+    //   if(!response.ok) {
+    //     throw new Error('Sign up failed');
+    //   }
 
-      const result = await response.json();
-      console.log(result)
-    } 
+    //   const result = await response.json();
+    //   console.log(result)
+    // } 
     
-    catch (error) {
-      console.error(error)
-    }
+    // catch (error) {
+    //   console.error(error)
+    // }
   }
 
 

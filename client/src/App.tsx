@@ -22,23 +22,26 @@ function App() {
 
       try {
         const response = await fetch("http://localhost:3000/api/jobs")
+
+        if(!response.ok) {
+          throw new Error(`Request failed: ${response.status}`)
+        }
+
         const data = await response.json()
-        
         setBackendJobsData(data.data)
-        setLoading(false)
       } 
       
       catch (error) {
         console.error(error)
       }
+
+      finally{
+        setLoading(false)
+      }
     }
     fetchJobs()
   }, [])
   
-
-  console.log(backendJobsData)
-  
-
 
   
   useEffect(() => {

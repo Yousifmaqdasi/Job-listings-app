@@ -1,12 +1,16 @@
 
 
-
+let cachedJobs: any
 
 
 import { Request, Response } from "express";
 
 
 export const getJobs = async (req: Request, res: Response) => {
+
+    if(cachedJobs) {
+        return res.json(cachedJobs)
+    }
 
     try {
         const response  = await fetch("https://jsearch.p.rapidapi.com/search?query=developer%20jobs%20in%20chicago&page=1&num_pages=1&country=us&date_posted=all", {
@@ -21,6 +25,8 @@ export const getJobs = async (req: Request, res: Response) => {
         }
     
     const data = await response.json()
+
+    cachedJobs = data
 
     res.json(data)
     } 
@@ -50,4 +56,6 @@ export const updateJob = (req: Request, res: Response) => {
 export const deleteJob = (req: Request, res: Response) => {
 
 }
+
+
 
