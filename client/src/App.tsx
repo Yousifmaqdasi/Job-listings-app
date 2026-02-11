@@ -18,6 +18,8 @@ function App() {
 
 
 
+   // const API_URL = 'https://www.arbeitnow.com/api/job-board-api'
+
   useEffect(() => {
     const fetchJobs = async () => {
 

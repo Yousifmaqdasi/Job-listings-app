@@ -1,26 +1,26 @@
 
 
 
+import { Request, Response } from "express";
 
 
 
-
-userRouter.get('/users', (req, res) => {
-
-})
-
-userRouter.get('/users/:id', (req, res) => {
+userRouter.get('/users', (req: Request, res: Response) => {
 
 })
 
-userRouter.post('/users', (req, res) => {
+userRouter.get('/users/:id', (req: Request, res: Response) => {
+
+})
+
+userRouter.post('/users', (req: Request, res: Response) => {
     
 })
 
-userRouter.put('/users/:id', (req, res) => {
+userRouter.put('/users/:id', (req: Request, res: Response) => {
 
 })
 
-userRouter.delete('/users/:id', (req, res) => {
+userRouter.delete('/users/:id', (req: Request, res: Response) => {
 
 })

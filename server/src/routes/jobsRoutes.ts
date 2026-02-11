@@ -4,6 +4,16 @@
 
 import { Router } from "express";
 
+import { 
+    getJobs, 
+    getJobsById, 
+    createJob, 
+    updateJob, 
+    deleteJob } 
+from "../controllers/jobsController";
+
+
+
 const jobRouter = Router()
 
 
