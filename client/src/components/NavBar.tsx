@@ -3,13 +3,10 @@
 
 import { Link } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
+import type { DarkModeProps } from "../types/DarkModeType";
 
-type AppLinkProps = {
-  darkMode: boolean;
-  setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
-};
 
-const NavBar = ({ darkMode, setDarkMode }: AppLinkProps) => {
+const NavBar = ({ darkMode, setDarkMode }: DarkModeProps) => {
   return (
 
     <>

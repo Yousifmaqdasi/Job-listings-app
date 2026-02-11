@@ -2,13 +2,9 @@
 
 
 import { SunMoon } from "lucide-react";
+import type { DarkModeProps } from "../types/DarkModeType";
 
-type darkModeProps = {
-    darkMode: boolean
-    setDarkMode: React.Dispatch<React.SetStateAction<boolean>>
-}
-
-export const ThemeToggle = ({darkMode, setDarkMode}: darkModeProps ) => {
+export const ThemeToggle = ({darkMode, setDarkMode}: DarkModeProps ) => {
 
   return (
 

@@ -8,7 +8,6 @@ import { Request, Response } from "express";
 
 export const getJobs = async (req: Request, res: Response) => {
 
-
     try {
         const response  = await fetch("https://jsearch.p.rapidapi.com/search?query=developer%20jobs%20in%20chicago&page=1&num_pages=1&country=us&date_posted=all", {
         headers: {
