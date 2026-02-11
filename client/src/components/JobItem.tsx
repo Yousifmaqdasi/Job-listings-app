@@ -34,6 +34,8 @@ const JobItem = ({job}: JobProps) => {
 
                 <li><span className="job-info-span">Location: </span> {job.job_location}</li>
                 <div className="job-custom-hr"></div>
+
+                <button className="apply-button">Apply</button>
                 
             </ul>
             

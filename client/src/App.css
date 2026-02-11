@@ -9,9 +9,10 @@
   --border-main: #2a2f3a;
   --text-muted: #FFFFFF80;
   --box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-  --hover-box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  --hover-box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
   --sign-up-container-shadow: 0px 0px 18px rgba(0, 0, 0, 0.9);
   --custom-hr-color: rgba(255, 255, 255, 0.08);
+  --apply-button-bg: linear-gradient(135deg, #23272f, #2e3440);
 }
 
 /* LIGHT MODE STYLING */
@@ -26,7 +27,8 @@
   --box-shadow: 0 6px 18px rgba(15, 17, 21, 0.12);
   --hover-box-shadow: 0 14px 32px rgba(15, 17, 21, 0.18);
   --sign-up-container-shadow: 0px 0px 18px rgba(0, 0, 0, 0.2);
-  --custom-hr-color: rgba(0, 0, 0, 0.08)
+  --custom-hr-color: rgba(0, 0, 0, 0.08);
+  --apply-button-bg: linear-gradient(135deg, #4f46e5, #6366f1);
 }
 /* LIGHT MODE STYLING */
 
@@ -76,7 +78,6 @@ h1{
     align-items: center;
     flex-direction: column;
     padding: 2rem;
-    min-width: 17rem;
     min-height: 22rem;
     cursor: pointer;
     gap: 2rem;
@@ -84,6 +85,7 @@ h1{
     color: var(--text-main);
     border-radius: 16px;
     box-shadow: var(--box-shadow);
+    width: 20rem;
 }
 
 .job-card-title{
@@ -215,7 +217,7 @@ a{
     font-weight: bold;
 }
 
-.browse-button, .sign-up-button, .return-home-link {
+.browse-button, .sign-up-button, .return-home-link{
   background: #161a20;          
   color: #e5e7eb;
   padding: 0.75rem 2rem;
@@ -245,7 +247,7 @@ a{
     margin: 0.75rem;
 }
 
-input, a{
+input, a, button{
     outline: none;
 }
 
@@ -377,4 +379,16 @@ input, a{
 .loading-p{
     font-size: 1.2rem;
     font-weight: bold;
+}
+
+.apply-button{
+    padding: 12px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--apply-button-bg);
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
