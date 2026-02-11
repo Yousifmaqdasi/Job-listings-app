@@ -1,26 +1,34 @@
 
 
 
+
+
 import { Request, Response } from "express";
 
 
 
-userRouter.get('/users', (req: Request, res: Response) => {
 
-})
+export const getUsers = (req: Request, res: Response) => {
 
-userRouter.get('/users/:id', (req: Request, res: Response) => {
+}
 
-})
 
-userRouter.post('/users', (req: Request, res: Response) => {
-    
-})
+export const getUsersById = (req: Request, res: Response) => {
 
-userRouter.put('/users/:id', (req: Request, res: Response) => {
+}
 
-})
 
-userRouter.delete('/users/:id', (req: Request, res: Response) => {
+export const createUser = (req: Request, res: Response) => {
 
-})
+}
+
+
+export const updateUser = (req: Request, res: Response) => {
+
+}
+
+
+export const deleteUser = (req: Request, res: Response) => {
+
+}
+
