@@ -11,52 +11,50 @@ import NavBar from "./components/NavBar";
 function App() {
   
   const [searchJob, setSearchJob] = useState("");
-  const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   const [darkMode, setDarkMode] = useState(true);
-  const [backendData, setBackendData] = useState([{}])
+  const [backendJobsData, setBackendJobsData] = useState<Job[]>([]);
 
 
-
-   // const API_URL = 'https://www.arbeitnow.com/api/job-board-api'
 
   useEffect(() => {
     const fetchJobs = async () => {
 
       try {
-        const response = await fetch("/data/jobs.data.json");
-
-        if(!response.ok) {
-          throw new Error("Could not fetch data")
-        }
-
-        const data = await response.json();
+        const response = await fetch("http://localhost:3000/api/jobs")
+        const data = await response.json()
         
-        setJobs(data);
-        setLoading(false);
+        setBackendJobsData(data.data)
+        setLoading(false)
       } 
       
       catch (error) {
         console.error(error)
       }
-    };
-    fetchJobs();
-  }, []);
+    }
+    fetchJobs()
+  }, [])
   
+
+  console.log(backendJobsData)
+  
+
+
   
   useEffect(() => {
     document.body.className = darkMode ? "" : "light-mode";
   }, [darkMode]);
 
 
-
-  const filteredJobs = jobs.filter(
-    (job) =>
-      job.position.toLowerCase().includes(searchJob.toLowerCase()) ||
-      job.company.toLowerCase().includes(searchJob.toLowerCase()),
-  );
-
   
+  const filteredJobs = backendJobsData.filter(
+    (job) => 
+      job.job_title.toLowerCase().includes(searchJob.toLowerCase()) || 
+      job.employer_name.toLowerCase().includes(searchJob.toLowerCase())
+  );
+  
+
+
   return (
   
   <div className="main-container">

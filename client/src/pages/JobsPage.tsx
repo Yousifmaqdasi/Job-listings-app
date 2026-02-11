@@ -17,7 +17,7 @@ const JobsPage = ({ loading, setSearchJob, filteredJobs }: Props) => {
 
     <div>
       {loading ? (
-        <p>Loading...</p>
+        <p>Loading jobs...</p>
       ) : (
         <>
           <JobSearchBar setSearchJob={setSearchJob} />
