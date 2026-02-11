@@ -6,9 +6,6 @@
 import { Request, Response } from "express";
 
 
-
-
-
 export const getJobs = async (req: Request, res: Response) => {
 
 
@@ -33,9 +30,6 @@ export const getJobs = async (req: Request, res: Response) => {
         res.status(500).json({message: 'Something went wrong'})
     }
 }
-
-
-
 
 
 
