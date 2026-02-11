@@ -17,7 +17,7 @@ const JobList = ({jobs}: JobListProps) => {
         {jobs.length === 0 ? <p className="no-jobs">No Jobs Available</p> : 
 
         <div className="card-container">
-          {jobs.map(job => (<JobItem key={job.id} job={job}/>))}
+          {jobs.map(job => (<JobItem key={job.job_id} job={job}/>))}
         </div>
         }
     </>
