@@ -13,7 +13,7 @@ export const getJobs = async (req: Request, res: Response) => {
     }
 
     try {
-        const response  = await fetch("https://jsearch.p.rapidapi.com/search?query=developer%20jobs%20in%20chicago&page=1&num_pages=1&country=us&date_posted=all", {
+        const response  = await fetch("https://jsearch.p.rapidapi.com/search?query=developer%20jobs%20in%20chicago&page=1&num_pages=3&country=us&date_posted=all", {
         headers: {
             'x-rapidapi-host': 'jsearch.p.rapidapi.com',
             'x-rapidapi-key': process.env.RAPIDAPI_KEY! 

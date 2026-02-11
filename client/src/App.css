@@ -387,8 +387,9 @@ input, a, button{
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: var(--apply-button-bg);
     color: white;
-    font-weight: 600;
-    font-size: 15px;
+    font-weight: bold;
+    font-size: 0.9rem;
     cursor: pointer;
     transition: all 0.25s ease;
+    margin-top: 0.5rem;
 }
