@@ -9,8 +9,12 @@ import { Request, Response } from "express";
 
 
 
-export const getJobs = (req: Request, res: Response) => {
+export const getJobs = async (req: Request, res: Response) => {
 
+    const response  = await fetch('https://www.arbeitnow.com/api/job-board-api');
+    const data = await response.json()
+
+    res.json(data)
 }
 
 
