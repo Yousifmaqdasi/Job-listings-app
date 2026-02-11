@@ -4,26 +4,34 @@
 
 import { Router } from "express";
 
-
-export const jobsRouter = Router()
-
+const jobRouter = Router()
 
 
-jobsRouter.get('/jobs', (req, res) => {
-})
 
-jobsRouter.get('/jobs/:id', (req, res) => {
+// Get job
+jobRouter
+    .get('/', getJobs)
+    .get('/:id', getJobsById)
 
-})
 
-jobsRouter.post('/jobs', (req, res) => {
+// Create job
+jobRouter
+    .post('/', createJob)
 
-})
 
-jobsRouter.put('/jobs/:id', (req, res) => {
+// Update job
+jobRouter
+    .put('/:id', updateJob)
 
-})
 
-jobsRouter.delete('/jobs/:id', (req, res) => {
+// Delete job
+jobRouter
+    .delete('/:id', deleteJob)
 
-})
+
+
+
+export default jobRouter
+
+
+

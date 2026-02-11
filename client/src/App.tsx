@@ -17,8 +17,6 @@ function App() {
   const [backendData, setBackendData] = useState([{}])
 
 
-  // API TO USE LATER IN BACKEND
-  // const API_URL = 'https://www.arbeitnow.com/api/job-board-api'
 
   useEffect(() => {
     const fetchJobs = async () => {

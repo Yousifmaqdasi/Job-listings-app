@@ -4,7 +4,7 @@
 
 import express from 'express';
 import userRouter from './routes/usersRoutes';
-import { jobsRouter } from './routes/jobsRoutes';
+import jobRouter from './routes/jobsRoutes';
 
 const app = express();
 app.use(express.json())
@@ -16,7 +16,7 @@ app.get('/', (req, res) => {
 
 
 app.use('/api/users', userRouter)
-app.use('/api/jobs', jobsRouter)
+app.use('/api/jobs', jobRouter)
 
 
 app.get('/health', (req, res) => {
