@@ -85,7 +85,7 @@ h1{
     color: var(--text-main);
     border-radius: 16px;
     box-shadow: var(--box-shadow);
-    width: 20rem;
+    width: 35rem;
 }
 
 .job-card-title{
@@ -102,7 +102,7 @@ h1{
 }
 
 .job-card-title h2 {
-    font-size: 1.75rem;
+    font-size: 1.6rem;
 }
 
 .card-container{
@@ -119,6 +119,7 @@ h1{
     flex-direction: column;
     list-style: none;
     gap: 0.5rem;
+    width: 100%;
 }
 
 .job-info-span{
@@ -392,4 +393,5 @@ input, a, button{
     cursor: pointer;
     transition: all 0.25s ease;
     margin-top: 0.5rem;
+    width: 100%;
 }

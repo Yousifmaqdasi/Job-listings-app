@@ -39,7 +39,7 @@ export const getJobs = async (req: Request, res: Response) => {
 
 
 export const getJobsById = (req: Request, res: Response) => {
-
+    
 }
 
 
