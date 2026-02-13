@@ -1,9 +1,9 @@
 
 
 
-import {Client} from 'pg';
+import {Pool} from 'pg';
 
-export const client = new Client({
+export const pool = new Pool({
     host: 'localhost',
     user: 'postgres',
     port: 5432,
@@ -13,7 +13,7 @@ export const client = new Client({
 export const connectDB = async ()  => {
 
     try {
-        await client.connect();
+        await pool.query('SELECT 1')
         console.log('Connected to postgreSQL')
     } 
     
