@@ -1,9 +1,11 @@
 
 
+
 let cachedJobs: any
 
 
 import { Request, Response } from "express";
+import id from "zod/v4/locales/id.js";
 
 
 export const getJobs = async (req: Request, res: Response) => {
@@ -39,21 +41,30 @@ export const getJobs = async (req: Request, res: Response) => {
 
 
 export const getJobsById = (req: Request, res: Response) => {
+
+    if(!cachedJobs) {
+        return res.status(400).json({message: 'No jobs have been cached yet'})
+    }
     
+    const job = cachedJobs.data.find((j: any) => j.job_id === req.params.id)
+    
+    if(!job) return res.status(404).json('Job no found')
+    
+    res.status(200).json(job)
 }
 
 
-export const createJob = (req: Request, res: Response) => {
+export const createJob = async (req: Request, res: Response) => {
 
 }
 
 
-export const updateJob = (req: Request, res: Response) => {
+export const updateJob = async (req: Request, res: Response) => {
 
 }
 
 
-export const deleteJob = (req: Request, res: Response) => {
+export const deleteJob = async (req: Request, res: Response) => {
 
 }
 

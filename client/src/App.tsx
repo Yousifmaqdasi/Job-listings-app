@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import type { Job } from "./types/JobType";
 import AppRoutes from "./routing/AppRoutes";
 import NavBar from "./components/NavBar";
+import { da } from "zod/locales";
 
 
 function App() {
@@ -29,7 +30,6 @@ function App() {
 
         const data = await response.json()
         setBackendJobsData(data.data)
-        console.log(data.data)
       } 
       
       catch (error) {
@@ -56,6 +56,7 @@ function App() {
       job.job_title.toLowerCase().includes(searchJob.toLowerCase()) || 
       job.employer_name.toLowerCase().includes(searchJob.toLowerCase())
   );
+
   
 
 

@@ -3,7 +3,6 @@
 
 import type { Job } from "../types/JobType";
 import { Link } from "react-router";
-import JobPage from "../pages/JobPage";
 
 
 type JobProps = {
@@ -12,6 +11,7 @@ type JobProps = {
 
 
 const JobItem = ({job}: JobProps) => {
+
   return (
 
     <>
