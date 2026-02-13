@@ -396,3 +396,38 @@ input, a, button{
     width: 100%;
     text-align: center;
 }
+
+.job-details-container{
+    display: flex;
+    flex-direction: column;
+    width: 85%;
+    margin: auto;
+}
+
+.job-details-title{
+    display: flex;
+    justify-content: start;
+}
+
+.job-details-title h2{
+    font-size: 2.5rem;
+}
+
+.job-page-desc {
+  line-height: 1;
+  font-size: 1rem;
+  color: var(--text-main);
+  white-space: pre-line; 
+  font-size: 1.12rem;
+  margin-top: 4.2rem;
+  letter-spacing: 0.8px;
+}
+
+
+
+
+
+
+
+
+

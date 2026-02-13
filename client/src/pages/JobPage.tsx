@@ -1,50 +1,62 @@
 
 
 
-import type { Job } from "../types/JobType"
-import { useEffect, useState } from "react"
-import { useParams } from "react-router"
-
-
+import type { Job } from "../types/JobType";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router";
 
 const JobPage = () => {
 
-    const [job, setJob] = useState<Job>()
+  const [job, setJob] = useState<Job>();
 
-    const { id } = useParams()
+  const { id } = useParams();
 
-    useEffect(() => {
+  useEffect(() => {
 
-        const getJobsById = async () => {
+    const getJobsById = async () => {
+        
+        try {
+            const response = await fetch(`http://localhost:3000/api/jobs/${id}`);
             
-            try {
-                const response = await fetch(`http://localhost:3000/api/jobs/${id}`) 
-
-                if(!response.ok) {
-                    throw new Error('Could not fetch job')
-                }
-
-                const data = await response.json()
-                setJob(data)
-                console.log(data)
-            } 
-            
-            catch (error) {
-                console.error(error)
+            if (!response.ok) {
+                throw new Error("Could not fetch job");
             }
-        }
-        getJobsById()
-    }, [id])
+            
+            const data = await response.json();
+            setJob(data);
+            
+            console.log(data);
+        } 
 
-    
+        catch (error) {
+            console.error(error);
+        }
+    };
+    getJobsById();
+    }, [id]);
+
+
 
   return (
-    <div>
-        {job?.employer_name}
-        {job?.job_title}
-        {job?.job_description}
-    </div>
-  )
-}
+    <>
+      {job && (
 
-export default JobPage
+        <div className="job-details-container">
+            
+            <div className="job-card-title job-details-title">
+                <img src={job.employer_logo} alt="logo"/>
+                <h2>{job.employer_name}</h2>
+            </div>
+            
+            <div className="job-page-desc">
+                {job.job_description}
+            </div>
+
+
+        </div>
+      )}
+    </>
+  );
+};
+
+export default JobPage;

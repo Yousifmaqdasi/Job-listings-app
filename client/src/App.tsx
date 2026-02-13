@@ -6,7 +6,6 @@ import { useState, useEffect } from "react";
 import type { Job } from "./types/JobType";
 import AppRoutes from "./routing/AppRoutes";
 import NavBar from "./components/NavBar";
-import { da } from "zod/locales";
 
 
 function App() {

@@ -19,7 +19,7 @@ const JobItem = ({job}: JobProps) => {
             
             <div className="job-card-title">
                  <img src={job.employer_logo} alt="logo"/>
-                <h2>{job.employer_name}</h2>
+                 <h2>{job.employer_name}</h2>
             </div>
 
 
@@ -37,7 +37,7 @@ const JobItem = ({job}: JobProps) => {
                 <li><span className="job-info-span">Location: </span> {job.job_location}</li>
                 <div className="job-custom-hr"></div>
 
-                <Link className="apply-button" to={`/jobs/${job.job_id}`}>Apply</Link>
+                <Link className="apply-button" to={`/jobs/${job.job_id}`}>View Details</Link>
                 
             </ul>
             
