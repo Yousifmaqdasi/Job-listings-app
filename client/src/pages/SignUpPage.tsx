@@ -3,8 +3,7 @@
 
 import { Link } from "react-router";
 import {useForm, type SubmitHandler} from 'react-hook-form';
-import { signUpformSchema } from "../schemas/FormSchema";
-import type { signUpForm } from "../types/SignUpFormType";
+import { signUpformSchema, type SignUpForm } from "../schemas/FormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 
@@ -13,11 +12,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 const SignUpPage = () => {
 
   const {register, handleSubmit, formState: {errors, isSubmitting}} = 
-    useForm<signUpForm>({
+    useForm<SignUpForm>({
       resolver: zodResolver(signUpformSchema)
   })
 
-  const onSubmit: SubmitHandler<signUpForm> = async (data) => {
+  const onSubmit: SubmitHandler<SignUpForm> = async (data) => {
 
     try {
       const response = await fetch('http://localhost:3000/api/users', {

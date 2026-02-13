@@ -3,8 +3,7 @@
 
 import { Link } from "react-router";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import { signInFormSchema } from "../schemas/FormSchema";
-import type { signInForm } from "../types/SignInFormType";
+import { signInFormSchema, type SignInForm } from "../schemas/FormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 
@@ -13,12 +12,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 const SignInPage = () => {
 
   const {register, handleSubmit, formState: {errors, isSubmitting}} = 
-    useForm<signInForm>({
+    useForm<SignInForm>({
       resolver: zodResolver(signInFormSchema)
   })
   
 
-  const onSubmit: SubmitHandler<signInForm> = async (data) => {
+  const onSubmit: SubmitHandler<SignInForm> = async (data) => {
 
     //ENABLE THIS LATER 
     // try {

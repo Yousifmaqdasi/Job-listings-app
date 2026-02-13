@@ -1,7 +1,7 @@
 
 
-
 import * as z from 'zod';
+
 
 
 export const signUpformSchema = z.object({
@@ -9,14 +9,14 @@ export const signUpformSchema = z.object({
     firstName: z
     .string()
     .trim()
-    .min(3, 'First name must be at least 3 characters')
+    .min(2, 'First name must be at least 2 characters')
     .max(40, 'Too long! First name must be 40 characters or less')
     .regex(/^[A-Za-z]+$/, 'First name can only contain letters'),
 
     lastName: z
     .string()
     .trim()
-    .min(3, 'Last name must be at least 3 characters')
+    .min(2, 'Last name must be at least 2 characters')
     .max(40, 'Too long! Last name must be 40 characters or less')
     .regex(/^[A-Za-z]+$/, 'Last name can only contain letters'),
     
@@ -40,6 +40,11 @@ export const signUpformSchema = z.object({
 })
 
 
+export type SignUpForm = z.infer<typeof signUpformSchema>
+
+
+
+
 
 export const signInFormSchema = z.object({
     
@@ -52,3 +57,5 @@ export const signInFormSchema = z.object({
     .min(1, 'Password is required')
 })
 
+
+export type SignInForm = z.infer<typeof signInFormSchema>

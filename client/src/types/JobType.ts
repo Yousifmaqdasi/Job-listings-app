@@ -1,7 +1,6 @@
 
 
 
-
 export type Job = {
     job_id: string;
     employer_name: string;
