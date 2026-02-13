@@ -7,8 +7,10 @@ import HomePage from "../pages/HomePage";
 import SignUpPage from "../pages/SignUpPage";
 import SignInPage from "../pages/SignInPage";
 import NotFoundPage from "../pages/NotFoundPage";
-import type { Job } from "../types/JobType";
 import JobsPage from "../pages/JobsPage";
+import JobPage from "../pages/JobPage";
+import type { Job } from "../types/JobType";
+
 
 
 type Props = {
@@ -28,6 +30,8 @@ const AppRoutes = ({loading, setSearchJob, filteredJobs}: Props) => {
       <Route path="/" element={<HomePage/>}/>
   
       <Route path="jobs" element={<JobsPage loading={loading} setSearchJob={setSearchJob} filteredJobs={filteredJobs}/>}/>
+
+      <Route path="jobs/:id" element={<JobPage/>}/>
 
       <Route path="signup" element={<SignUpPage/>}/>
 

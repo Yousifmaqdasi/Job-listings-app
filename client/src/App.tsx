@@ -29,6 +29,7 @@ function App() {
 
         const data = await response.json()
         setBackendJobsData(data.data)
+        console.log(data.data)
       } 
       
       catch (error) {

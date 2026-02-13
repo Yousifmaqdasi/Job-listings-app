@@ -394,4 +394,5 @@ input, a, button{
     transition: all 0.25s ease;
     margin-top: 0.5rem;
     width: 100%;
+    text-align: center;
 }

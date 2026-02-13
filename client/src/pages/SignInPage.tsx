@@ -19,25 +19,24 @@ const SignInPage = () => {
 
   const onSubmit: SubmitHandler<SignInForm> = async (data) => {
 
-    //ENABLE THIS LATER 
-    // try {
-    //   const response = await fetch('http://localhost:3000/signin', {
-    //     method: 'POST',
-    //     headers: {'Content-Type': 'application/json'},
-    //     body: JSON.stringify(data)
-    //   })
+    try {
+      const response = await fetch('http://localhost:3000/signin', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      })
 
-    //   if(!response.ok) {
-    //     throw new Error('Sign in failed')
-    //   }
+      if(!response.ok) {
+        throw new Error('Sign in failed')
+      }
 
-    //   const result = await response.json()
-    //   console.log(result)
-    // } 
+      const result = await response.json()
+      console.log(result)
+    } 
     
-    // catch (error) {
-    //   console.error(error)
-    // }
+    catch (error) {
+      console.error(error)
+    }
   }
 
 

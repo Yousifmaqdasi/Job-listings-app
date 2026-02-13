@@ -1,7 +1,9 @@
 
 
 
-import type { Job } from "../types/JobType"
+import type { Job } from "../types/JobType";
+import { Link } from "react-router";
+import JobPage from "../pages/JobPage";
 
 
 type JobProps = {
@@ -35,7 +37,7 @@ const JobItem = ({job}: JobProps) => {
                 <li><span className="job-info-span">Location: </span> {job.job_location}</li>
                 <div className="job-custom-hr"></div>
 
-                <button className="apply-button">Apply</button>
+                <Link className="apply-button" to={`/jobs/${job.job_id}`}>Apply</Link>
                 
             </ul>
             
