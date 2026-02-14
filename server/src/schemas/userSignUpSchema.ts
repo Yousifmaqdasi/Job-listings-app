@@ -4,7 +4,7 @@
 import z from 'zod';
 
 
-export const signUpformSchema = z.object({
+const signUpformSchema = z.object({
 
     firstName: z
     .string()
@@ -43,6 +43,3 @@ export const signUpformSchema = z.object({
 export const validateSignUpForm = (data: unknown) => {
     return signUpformSchema.safeParse(data)
 }
-
-
-export type SignUpType = z.infer<typeof signUpformSchema>

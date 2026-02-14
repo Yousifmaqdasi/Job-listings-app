@@ -4,7 +4,7 @@
 import { Request, Response, NextFunction } from "express";
 import {pool} from '../db'
 import { notFound } from "../errors/httpErrors"; // USE THIS LATER ALONGSIDE NEXT() FOR ERROR HANDLING
-import { signUpformSchema, SignUpType, validateSignUpForm } from "../schemas/userSignUpSchema";
+import { validateSignUpForm } from "../schemas/userSignUpSchema";
 
 
 
@@ -25,6 +25,18 @@ export const getUsers = async (req: Request, res: Response) => {
 
 export const getUsersById = async (req: Request, res: Response) => {
 
+    try {
+        const {id} = req.params;
+        const user = await pool.query(`SELECT * FROM users WHERE id = $1`, [id]);
+
+        if(user.rows.length === 0) return res.status(404).json({message: 'No user was found'})
+
+        res.status(200).json(user.rows[0])
+    } 
+    
+    catch (error) {
+        res.status(500).json({error: 'Something went wrong'})
+    }
 }
 
 
