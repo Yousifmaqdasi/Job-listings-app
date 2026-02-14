@@ -400,13 +400,18 @@ input, a, button{
 .job-details-container{
     display: flex;
     flex-direction: column;
-    width: 85%;
-    margin: auto;
+    width: 60%;
+    margin: 3rem auto;
+    padding: 3rem;
+    border-radius: 0.75rem;
+    background-color: var(--bg-card);
+    box-shadow: var(--box-shadow);
 }
 
 .job-details-title{
     display: flex;
     justify-content: start;
+    margin-bottom: 1.25rem;
 }
 
 .job-details-title h2{
@@ -414,7 +419,7 @@ input, a, button{
 }
 
 .job-page-desc {
-  line-height: 1;
+  line-height: 1.7;
   font-size: 1rem;
   color: var(--text-main);
   white-space: pre-line; 
@@ -422,12 +427,3 @@ input, a, button{
   margin-top: 4.2rem;
   letter-spacing: 0.8px;
 }
-
-
-
-
-
-
-
-
-

@@ -47,6 +47,8 @@ const JobPage = () => {
                 <img src={job.employer_logo} alt="logo"/>
                 <h2>{job.employer_name}</h2>
             </div>
+
+            <div className="job-custom-hr details-hr"></div>
             
             <div className="job-page-desc">
                 {job.job_description}

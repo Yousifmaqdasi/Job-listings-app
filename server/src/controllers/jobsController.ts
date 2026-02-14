@@ -48,7 +48,7 @@ export const getJobsById = (req: Request, res: Response) => {
     
     const job = cachedJobs.data.find((j: any) => j.job_id === req.params.id)
     
-    if(!job) return res.status(404).json('Job no found')
+    if(!job) return res.status(404).json('Job not found')
     
     res.status(200).json(job)
 }
