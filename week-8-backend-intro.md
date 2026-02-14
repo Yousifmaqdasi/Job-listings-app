@@ -57,12 +57,12 @@
      - `PUT /users/:id` – Uppdatera en användare
      - `DELETE /users/:id` – Ta bort en användare
    - Implementera motsvarande routes för `jobs`. -->
-   - Koppla varje route till rätt SQL-fråga mot databasen.
+   <!-- - Koppla varje route till rätt SQL-fråga mot databasen.
 
 ### 7. Testa alla routes med Thunder Client eller Postman
    - Installera Thunder Client som ett tillägg i VS Code, eller använd Postman.
    - Testa varje endpoint och verifiera att rätt data returneras.
-   - Kontrollera att HTTP-statuskoderna är korrekta (t.ex. 200 för OK, 201 för skapad, 404 för ej hittad).
+   - Kontrollera att HTTP-statuskoderna är korrekta (t.ex. 200 för OK, 201 för skapad, 404 för ej hittad). -->
 
 
 

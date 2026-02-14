@@ -5,7 +5,7 @@ import { Request, Response, NextFunction } from "express";
 import {pool} from '../db'
 import { notFound } from "../errors/httpErrors"; // USE THIS LATER ALONGSIDE NEXT() FOR ERROR HANDLING
 import { validateSignUpForm } from "../schemas/userSignUpSchema";
-
+import { validateUpdateUserSchema } from "../schemas/updateUserSchema";
 
 
 
@@ -46,7 +46,7 @@ export const createUser = async (req: Request, res: Response) => {
         
         const result = validateSignUpForm(req.body)
         
-        if(!result.success) return res.status(400).json({message: 'Validation failed'})
+        if(!result.success) return res.status(400).json({message: 'Could not create user'})
 
         const {firstName, lastName, email, phoneNumber, password} = result.data
         
@@ -70,6 +70,22 @@ export const createUser = async (req: Request, res: Response) => {
 
 export const updateUser = async (req: Request, res: Response) => {
 
+    try {
+        const result = validateUpdateUserSchema(req.body)
+        
+        if(!result.success) return res.status(400).json({message: 'Could not update user info'})
+
+        const {firstName, lastName, email, phoneNumber} = result.data
+
+        // CONTINUE HERE LATER
+
+    } 
+    
+    catch (error) {
+        res.status(500).json({error: 'Something went wrong'})
+    }
+
+    
 }
 
 

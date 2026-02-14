@@ -29,9 +29,9 @@ userRouter
     .post('/', createUser)
 
 
-// Update user
+// Update user, (using patch here because user might only want to change a specific thing rather than updating everything)
 userRouter
-    .put('/:id', updateUser)
+    .patch('/:id', updateUser)
 
 
 // Delete user
