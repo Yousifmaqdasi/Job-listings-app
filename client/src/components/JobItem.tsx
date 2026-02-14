@@ -18,8 +18,8 @@ const JobItem = ({job}: JobProps) => {
         <div className="job-card">
             
             <div className="job-card-title">
-                 <img src={job.employer_logo} alt="logo"/>
-                 <h2>{job.employer_name}</h2>
+                {job.employer_logo && <img src={job.employer_logo} alt="logo"/> }
+                <h2>{job.employer_name}</h2>
             </div>
 
 
@@ -27,10 +27,10 @@ const JobItem = ({job}: JobProps) => {
                 <li><span className="job-info-span">Position: </span>{job.job_title}</li>
                 <div className="job-custom-hr"></div>
 
-                <li><span className="job-info-span">Posted: </span>{job.job_posted_at}</li>
+                <li><span className="job-info-span">Posted: </span>{job.job_posted_at ? job.job_posted_at : "-" }</li>
                 <div className="job-custom-hr"></div>
 
-                <li><span className="job-info-span">Contract: </span>{job.job_employment_type}</li>
+                <li><span className="job-info-span">Contract: </span>{job.job_employment_type ? job.job_employment_type : "Not specified"}</li>
                 <div className="job-custom-hr"></div>
 
 

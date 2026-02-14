@@ -44,7 +44,7 @@ const JobPage = () => {
         <div className="job-details-container">
             
             <div className="job-card-title job-details-title">
-                <img src={job.employer_logo} alt="logo"/>
+                {job.employer_logo && <img src={job.employer_logo} alt="logo"/> }
                 <h2>{job.employer_name}</h2>
             </div>
 

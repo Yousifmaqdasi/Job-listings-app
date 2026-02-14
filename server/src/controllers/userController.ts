@@ -4,6 +4,7 @@
 import { Request, Response, NextFunction } from "express";
 import {pool} from '../db'
 import { notFound } from "../errors/httpErrors"; // USE THIS LATER ALONGSIDE NEXT() FOR ERROR HANDLING
+import { signUpformSchema, SignUpType, validateSignUpForm } from "../schemas/userSignUpSchema";
 
 
 
@@ -30,6 +31,11 @@ export const getUsersById = async (req: Request, res: Response) => {
 export const createUser = async (req: Request, res: Response) => {
 
     try {
+
+        const result = validateSignUpForm(req.body)
+
+        if(!result.success) return res.status(400).json({message: 'Validation failed'})
+
         const {firstName, lastName, email, phoneNumber, password} = req.body
         
         const data = await pool.query (
