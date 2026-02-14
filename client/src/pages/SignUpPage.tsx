@@ -5,13 +5,10 @@ import { Link } from "react-router";
 import {useForm, type SubmitHandler} from 'react-hook-form';
 import { signUpformSchema, type SignUpForm } from "../schemas/FormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "react-router";
 
 
 
 const SignUpPage = () => {
-
-  const navigate = useNavigate()
 
   const {register, handleSubmit, formState: {errors, isSubmitting}} = 
     useForm<SignUpForm>({
@@ -33,8 +30,6 @@ const SignUpPage = () => {
 
       const result = await response.json();
       console.log(result)
-
-      navigate('/', {state: {success: true}})
     } 
     
     catch (error) {
