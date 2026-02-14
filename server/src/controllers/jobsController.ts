@@ -1,10 +1,11 @@
 
 
 
-let cachedJobs: any
-
-
 import { Request, Response } from "express";
+import { jobsResponseSchema, Job } from "../schemas/jobSchema";
+
+
+let cachedJobs: { data: Job[] } | null = null
 
 
 export const getJobs = async (req: Request, res: Response) => {
@@ -26,9 +27,14 @@ export const getJobs = async (req: Request, res: Response) => {
         }
         
         const data = await response.json()
+
+        const validatedData = jobsResponseSchema.safeParse(data)
+
+        if(!validatedData.success) return res.status(500).json({message: 'Invalid API response'})
         
-        cachedJobs = data
-        res.json(data)
+        cachedJobs = validatedData.data
+
+        res.json(validatedData.data)
     } 
     
     catch (error) {
@@ -44,7 +50,7 @@ export const getJobsById = (req: Request, res: Response) => {
         return res.status(400).json({message: 'No jobs have been cached yet'})
     }
     
-    const job = cachedJobs.data.find((j: any) => j.job_id === req.params.id)
+    const job = cachedJobs.data.find((j => j.job_id === req.params.id))
     
     if(!job) return res.status(404).json('Job not found')
     
