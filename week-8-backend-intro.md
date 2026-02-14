@@ -1,6 +1,6 @@
 
 
-# Vecka 8 – Introduktion till backend: Node.js, Express och SQL
+<!-- # Vecka 8 – Introduktion till backend: Node.js, Express och SQL
 
 ## User stories
 - Som utvecklare vill jag skapa ett backend-API för JobChaser som lagrar användare och jobbansökningar i en SQL-databas, så att data kan sparas permanent och hanteras via ett strukturerat gränssnitt.
@@ -13,7 +13,7 @@
 - SQL-databaser med fokus på PostgreSQL i Node.js-projekt
 - Enklare databasmodellering
 
-## Uppgift
+## Uppgift -->
 
 <!-- ### 1. Skapa ett nytt backend-projekt
    - Skapa en ny mapp för ditt backend-projekt (t.ex. `jobchaser-api` eller `server`).
