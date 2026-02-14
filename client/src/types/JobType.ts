@@ -9,7 +9,9 @@ export type Job = {
     job_employment_type: string; 
     job_posted_at: string;       
     job_location: string;       
-    job_description?: string 
+    job_description?: string;
+    employer_website?: string;
+    job_apply_link?: string
 };
 
 

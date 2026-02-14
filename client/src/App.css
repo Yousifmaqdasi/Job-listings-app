@@ -25,7 +25,7 @@
   --border-main: #e2e8f0; 
   --text-muted: #64748b;
   --box-shadow: 0 6px 18px rgba(15, 17, 21, 0.12);
-  --hover-box-shadow: 0 14px 32px rgba(15, 17, 21, 0.18);
+  --hover-box-shadow: 0 3px 12px rgba(15, 17, 21, 0.2);
   --sign-up-container-shadow: 0px 0px 18px rgba(0, 0, 0, 0.2);
   --custom-hr-color: rgba(0, 0, 0, 0.08);
   --apply-button-bg: linear-gradient(135deg, #4f46e5, #6366f1);
@@ -230,7 +230,7 @@ a{
   border: 1px solid #2a2f3a;
 }
 
-.browse-button:hover, .sign-up-button:hover, .return-home-link:hover, .apply-button:hover{
+.browse-button:hover, .sign-up-button:hover, .return-home-link:hover, .apply-button:hover, .job-details-links a:hover{
     box-shadow: var(--hover-box-shadow);       
     transform: translateY(-1px); 
     background-color: rgba(27, 32, 39, 1)
@@ -402,7 +402,7 @@ input, a, button{
     flex-direction: column;
     width: 60%;
     margin: 3rem auto;
-    padding: 3rem;
+    padding: 7.5rem;
     border-radius: 0.75rem;
     background-color: var(--bg-card);
     box-shadow: var(--box-shadow);
@@ -412,6 +412,7 @@ input, a, button{
     display: flex;
     justify-content: start;
     margin-bottom: 1.25rem;
+    cursor: pointer;
 }
 
 .job-details-title h2{
@@ -419,11 +420,28 @@ input, a, button{
 }
 
 .job-page-desc {
-  line-height: 1.7;
+  line-height: 1.35;
   font-size: 1rem;
   color: var(--text-main);
   white-space: pre-line; 
   font-size: 1.12rem;
   margin-top: 4.2rem;
   letter-spacing: 0.8px;
+}
+
+.job-details-links{
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.job-details-links a{
+    background: var(--apply-button-bg);
+    color: white;
+    padding: 0.8rem;
+    border-radius: 0.65rem;
+    width: 25%;
+    text-align: center;
+    transition: all 0.2s ease;
 }

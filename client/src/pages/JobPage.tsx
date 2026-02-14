@@ -54,7 +54,11 @@ const JobPage = () => {
                 {job.job_description}
             </div>
 
-
+            <div className="job-details-links">
+                <a href={job.job_apply_link} target="_blank">Apply for this job</a>
+                <a href={job.employer_website} target="_blank">Visit company website</a>
+            </div>
+            
         </div>
       )}
     </>
