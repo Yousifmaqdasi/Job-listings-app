@@ -9,8 +9,6 @@ import { useNavigate } from "react-router";
 
 
 
-
-
 const SignUpPage = () => {
 
   const navigate = useNavigate()
@@ -36,7 +34,7 @@ const SignUpPage = () => {
       const result = await response.json();
       console.log(result)
 
-      navigate('/signin')
+      navigate('/', {state: {success: true}})
     } 
     
     catch (error) {

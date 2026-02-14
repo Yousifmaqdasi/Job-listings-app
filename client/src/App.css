@@ -445,3 +445,16 @@ input, a, button{
     text-align: center;
     transition: all 0.2s ease;
 }
+
+.success-message {
+  margin: 20px auto;
+  padding: 12px 20px;
+  background-color: #1f3d2bd3;
+  color: #8ff0b3;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 1rem;
+  position: fixed;
+  top: 30px;
+  font-weight: bold;
+}
