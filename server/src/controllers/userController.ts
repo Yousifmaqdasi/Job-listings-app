@@ -31,12 +31,12 @@ export const getUsersById = async (req: Request, res: Response) => {
 export const createUser = async (req: Request, res: Response) => {
 
     try {
-
+        
         const result = validateSignUpForm(req.body)
-
+        
         if(!result.success) return res.status(400).json({message: 'Validation failed'})
 
-        const {firstName, lastName, email, phoneNumber, password} = req.body
+        const {firstName, lastName, email, phoneNumber, password} = result.data
         
         const data = await pool.query (
             `INSERT INTO users 
