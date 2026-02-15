@@ -14,6 +14,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [darkMode, setDarkMode] = useState(true);
   const [backendJobsData, setBackendJobsData] = useState<Job[]>([]);
+  // const [currentPage, setCurrentPage] = useState<number>(1) THIS IS FOR PAGINATION LATER
 
 
 
@@ -21,7 +22,7 @@ function App() {
     const fetchJobs = async () => {
 
       try {
-        const response = await fetch("http://localhost:3000/api/jobs")
+        const response = await fetch(`http://localhost:3000/api/jobs`)
 
         if(!response.ok) {
           throw new Error(`Request failed: ${response.status}`)
@@ -40,7 +41,7 @@ function App() {
       }
     }
     fetchJobs()
-  }, [])
+  },[])
   
 
   
@@ -57,14 +58,17 @@ function App() {
   );
 
   
-
-
+  
   return (
   
   <div className="main-container">
 
     <NavBar darkMode={darkMode} setDarkMode={setDarkMode}/>
-    <AppRoutes loading={loading} setSearchJob={setSearchJob} filteredJobs={filteredJobs}/>
+
+    <AppRoutes 
+    loading={loading} 
+    setSearchJob={setSearchJob} 
+    filteredJobs={filteredJobs}/>
 
   </div>
 

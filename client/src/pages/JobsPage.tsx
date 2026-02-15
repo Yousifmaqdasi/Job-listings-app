@@ -23,6 +23,7 @@ const JobsPage = ({ loading, setSearchJob, filteredJobs }: Props) => {
           <JobSearchBar setSearchJob={setSearchJob} />
           <JobList jobs={filteredJobs} />
         </>
+
       )}
     </div>
   );

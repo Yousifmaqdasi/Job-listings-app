@@ -16,7 +16,7 @@ import type { Job } from "../types/JobType";
 type Props = {
   loading: boolean;
   setSearchJob: React.Dispatch<React.SetStateAction<string>>;
-  filteredJobs: Job[]
+  filteredJobs: Job[];
 }
 
 
@@ -29,7 +29,10 @@ const AppRoutes = ({loading, setSearchJob, filteredJobs}: Props) => {
 
       <Route path="/" element={<HomePage/>}/>
   
-      <Route path="jobs" element={<JobsPage loading={loading} setSearchJob={setSearchJob} filteredJobs={filteredJobs}/>}/>
+      <Route path="jobs" element={<JobsPage 
+      loading={loading} 
+      setSearchJob={setSearchJob} 
+      filteredJobs={filteredJobs}/>}/>
 
       <Route path="jobs/:id" element={<JobPage/>}/>
 

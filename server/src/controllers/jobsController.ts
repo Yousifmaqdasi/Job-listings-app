@@ -4,10 +4,11 @@
 import { Request, Response, NextFunction } from "express";
 import { jobsResponseSchema, Job } from "../schemas/jobSchema";
 import { notFound } from "../errors/httpErrors";
-import { error } from "node:console";
 
 
 let cachedJobs: { data: Job[] } | null = null
+
+// ADD PAGINATION
 
 
 export const getJobs = async (req: Request, res: Response, next: NextFunction) => {
@@ -17,12 +18,13 @@ export const getJobs = async (req: Request, res: Response, next: NextFunction) =
     }
     
     try {
-        const response  = await fetch("https://jsearch.p.rapidapi.com/search?query=developer%20jobs&page=1&num_pages=1&country=us&date_posted=all", {
+        const response  = await fetch(`https://data.usajobs.gov/api/search`, {
             headers: {
-                'x-rapidapi-host': 'jsearch.p.rapidapi.com',
-                'x-rapidapi-key': process.env.RAPIDAPI_KEY! 
-            }
-        });
+                "Host": 'data.usajobs.gov',          
+                "User-Agent": process.env.USAJOBS_USER_AGENT!,          
+                "Authorization-Key": process.env.USAJOBS_API_KEY!     
+            }  
+        })
         
         if(!response.ok) {
             return next(new Error('API request failed'))
