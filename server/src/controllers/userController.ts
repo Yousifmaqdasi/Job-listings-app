@@ -10,22 +10,24 @@ import bcrypt from 'bcrypt'
 
 
 
-export const getUsers = async (req: Request, res: Response) => {
+export const getUsers = async (req: Request, res: Response, next: NextFunction) => {
     
     try {
         const data = await pool.query('SELECT id, first_name, last_name, email FROM users')
-        if(data.rowCount === 0) return res.status(404).json({message: 'No users were found'})
+
+        if(data.rowCount === 0) return next(notFound('No users were found'))
+
         res.status(200).json(data.rows);
     } 
     
     catch (error) {
-        res.status(500).json({error: 'Something went wrong'})
+        next(error)
     }
 }
 
 
 
-export const getUsersById = async (req: Request, res: Response) => {
+export const getUsersById = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
         const {id} = req.params;
@@ -34,18 +36,18 @@ export const getUsersById = async (req: Request, res: Response) => {
             FROM users WHERE id = $1`, [id]
         );
 
-        if(data.rowCount === 0) return res.status(404).json({message: 'User was not found'})
+        if(data.rowCount === 0) return next(notFound('User was not found'))
 
         res.status(200).json(data.rows[0])
     } 
     
     catch (error) {
-        res.status(500).json({error: 'Something went wrong'})
+        next(error)
     }
 }
 
 
-export const createUser = async (req: Request, res: Response) => {
+export const createUser = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
         const result = validateSignUpForm(req.body)
@@ -68,13 +70,13 @@ export const createUser = async (req: Request, res: Response) => {
     } 
     
     catch (error) {
-        res.status(500).json({error: 'Something went wrong'})
+        next(error)
     }
 }
 
 
 
-export const updateUser = async (req: Request, res: Response) => {
+export const updateUser = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
         const {id} = req.params
@@ -91,19 +93,19 @@ export const updateUser = async (req: Request, res: Response) => {
             [firstName, lastName, email, phoneNumber, id]
         )
 
-        if(data.rowCount === 0) return res.status(404).json({message: 'User was not found'})
+        if(data.rowCount === 0) return next(notFound('User was not found'))
 
         res.status(200).json(data.rows[0])
     } 
     
     catch (error) {
-        res.status(500).json({error: 'Something went wrong'})
+        next(error)
     }
 }
 
 
 
-export const deleteUser = async (req: Request, res: Response) => {
+export const deleteUser = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
         const {id} = req.params 
@@ -112,13 +114,13 @@ export const deleteUser = async (req: Request, res: Response) => {
             WHERE id = $1`, [id]
         )
 
-        if(data.rowCount === 0) return res.status(404).json({message: 'User was not found'})
+        if(data.rowCount === 0) return next(notFound('User was not found'))
         
         res.status(204).send()
     } 
     
     catch (error) {
-        res.status(500).json({error: 'Something went wrong'})
+        next(error)
     }
 }
 

@@ -76,6 +76,7 @@
 - Vad är en **route** i backend-sammanhang och hur fungerar den?
 - Vilka problem löser Express.js och varför används det istället för att bygga allt från grunden?
 
+
 ### SQL och databaser
 - Vad är SQL och vad står förkortningen för?
 - Vilka är de vanligaste SQL-databaserna (PostgreSQL, MySQL, SQLite, SQL Server) och vad skiljer dem åt?
@@ -87,12 +88,14 @@
   - **Främmande nyckel (foreign key)** – referens till en primärnyckel i en annan tabell
   - **Relation** – koppling mellan tabeller
 
+
 ### Databasmodellering
 - Vad är ett ER-diagram (Entity-Relationship) och varför är det användbart?
 - Förklara de tre typerna av relationer och hur de används för att skapa kopplingar mellan tabeller:
   - **One-to-one** – en post relaterar till exakt en annan post
   - **One-to-many** – en post kan relatera till flera andra poster
   - **Many-to-many** – flera poster kan relatera till flera andra poster
+
 
 ### API-testning och HTTP
 - Vad är syftet med verktyg som Thunder Client och Postman?
@@ -101,6 +104,7 @@
   - **2xx** – Lyckade förfrågningar (200 OK, 201 Created, 204 No Content)
   - **4xx** – Klientfel (400 Bad Request, 401 Unauthorized, 404 Not Found)
   - **5xx** – Serverfel (500 Internal Server Error)
+
 
 ### SQL vs NoSQL
 - Vad är skillnaden mellan en SQL-databas (relationsdatabas) och en NoSQL-databas (t.ex. MongoDB)?
