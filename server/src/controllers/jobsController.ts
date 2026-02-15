@@ -1,14 +1,16 @@
 
 
 
-import { Request, Response } from "express";
+import { Request, Response, NextFunction } from "express";
 import { jobsResponseSchema, Job } from "../schemas/jobSchema";
+import { notFound } from "../errors/httpErrors";
+import { error } from "node:console";
 
 
 let cachedJobs: { data: Job[] } | null = null
 
 
-export const getJobs = async (req: Request, res: Response) => {
+export const getJobs = async (req: Request, res: Response, next: NextFunction) => {
 
     if(cachedJobs) {
         return res.json(cachedJobs)
@@ -23,14 +25,13 @@ export const getJobs = async (req: Request, res: Response) => {
         });
         
         if(!response.ok) {
-            return res.status(response.status).json({message: 'API request failed'})
+            return next(new Error('API request failed'))
         }
         
         const data = await response.json()
-
         const validatedData = jobsResponseSchema.safeParse(data)
 
-        if(!validatedData.success) return res.status(500).json({message: 'Invalid API response'})
+        if(!validatedData.success) return next(new Error('Invalid API response'))
         
         cachedJobs = validatedData.data
 
@@ -38,21 +39,21 @@ export const getJobs = async (req: Request, res: Response) => {
     } 
     
     catch (error) {
-        res.status(500).json({message: 'Something went wrong'})
+        next(error)
     }
 }
 
 
 
-export const getJobsById = (req: Request, res: Response) => {
+export const getJobsById = (req: Request, res: Response, next: NextFunction) => {
 
     if(!cachedJobs) {
-        return res.status(400).json({message: 'No jobs have been cached yet'})
+        return next(notFound('No job was found'))
     }
     
     const job = cachedJobs.data.find((j => j.job_id === req.params.id))
     
-    if(!job) return res.status(404).json('Job not found')
+    if(!job) return next(notFound('No job was found'))
     
     res.status(200).json(job)
 }
