@@ -12,7 +12,7 @@ import { validateUpdateUserSchema } from "../schemas/updateUserSchema";
 export const getUsers = async (req: Request, res: Response) => {
     
     try {
-        const data = await pool.query('SELECT * FROM users')
+        const data = await pool.query('SELECT id, first_name, last_name, email FROM users')
         res.status(200).json(data.rows);
     } 
     
@@ -27,9 +27,9 @@ export const getUsersById = async (req: Request, res: Response) => {
 
     try {
         const {id} = req.params;
-        const user = await pool.query(`SELECT * FROM users WHERE id = $1`, [id]);
+        const user = await pool.query(`SELECT id, first_name, last_name, email FROM users WHERE id = $1`, [id]);
 
-        if(user.rows.length === 0) return res.status(404).json({message: 'No user was found'})
+        if(user.rowCount === 0) return res.status(404).json({message: 'No user was found'})
 
         res.status(200).json(user.rows[0])
     } 
@@ -43,7 +43,6 @@ export const getUsersById = async (req: Request, res: Response) => {
 export const createUser = async (req: Request, res: Response) => {
 
     try {
-        
         const result = validateSignUpForm(req.body)
         
         if(!result.success) return res.status(400).json({message: 'Could not create user'})
@@ -71,21 +70,28 @@ export const createUser = async (req: Request, res: Response) => {
 export const updateUser = async (req: Request, res: Response) => {
 
     try {
+        const {id} = req.params
         const result = validateUpdateUserSchema(req.body)
         
         if(!result.success) return res.status(400).json({message: 'Could not update user info'})
 
         const {firstName, lastName, email, phoneNumber} = result.data
 
-        // CONTINUE HERE LATER
+        const data = await pool.query(
+            'UPDATE users SET first_name = $1, last_name = $2, email = $3,  phone_number = $4 WHERE id = $5 RETURNING *',
+            [firstName, lastName, email, phoneNumber, id]
+        )
 
+        if(data.rowCount === 0) return res.status(404).json({message: 'User not found'})
+
+        res.status(200).json(data.rows[0])
+
+        // CHANGE PATCH TO PUT
     } 
     
     catch (error) {
         res.status(500).json({error: 'Something went wrong'})
     }
-
-    
 }
 
 
