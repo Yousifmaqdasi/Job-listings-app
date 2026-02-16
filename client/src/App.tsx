@@ -14,8 +14,6 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [darkMode, setDarkMode] = useState(true);
   const [backendJobsData, setBackendJobsData] = useState<Job[]>([]);
-  // const [currentPage, setCurrentPage] = useState<number>(1) THIS IS FOR PAGINATION LATER
-
 
 
   useEffect(() => {
