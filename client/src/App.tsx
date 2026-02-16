@@ -14,7 +14,8 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [darkMode, setDarkMode] = useState(true);
   const [backendJobsData, setBackendJobsData] = useState<Job[]>([]);
-
+  const [page, setPage] = useState<number>(1)
+  
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -61,12 +62,13 @@ function App() {
   
   <div className="main-container">
 
-    <NavBar darkMode={darkMode} setDarkMode={setDarkMode}/>
+    <NavBar darkMode={darkMode} setDarkMode={setDarkMode} currentPage={page}/>
 
     <AppRoutes 
     loading={loading} 
     setSearchJob={setSearchJob} 
-    filteredJobs={filteredJobs}/>
+    filteredJobs={filteredJobs}
+    setPage={setPage}/>
 
   </div>
 

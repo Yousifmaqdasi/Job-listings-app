@@ -4,13 +4,17 @@
 import { Link } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 
+
+
 type NavBarProps = {
   darkMode: boolean
   setDarkMode: React.Dispatch<React.SetStateAction<boolean>>
+  currentPage: number
 }
 
 
-const NavBar = ({ darkMode, setDarkMode}: NavBarProps) => {
+const NavBar = ({ darkMode, setDarkMode, currentPage}: NavBarProps) => {
+
   return (
 
     <>
@@ -23,7 +27,7 @@ const NavBar = ({ darkMode, setDarkMode}: NavBarProps) => {
         <ul className="link-container">
 
           <li>
-            <Link to={`/jobs`}>Jobs</Link>
+            <Link to={`/jobs?page=${currentPage}`}>Jobs</Link>
           </li>
 
           <li>
