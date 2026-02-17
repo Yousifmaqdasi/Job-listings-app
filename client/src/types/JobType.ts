@@ -2,16 +2,14 @@
 
 
 export type Job = {
-    job_id: string;
-    employer_name: string;
-    employer_logo: string;       
-    job_title: string;           
-    job_employment_type: string; 
-    job_posted_at: string;       
-    job_location: string;       
-    job_description?: string;
-    employer_website?: string;
-    job_apply_link?: string
+    slug: string;
+    company_name: string;
+    title: string;           
+    job_types: string[];
+    created_at: number;  // You need to take this then do new Date(the number multiplied by 1000)   
+    location: string;       
+    description: string;
+    url?: string
 };
 
 

@@ -44,20 +44,17 @@ const JobPage = () => {
         <div className="job-details-container">
             
             <div className="job-card-title job-details-title">
-                {job.employer_logo && <img src={job.employer_logo} alt="logo"/> }
-                <h2>{job.employer_name}</h2>
+                <h2>{job.company_name}</h2>
             </div>
 
             <div className="job-custom-hr details-hr"></div>
             
             <div className="job-page-desc">
-                {job.job_description}
+                {job.description}
             </div>
 
             <div className="job-details-links">
-                <a href={job.job_apply_link} target="_blank">Apply for this job</a>
-                {job.employer_website && <a href={job.employer_website} target="_blank">Visit company website</a>}
-                
+                <a href={job.url} target="_blank">Apply for this job</a>
             </div>
 
         </div>

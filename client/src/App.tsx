@@ -30,6 +30,7 @@ function App() {
         }
 
         const data = await response.json()
+        console.log(data)
         setBackendJobsData(data.data)
       } 
       
@@ -54,8 +55,8 @@ function App() {
   
   const filteredJobs = backendJobsData.filter(
     (job) => 
-      job.job_title.toLowerCase().includes(searchJob.toLowerCase()) || 
-      job.employer_name.toLowerCase().includes(searchJob.toLowerCase())
+      job.title.toLowerCase().includes(searchJob.toLowerCase()) || 
+      job.company_name.toLowerCase().includes(searchJob.toLowerCase())
   );
 
   

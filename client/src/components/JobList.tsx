@@ -19,7 +19,7 @@ const JobList = ({jobs, setPage}: JobListProps) => {
         {jobs.length === 0 ? <p className="no-jobs">No Jobs Available</p> : 
 
         <div className="card-container">
-          {jobs.map(job => (<JobItem key={job.job_id} job={job}/>))}
+          {jobs.map(job => (<JobItem key={job.slug} job={job}/>))}
           <NextPrevPage setPage={setPage}/>
         </div>
         }

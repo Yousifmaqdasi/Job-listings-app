@@ -11,19 +11,14 @@ import { notFound } from "../errors/httpErrors";
 
 export const getJobs = async (req: Request, res: Response, next: NextFunction) => {
 
-    const {page} = req.query
+    const {page} = req.query ||  "1"
 
     // if(cachedJobs) {
     //     return res.json(cachedJobs)
     // }
     
     try {
-        const response  = await fetch(`https://jsearch.p.rapidapi.com/search?query=developer%20jobs&page=${page}&num_pages=1&country=us&date_posted=all`, {
-            headers: {
-                'x-rapidapi-key': process.env.API_KEY!,
-                'x-rapidapi-host': 'jsearch.p.rapidapi.com'
-            }
-        })
+        const response  = await fetch(`https://www.arbeitnow.com/api/job-board-api?page=${page}`)
         
         if(!response.ok) {
             return next(new Error('API request failed'))
