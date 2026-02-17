@@ -21,7 +21,9 @@ function App() {
     const fetchJobs = async () => {
 
       try {
-        const response = await fetch(`http://localhost:3000/api/jobs`)
+        setLoading(true)
+
+        const response = await fetch(`http://localhost:3000/api/jobs?page=${page}`)
 
         if(!response.ok) {
           throw new Error(`Request failed: ${response.status}`)
@@ -40,7 +42,7 @@ function App() {
       }
     }
     fetchJobs()
-  },[])
+  },[page])
   
 
   

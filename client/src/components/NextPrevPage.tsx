@@ -7,22 +7,22 @@ import { MoveLeft, MoveRight } from "lucide-react";
 
 
 type PageProps = {
-    setPage: React.Dispatch<React.SetStateAction<number>>
+  setPage: React.Dispatch<React.SetStateAction<number>>
 }
 
 const NextPrevPage = ({setPage}: PageProps) => {
-    
-    const navigate = useNavigate()
-    
-    const handleNextPageClick = () => {
-        setPage(prev => {
-            const newPage = prev + 1
-            navigate(`/jobs?page=${newPage}`);
-            return newPage
-        })
-    }
+  
+  const navigate = useNavigate()
+  
+  const handleNextPageClick = () => {
+    setPage(prev => {
+      const newPage = prev + 1
+      navigate(`/jobs?page=${newPage}`);
+      return newPage
+    })
+  }
 
-    const handlePreviousPageClick = () => {
+  const handlePreviousPageClick = () => {
     setPage(prev => {
       if(prev === 1) return 1
       const prevPage = prev - 1
@@ -30,6 +30,7 @@ const NextPrevPage = ({setPage}: PageProps) => {
       return prevPage
     })
   }
+
 
   return (
     <>
