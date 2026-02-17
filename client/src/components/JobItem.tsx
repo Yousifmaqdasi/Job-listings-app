@@ -29,7 +29,7 @@ const JobItem = ({job}: JobProps) => {
                 <li><span className="job-info-span">Posted: </span>{job.created_at ? job.created_at : "-" }</li>
                 <div className="job-custom-hr"></div>
 
-                <li><span className="job-info-span">Contract: </span>{job.job_types? job.job_types.join(", ") : "Not specified"}</li>
+                <li><span className="job-info-span">Contract: </span>{job.job_types.length !== 0? job.job_types.join(", ") : "Not specified"}</li>
                 <div className="job-custom-hr"></div>
 
 

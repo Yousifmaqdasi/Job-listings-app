@@ -50,7 +50,7 @@ const JobPage = () => {
             <div className="job-custom-hr details-hr"></div>
             
             <div className="job-page-desc">
-                {job.description}
+                <div dangerouslySetInnerHTML={{ __html: job.description }} />
             </div>
 
             <div className="job-details-links">
