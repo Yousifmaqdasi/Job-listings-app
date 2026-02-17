@@ -156,7 +156,7 @@ h1{
     color: var(--text-muted);
 }
 
-.no-jobs{
+.no-jobs, .job-not-found{
     text-align: center;
     margin-top: 5rem;
     font-size: 1.35rem;
@@ -476,3 +476,4 @@ input, a, button{
     gap: 0.6rem;
     width: 25%;
 }
+

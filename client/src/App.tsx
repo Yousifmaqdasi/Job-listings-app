@@ -9,7 +9,7 @@ import NavBar from "./components/NavBar";
 
 
 function App() {
-  
+
   const [searchJob, setSearchJob] = useState("");
   const [loading, setLoading] = useState(true);
   const [darkMode, setDarkMode] = useState(true);
@@ -19,6 +19,7 @@ function App() {
 
   useEffect(() => {
     const fetchJobs = async () => {
+
 
       try {
         setLoading(true)
@@ -30,7 +31,6 @@ function App() {
         }
 
         const data = await response.json()
-        console.log(data.data)
         setBackendJobsData(data.data)
       } 
       

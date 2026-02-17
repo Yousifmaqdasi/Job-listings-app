@@ -15,10 +15,11 @@ const JobItem = ({job}: JobProps) => {
   return (
 
     <>
+    
         <div className="job-card">
             
             <div className="job-card-title">
-                <h2>{job.company_name}</h2>
+                <h2>{job.company_name.charAt(0).toUpperCase() + job.company_name.slice(1)}</h2>
             </div>
 
 
