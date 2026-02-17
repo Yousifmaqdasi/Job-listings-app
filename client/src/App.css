@@ -464,9 +464,9 @@ input, a, button{
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: auto;
     gap: 4rem;
-    margin-bottom: 4rem;
+    width: 100%;
+    margin:  4rem 0;
 }
 
 .page-btn{
@@ -474,5 +474,5 @@ input, a, button{
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    width: 15%;
+    width: 25%;
 }

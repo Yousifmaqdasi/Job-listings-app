@@ -10,8 +10,6 @@ import NotFoundPage from "../pages/NotFoundPage";
 import JobsPage from "../pages/JobsPage";
 import JobPage from "../pages/JobPage";
 import type { Job } from "../types/JobType";
-import { useEffect } from "react";
-
 
 
 type Props = {
@@ -44,7 +42,6 @@ const AppRoutes = ({loading, setSearchJob, filteredJobs, setPage}: Props) => {
       <Route path="signin" element={<SignInPage/>}/>
 
       <Route path="*" element={<NotFoundPage/>}></Route>
-
 
     </Routes>
     </div>

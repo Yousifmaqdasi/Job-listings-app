@@ -15,7 +15,7 @@ function App() {
   const [darkMode, setDarkMode] = useState(true);
   const [backendJobsData, setBackendJobsData] = useState<Job[]>([]);
   const [page, setPage] = useState<number>(1)
-  
+
 
   useEffect(() => {
     const fetchJobs = async () => {
