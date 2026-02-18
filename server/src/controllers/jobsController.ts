@@ -8,7 +8,7 @@ import { notFound } from "../errors/httpErrors";
 
 export const getJobs = async (req: Request, res: Response, next: NextFunction) => {
 
-    const {page} = req.query ||  "1"
+    const page = req.query.page ||  "1"
     
     try {
         const response  = await fetch(`https://www.arbeitnow.com/api/job-board-api?page=${page}`)
@@ -32,10 +32,14 @@ export const getJobs = async (req: Request, res: Response, next: NextFunction) =
 
 
 
+// I SUSPECT THIS IS WHERE ITS BREAKING WHEN TRYING TO FETCH BY ID. LOOK INTO IT AND FIX IT
+
 export const getJobsById = async (req: Request, res: Response, next: NextFunction) => {
 
     const page = req.query.page || "1"
     const id = req.params.id
+
+    console.log(page)
     
     try {
         const response  = await fetch(`https://www.arbeitnow.com/api/job-board-api?page=${page}`)

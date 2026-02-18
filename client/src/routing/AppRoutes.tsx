@@ -16,11 +16,11 @@ type Props = {
   loading: boolean;
   setSearchJob: React.Dispatch<React.SetStateAction<string>>;
   filteredJobs: Job[];
-  setPage:  React.Dispatch<React.SetStateAction<number>>
+  setCurrentPage:  React.Dispatch<React.SetStateAction<number>>
 }
 
 
-const AppRoutes = ({loading, setSearchJob, filteredJobs, setPage}: Props) => {
+const AppRoutes = ({loading, setSearchJob, filteredJobs, setCurrentPage}: Props) => {
 
   return (
     <div>
@@ -33,7 +33,7 @@ const AppRoutes = ({loading, setSearchJob, filteredJobs, setPage}: Props) => {
       loading={loading} 
       setSearchJob={setSearchJob} 
       filteredJobs={filteredJobs} 
-      setPage={setPage}/>}/>
+      setCurrentPage={setCurrentPage}/>}/>
 
       <Route path="jobs/:id" element={<JobPage/>}/>
 

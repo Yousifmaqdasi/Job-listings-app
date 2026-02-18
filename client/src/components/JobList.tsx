@@ -9,10 +9,10 @@ import NextPrevPage from "./NextPrevPage";
 
 type JobListProps = {
   jobs: Job[]
-  setPage: React.Dispatch<React.SetStateAction<number>>
+  setCurrentPage: React.Dispatch<React.SetStateAction<number>>
 }
 
-const JobList = ({jobs, setPage}: JobListProps) => {
+const JobList = ({jobs, setCurrentPage}: JobListProps) => {
   return (
 
     <>
@@ -20,7 +20,7 @@ const JobList = ({jobs, setPage}: JobListProps) => {
 
         <div className="card-container">
           {jobs.map(job => (<JobItem key={job.slug} job={job}/>))}
-          <NextPrevPage setPage={setPage}/>
+          <NextPrevPage setCurrentPage={setCurrentPage}/>
         </div>
         }
     </>

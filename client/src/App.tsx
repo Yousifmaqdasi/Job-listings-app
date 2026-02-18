@@ -11,27 +11,26 @@ import NavBar from "./components/NavBar";
 function App() {
 
   const [searchJob, setSearchJob] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
-  const [backendJobsData, setBackendJobsData] = useState<Job[]>([]);
-  const [page, setPage] = useState<number>(1)
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [currentPage, setCurrentPage] = useState<number>(1)
 
 
   useEffect(() => {
     const fetchJobs = async () => {
 
-
       try {
         setLoading(true)
 
-        const response = await fetch(`http://localhost:3000/api/jobs?page=${page}`)
+        const response = await fetch(`http://localhost:3000/api/jobs?page=${currentPage}`)
 
         if(!response.ok) {
           throw new Error(`Request failed: ${response.status}`)
         }
 
         const data = await response.json()
-        setBackendJobsData(data.data)
+        setJobs(data.data)
       } 
       
       catch (error) {
@@ -43,17 +42,15 @@ function App() {
       }
     }
     fetchJobs()
-  },[page])
+  },[currentPage])
   
 
-  
   useEffect(() => {
     document.body.className = darkMode ? "" : "light-mode";
   }, [darkMode]);
 
 
-  
-  const filteredJobs = backendJobsData.filter(
+  const filteredJobs = jobs.filter(
     (job) => 
       job.title.toLowerCase().includes(searchJob.toLowerCase()) || 
       job.company_name.toLowerCase().includes(searchJob.toLowerCase())
@@ -65,13 +62,13 @@ function App() {
   
   <div className="main-container">
 
-    <NavBar darkMode={darkMode} setDarkMode={setDarkMode} currentPage={page}/>
+    <NavBar darkMode={darkMode} setDarkMode={setDarkMode} currentPage={currentPage}/>
 
     <AppRoutes 
     loading={loading} 
     setSearchJob={setSearchJob} 
     filteredJobs={filteredJobs}
-    setPage={setPage}/>
+    setCurrentPage={setCurrentPage}/>
 
   </div>
 

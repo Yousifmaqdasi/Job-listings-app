@@ -10,11 +10,11 @@ type Props = {
   loading: boolean;
   setSearchJob: React.Dispatch<React.SetStateAction<string>>;
   filteredJobs: Job[];
-  setPage: React.Dispatch<React.SetStateAction<number>>
+  setCurrentPage: React.Dispatch<React.SetStateAction<number>>
 };
 
 
-const JobsPage = ({ loading, setSearchJob, filteredJobs, setPage}: Props) => {
+const JobsPage = ({ loading, setSearchJob, filteredJobs, setCurrentPage}: Props) => {
 
   return (
 
@@ -26,7 +26,7 @@ const JobsPage = ({ loading, setSearchJob, filteredJobs, setPage}: Props) => {
           <JobSearchBar setSearchJob={setSearchJob} />
           <JobList 
           jobs={filteredJobs}
-          setPage={setPage} />
+          setCurrentPage={setCurrentPage} />
         </>
 
       )}
