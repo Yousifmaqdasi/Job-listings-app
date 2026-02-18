@@ -5,7 +5,12 @@ import type { Job } from "../types/JobType";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
 
-const JobPage = () => {
+
+type Props = {
+  currentPage: number
+}
+
+const JobPage = ({currentPage}: Props) => {
 
   const [job, setJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(true)
@@ -20,14 +25,14 @@ const JobPage = () => {
         try {
           setLoading(true)
 
-            const response = await fetch(`http://localhost:3000/api/jobs/${id}`);
+            const response = await fetch(`http://localhost:3000/api/jobs/${id}?page=${currentPage}`);
             
             if (!response.ok) {
                 setJob(null)
                 setJobNotFound(true)
                 setTimeout(() => {
                   navigate('/')
-                }, 3000);
+                }, 2000);
 
                 return
             }

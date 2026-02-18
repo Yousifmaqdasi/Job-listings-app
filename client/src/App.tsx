@@ -68,7 +68,8 @@ function App() {
     loading={loading} 
     setSearchJob={setSearchJob} 
     filteredJobs={filteredJobs}
-    setCurrentPage={setCurrentPage}/>
+    setCurrentPage={setCurrentPage}
+    currentPage={currentPage}/>
 
   </div>
 
