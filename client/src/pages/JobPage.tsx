@@ -20,6 +20,8 @@ const JobPage = ({currentPage}: Props) => {
 
   useEffect(() => {
 
+    let timer: number;
+
     const getJobsById = async () => {
         
         try {
@@ -30,10 +32,10 @@ const JobPage = ({currentPage}: Props) => {
             if (!response.ok) {
                 setJob(null)
                 setJobNotFound(true)
-                setTimeout(() => {
+
+               timer = setTimeout(() => {
                   navigate('/')
                 }, 2000);
-
                 return
             }
             
@@ -50,7 +52,10 @@ const JobPage = ({currentPage}: Props) => {
         }
     };
     getJobsById();
-    }, [id]);
+
+    return () => clearTimeout(timer)
+
+    }, [id, currentPage, navigate]);
 
 
 
