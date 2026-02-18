@@ -3,11 +3,8 @@
 
 import { Request, Response, NextFunction } from "express";
 import {pool} from '../db'
-import { notFound } from "../errors/httpErrors"; // USE THIS LATER ALONGSIDE NEXT() FOR ERROR HANDLING
-import { validateSignUpForm } from "../schemas/userSignUpSchema";
+import { notFound } from "../errors/httpErrors";
 import { validateUpdateUserSchema } from "../schemas/updateUserSchema";
-import bcrypt from 'bcrypt'
-
 
 
 export const getUsers = async (req: Request, res: Response, next: NextFunction) => {
@@ -24,7 +21,6 @@ export const getUsers = async (req: Request, res: Response, next: NextFunction) 
         next(error)
     }
 }
-
 
 
 export const getUsersById = async (req: Request, res: Response, next: NextFunction) => {
@@ -45,35 +41,6 @@ export const getUsersById = async (req: Request, res: Response, next: NextFuncti
         next(error)
     }
 }
-
-
-export const createUser = async (req: Request, res: Response, next: NextFunction) => {
-
-    try {
-        const result = validateSignUpForm(req.body)
-        
-        if(!result.success) return res.status(400).json({message: 'Could not create user'})
-
-        const {firstName, lastName, email, phoneNumber, password} = result.data
-
-        const hashedPassword = await bcrypt.hash(password, 12)
-        
-        const data = await pool.query (
-            `INSERT INTO users 
-            (first_name, last_name, email, phone_number, password_hash)
-            VALUES ($1, $2, $3, $4, $5)
-            RETURNING id, first_name, last_name, email, phone_number`,
-            [firstName, lastName, email, phoneNumber, hashedPassword]
-        )
-
-        res.status(201).json(data.rows[0])
-    } 
-    
-    catch (error) {
-        next(error)
-    }
-}
-
 
 
 export const updateUser = async (req: Request, res: Response, next: NextFunction) => {

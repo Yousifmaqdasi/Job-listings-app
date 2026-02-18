@@ -9,6 +9,7 @@ type PageProps = {
 }
 
 const NextPrevPage = ({setCurrentPage}: PageProps) => {
+  
   const handleNextPageClick = () => {
   setCurrentPage(prev => prev + 1)
 }

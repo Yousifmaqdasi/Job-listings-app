@@ -6,7 +6,6 @@ import { useState, useEffect } from "react";
 import type { Job } from "./types/JobType";
 import AppRoutes from "./routing/AppRoutes";
 import NavBar from "./components/NavBar";
-
 import { useSearchParams } from "react-router-dom";
 
 
