@@ -55,7 +55,7 @@ const JobPage = ({currentPage}: Props) => {
 
     return () => clearTimeout(timer)
 
-    }, [id, currentPage, navigate]);
+  }, [id, currentPage, navigate]);
 
 
 
