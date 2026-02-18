@@ -22,7 +22,7 @@ const SignUpPage = () => {
   const onSubmit: SubmitHandler<SignUpForm> = async (data) => {
 
     try {
-      const response = await fetch('http://localhost:3000/api/users', {
+      const response = await fetch('http://localhost:3000/api/auth/register', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(data)
@@ -33,6 +33,7 @@ const SignUpPage = () => {
       }
 
       const result = await response.json();
+      console.log('User was created!')
       console.log(result)
       navigate('/signin')
     } 

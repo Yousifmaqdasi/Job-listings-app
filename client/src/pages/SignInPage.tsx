@@ -20,7 +20,7 @@ const SignInPage = () => {
   const onSubmit: SubmitHandler<SignInForm> = async (data) => {
 
     try {
-      const response = await fetch('http://localhost:3000/signin', {
+      const response = await fetch('http://localhost:3000/api/auth/login', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(data)
