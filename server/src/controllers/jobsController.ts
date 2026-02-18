@@ -31,9 +31,6 @@ export const getJobs = async (req: Request, res: Response, next: NextFunction) =
 }
 
 
-
-// I SUSPECT THIS IS WHERE ITS BREAKING WHEN TRYING TO FETCH BY ID. LOOK INTO IT AND FIX IT
-
 export const getJobsById = async (req: Request, res: Response, next: NextFunction) => {
 
     const page = req.query.page || "1"

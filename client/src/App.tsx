@@ -7,14 +7,18 @@ import type { Job } from "./types/JobType";
 import AppRoutes from "./routing/AppRoutes";
 import NavBar from "./components/NavBar";
 
+import { useSearchParams } from "react-router-dom";
+
 
 function App() {
 
+  const [searchParams, setSearchParams] = useSearchParams();
+  const pageFromUrl = Number(searchParams.get("page")) || 1;
+  const [currentPage, setCurrentPage] = useState<number>(pageFromUrl);
   const [searchJob, setSearchJob] = useState("");
   const [loading, setLoading] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
   const [jobs, setJobs] = useState<Job[]>([]);
-  const [currentPage, setCurrentPage] = useState<number>(1)
 
 
   useEffect(() => {
@@ -56,6 +60,9 @@ function App() {
       job.company_name.toLowerCase().includes(searchJob.toLowerCase())
   );
 
+  useEffect(() => {
+  setSearchParams({ page: currentPage.toString() });
+}, [currentPage]);
   
   
   return (
