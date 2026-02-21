@@ -5,8 +5,6 @@ import { validateSignUpForm } from "../schemas/userSignUpSchema";
 import { validateSignInForm } from "../schemas/userSignInSchema";
 import bcrypt from 'bcrypt';
 import {pool} from '../db';
-import { notFound } from "../errors/httpErrors";
-
 
 
 

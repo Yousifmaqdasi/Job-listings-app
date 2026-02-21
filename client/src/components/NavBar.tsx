@@ -31,10 +31,6 @@ const NavBar = ({ darkMode, setDarkMode, currentPage}: NavBarProps) => {
           </li>
 
           <li>
-            <Link to="/signup">Sign up</Link>
-          </li>
-
-          <li>
             <Link to="/signin">Sign in</Link>
           </li>
 
