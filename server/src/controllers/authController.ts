@@ -43,6 +43,7 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
 export const login = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
+
         const result = validateSignInForm(req.body);
         if(!result.success) return res.status(400).json({message: 'Could not login'})
 
@@ -71,7 +72,7 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
             {expiresIn: '1d'}
         )
 
-        res.json(token)
+        res.status(200).json({token: token})
     } 
     
     catch (error) {
