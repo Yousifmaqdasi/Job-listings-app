@@ -63,19 +63,22 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
 
         const {email, password} = result.data
 
-        const data = await pool.query (
-            `SELECT id, email, first_name, password_hash
-            FROM users 
-            WHERE email = $1`,
-            [email]
-        )
+        const userInfo = await db
+        .select({
+            id: usersTable.id,
+            email: usersTable.email,
+            firstName: usersTable.firstName,
+            passwordHash: usersTable.password
+        })
+        .from(usersTable)
+        .where(eq(usersTable.email, email))
 
-        const user = data.rows[0]
+        const user = userInfo[0]
+
         
         if(!user) return res.status(400).json({message: 'Invalid credentials'})
             
-
-        const passwordMatch = await bcrypt.compare(password, user.password_hash)
+        const passwordMatch = await bcrypt.compare(password, user.passwordHash)
 
         if(!passwordMatch) return res.status(400).json({message: 'Invalid credentials'})
 
