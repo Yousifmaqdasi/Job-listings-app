@@ -18,6 +18,16 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
   const [jobs, setJobs] = useState<Job[]>([]);
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+
+
+  useEffect(() => {
+    const token = localStorage.getItem("token")
+
+    if(token) {
+      setIsAuthenticated(true)
+    }
+  }, [])
 
 
   useEffect(() => {
@@ -68,14 +78,19 @@ function App() {
   
   <div className="main-container">
 
-    <NavBar darkMode={darkMode} setDarkMode={setDarkMode} currentPage={currentPage}/>
+    <NavBar 
+    darkMode={darkMode} 
+    setDarkMode={setDarkMode} 
+    currentPage={currentPage}
+    isAuthenticated={isAuthenticated}/>
 
     <AppRoutes 
     loading={loading} 
     setSearchJob={setSearchJob} 
     filteredJobs={filteredJobs}
     setCurrentPage={setCurrentPage}
-    currentPage={currentPage}/>
+    currentPage={currentPage}
+    isAuthenticated={isAuthenticated}/>
 
   </div>
 

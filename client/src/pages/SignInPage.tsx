@@ -5,11 +5,13 @@ import { Link } from "react-router";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { signInFormSchema, type SignInForm } from "../schemas/FormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-
+import { useNavigate } from "react-router";
 
 
 
 const SignInPage = () => {
+
+  const navigate = useNavigate()
 
   const {register, handleSubmit, formState: {errors, isSubmitting}} = 
     useForm<SignInForm>({
@@ -31,7 +33,14 @@ const SignInPage = () => {
       }
 
       const result = await response.json()
-      console.log(result)
+
+      if(result.token) {
+        localStorage.setItem("token", result.token)
+        navigate('/')
+        window.location.reload()
+      }
+
+      console.log('Logged in successfully!')
     } 
     
     catch (error) {

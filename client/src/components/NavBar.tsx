@@ -7,13 +7,14 @@ import ThemeToggle from "./ThemeToggle";
 
 
 type NavBarProps = {
-  darkMode: boolean
-  setDarkMode: React.Dispatch<React.SetStateAction<boolean>>
-  currentPage: number
+  darkMode: boolean;
+  setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
+  currentPage: number;
+  isAuthenticated: boolean;
 }
 
 
-const NavBar = ({ darkMode, setDarkMode, currentPage}: NavBarProps) => {
+const NavBar = ({ darkMode, setDarkMode, currentPage, isAuthenticated}: NavBarProps) => {
 
   return (
 
@@ -29,10 +30,25 @@ const NavBar = ({ darkMode, setDarkMode, currentPage}: NavBarProps) => {
           <li>
             <Link to={`/jobs?page=${currentPage}`}>Jobs</Link>
           </li>
-
+          
+          {!isAuthenticated && 
           <li>
             <Link to="/signin">Sign in</Link>
           </li>
+          }
+
+          {isAuthenticated &&
+          <li>
+            <Link to={"/profile"}>Profile</Link>
+          </li>
+          }
+
+          {isAuthenticated &&
+          <li>
+            <Link to={"/myjobs"}>Saved Jobs</Link>
+          </li>
+          }
+          
 
           <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} />
         </ul>
