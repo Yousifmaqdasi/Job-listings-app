@@ -4,8 +4,10 @@ import { Request, Response, NextFunction } from "express";
 import { validateSignUpForm } from "../schemas/userSignUpSchema";
 import { validateSignInForm } from "../schemas/userSignInSchema";
 import bcrypt from 'bcrypt';
-import { pool } from "../database/index";
-import jwt from 'jsonwebtoken'
+import jwt from 'jsonwebtoken';
+import { db } from "../database";
+import { usersTable } from "../database/schema";
+import { eq } from "drizzle-orm";
 
 
 
@@ -19,18 +21,30 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
 
         const hashedPassword = await bcrypt.hash(password, 12)
         
-        const data = await pool.query (
-            `INSERT INTO users 
-            (first_name, last_name, email, phone_number, password_hash)
-            VALUES ($1, $2, $3, $4, $5)
-            ON CONFLICT (email) DO NOTHING
-            RETURNING id, first_name, last_name, email, phone_number`,
-            [firstName, lastName, email, phoneNumber, hashedPassword]
-        )
 
-        if(data.rowCount === 0) return res.status(409).json({message: 'User already exists'})
+        const newUser = await db
+        .insert(usersTable)
+        .values({
+            firstName, 
+            lastName,
+            email,
+            phoneNumber,
+            password: hashedPassword
+        })
+        .onConflictDoNothing({target: usersTable.email})
+        .returning({
+            id: usersTable.id,
+            firstName: usersTable.firstName,
+            lastName: usersTable.lastName,
+            email: usersTable.email,
+            phoneNumber: usersTable.phoneNumber
+        })
 
-        res.status(201).json(data.rows[0])
+
+
+        if(newUser.length === 0) return res.status(409).json({message: 'User already exists'})
+
+        res.status(201).json(newUser[0])
     } 
     
     catch (error) {

@@ -2,19 +2,28 @@
 
 
 import { Request, Response, NextFunction } from "express";
-import { pool } from "../database/index";
 import { notFound } from "../errors/httpErrors";
 import { validateUpdateUserSchema } from "../schemas/updateUserSchema";
+import { db } from "../database/index";
+import { usersTable } from "../database/schema";
+import { eq } from "drizzle-orm";
 
 
 export const getUsers = async (req: Request, res: Response, next: NextFunction) => {
     
     try {
-        const data = await pool.query('SELECT id, first_name, last_name, email FROM users')
 
-        if(data.rowCount === 0) return next(notFound('No users were found'))
+        const users = await db.select({
+            id: usersTable.id,
+            firstName: usersTable.firstName,
+            lastName: usersTable.lastName,
+            email: usersTable.email
+        })
+        .from(usersTable)
 
-        res.status(200).json(data.rows);
+        if(users.length === 0) return next(notFound("No users were found"))
+        
+        res.status(200).json(users)
     } 
     
     catch (error) {
@@ -27,14 +36,20 @@ export const getUsersById = async (req: Request, res: Response, next: NextFuncti
 
     try {
         const {id} = req.params;
-        const data = await pool.query(
-            `SELECT id, first_name, last_name, email, phone_number
-            FROM users WHERE id = $1`, [id]
-        );
 
-        if(data.rowCount === 0) return next(notFound('User was not found'))
-
-        res.status(200).json(data.rows[0])
+        const user = await db.select({
+            id: usersTable.id,
+            firstName: usersTable.firstName,
+            lastName: usersTable.lastName,
+            email: usersTable.email,
+            phoneNumber: usersTable.phoneNumber
+        })
+        .from(usersTable)
+        .where(eq(usersTable.id, Number(id)))
+        
+        if(user.length === 0) return next(notFound("User was not found"))
+        
+        res.status(200).json(user[0])
     } 
     
     catch (error) {
@@ -53,16 +68,27 @@ export const updateUser = async (req: Request, res: Response, next: NextFunction
 
         const {firstName, lastName, email, phoneNumber} = result.data
 
-        const data = await pool.query (
-           `UPDATE users 
-            SET first_name = $1, last_name = $2, email = $3, phone_number = $4 WHERE id = $5 
-            RETURNING id, first_name, last_name, email, phone_number`,
-            [firstName, lastName, email, phoneNumber, id]
-        )
+        const updatedUser = await db
+        .update(usersTable)
+        .set({
+            firstName,
+            lastName,
+            email,
+            phoneNumber
+        })
+        .where(eq(usersTable.id, Number(id)))
+        .returning({
+            id: usersTable.id,
+            firstName: usersTable.firstName,
+            lastName: usersTable.lastName,
+            email: usersTable.email,
+            phoneNumber: usersTable.phoneNumber
+        })
 
-        if(data.rowCount === 0) return next(notFound('User was not found'))
+        
+        if(updatedUser.length === 0) return next(notFound('User was not found'))
 
-        res.status(200).json(data.rows[0])
+        res.status(200).json(updatedUser[0])
     } 
     
     catch (error) {
@@ -76,12 +102,14 @@ export const deleteUser = async (req: Request, res: Response, next: NextFunction
 
     try {
         const {id} = req.params 
-        const data = await pool.query(
-            `DELETE FROM users 
-            WHERE id = $1`, [id]
-        )
 
-        if(data.rowCount === 0) return next(notFound('User was not found'))
+        
+        const deletedUser = await db
+        .delete(usersTable)
+        .where(eq(usersTable.id, Number(id)))
+        .returning({id: usersTable.id})
+
+        if(deletedUser.length === 0) return next(notFound('User was not found'))
         
         res.status(204).send()
     } 

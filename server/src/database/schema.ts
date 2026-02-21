@@ -4,7 +4,7 @@
 import { bigint, pgTable, varchar, text, timestamp } from "drizzle-orm/pg-core";
 
 
-const usersTable = pgTable("users", {
+export const usersTable = pgTable("users", {
 
     id: bigint("id", {mode: "number"})
     .primaryKey()
