@@ -4,7 +4,7 @@ import { Request, Response, NextFunction } from "express";
 import { validateSignUpForm } from "../schemas/userSignUpSchema";
 import { validateSignInForm } from "../schemas/userSignInSchema";
 import bcrypt from 'bcrypt';
-import {pool} from '../db';
+import { pool } from "../database/index";
 import jwt from 'jsonwebtoken'
 
 

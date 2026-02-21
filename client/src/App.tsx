@@ -27,6 +27,7 @@ function App() {
     if(token) {
       setIsAuthenticated(true)
     }
+
   }, [])
 
 

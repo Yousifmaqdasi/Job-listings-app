@@ -2,7 +2,7 @@
 
 
 import { Request, Response, NextFunction } from "express";
-import {pool} from '../db'
+import { pool } from "../database/index";
 import { notFound } from "../errors/httpErrors";
 import { validateUpdateUserSchema } from "../schemas/updateUserSchema";
 

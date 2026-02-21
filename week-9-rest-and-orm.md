@@ -1,22 +1,22 @@
 
 
-# Vecka 9 – REST API och Drizzle ORM
+<!-- # Vecka 9 – REST API och Drizzle ORM
 
 ## User stories
 - Som klient (frontend) vill jag kunna hämta en lista av jobb från ett REST API, så att jag kan visa tillgängliga jobbansökningar i användargränssnittet.
 - Som klient vill jag kunna skapa, uppdatera och ta bort jobb via API:et, så att användare kan hantera sina jobbansökningar.
-- Som klient vill jag kunna hantera användare (`users`) som är kopplade till jobb, så att varje jobbansökning kan spåras till rätt användare.
-
+- Som klient vill jag kunna hantera användare (`users`) som är kopplade till jobb, så att varje jobbansökning kan spåras till rätt användare. -->
+<!-- 
 ## Teknikfokus
 - **REST-arkitektur** – Standard för att designa API:er
 - **CRUD-endpoints i Express** – Implementera Create, Read, Update, Delete
 - **Drizzle ORM** – Typesäker databashantering för TypeScript
-- **Felhantering i API** – Returnera korrekta statuskoder och felmeddelanden
+- **Felhantering i API** – Returnera korrekta statuskoder och felmeddelanden -->
 
 ## Uppgift
 
 ### 1. Sätt upp Drizzle ORM i projektet
-   - Installera Drizzle med `npm install drizzle-orm pg` och `npm install -D drizzle-kit @types/pg`.
+   <!-- - Installera Drizzle med `npm install drizzle-orm pg` och `npm install -D drizzle-kit @types/pg`. -->
    - Skapa en `db`-mapp med:
      - `schema.ts` – definiera dina tabeller (users, jobs) med Drizzle-syntax.
      - `index.ts` – exportera databasanslutningen.
