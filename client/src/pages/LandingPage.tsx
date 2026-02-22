@@ -4,7 +4,7 @@
 import { Search, Zap, ShieldCheck } from "lucide-react"
 import { Link } from "react-router"
 
-const HomePage = () => {
+const LandingPage = () => {
 
 
   return (
@@ -27,5 +27,5 @@ const HomePage = () => {
   )
 }
 
-export default HomePage
+export default LandingPage
 

@@ -5,7 +5,7 @@
 import express from 'express';
 import { Request, Response, NextFunction } from 'express';
 import userRouter from './routes/usersRoutes';
-import jobRouter from './routes/jobsRoutes';
+import jobApiRouter from './routes/jobsApiRoutes';
 import { authRouter } from './routes/authRoutes';
 import cors from 'cors'
 
@@ -21,7 +21,7 @@ app.get('/', (req, res) => {
 
 
 app.use('/api/users', userRouter)
-app.use('/api/jobs', jobRouter)
+app.use('/api/jobs', jobApiRouter)
 app.use('/api/auth', authRouter)
 
 

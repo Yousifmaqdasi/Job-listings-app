@@ -5,7 +5,7 @@ import { Request, Response, NextFunction } from "express";
 import { notFound } from "../errors/httpErrors";
 import { validateUpdateUserSchema } from "../schemas/updateUserSchema";
 import { db } from "../database/index";
-import { usersTable } from "../database/schema";
+import { usersTable } from "../database/schemas/userSchema";
 import { eq } from "drizzle-orm";
 
 

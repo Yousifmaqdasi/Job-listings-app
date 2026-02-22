@@ -6,7 +6,7 @@ import { validateSignInForm } from "../schemas/userSignInSchema";
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { db } from "../database";
-import { usersTable } from "../database/schema";
+import { usersTable } from "../database/schemas/userSchema";
 import { eq } from "drizzle-orm";
 
 
@@ -84,7 +84,7 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
 
 
         const token = jwt.sign(
-            {userId: user.id},
+            {userId: user.id, firstName: user.firstName},
             process.env.JWT_SECRET!,
             {expiresIn: '1d'}
         )

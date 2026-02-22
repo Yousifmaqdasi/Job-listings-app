@@ -6,22 +6,22 @@ import { Router } from "express";
 
 import { 
     getJobs, 
-    getJobsById
+    getJobsById, 
+    addJob, 
+    replaceJob, 
+    updateJobFields, 
+    removeJob 
 } 
 from "../controllers/jobsController";
+
 
 
 const jobRouter = Router()
 
 
-// Get job
-jobRouter
-.get('/', getJobs)
-.get('/:id', getJobsById)
-
-
-
-export default jobRouter
-
-
-
+jobRouter.get("/", getJobs);
+jobRouter.get("/:id", getJobsById);
+jobRouter.post("/", addJob);
+jobRouter.put("/:id", replaceJob);
+jobRouter.patch("/:id", updateJobFields);
+jobRouter.delete("/:id", removeJob);

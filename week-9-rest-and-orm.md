@@ -17,12 +17,12 @@
 
 ### 1. Sätt upp Drizzle ORM i projektet
    <!-- - Installera Drizzle med `npm install drizzle-orm pg` och `npm install -D drizzle-kit @types/pg`. -->
-   - Skapa en `db`-mapp med:
+   <!-- - Skapa en `db`-mapp med:
      - `schema.ts` – definiera dina tabeller (users, jobs) med Drizzle-syntax.
      - `index.ts` – exportera databasanslutningen.
    - Konfigurera `drizzle.config.ts` för migrationer.
    - Kör `npx drizzle-kit generate` för att generera migrationer.
-   - Kör `npx drizzle-kit migrate` för att applicera dem på databasen.
+   - Kör `npx drizzle-kit migrate` för att applicera dem på databasen. -->
 
 ### 2. Implementera REST-endpoints för jobs
    - Skapa en `routes/jobs.ts`-fil för att organisera dina routes.

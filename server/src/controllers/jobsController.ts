@@ -1,64 +1,44 @@
 
 
 
-import { Request, Response, NextFunction } from "express";
-import { jobsResponseSchema, Job } from "../schemas/jobSchema";
-import { notFound } from "../errors/httpErrors";
+
+import { Request, Response, NextFunction } from "express"
 
 
-export const getJobs = async (req: Request, res: Response, next: NextFunction) => {
 
-    const page = req.query.page ||  "1"
-    
-    try {
-        const response  = await fetch(`https://www.arbeitnow.com/api/job-board-api?page=${page}`)
-        
-        if(!response.ok) {
-            return next(new Error('API request failed'))
-        }
-        
-        const data = await response.json()
-        const validatedData = jobsResponseSchema.safeParse(data)
 
-        if(!validatedData.success) return next(new Error('Invalid API response'))
+export const getJobs = (req: Request, res: Response, next: NextFunction) => {
 
-        res.json(validatedData.data)
-    } 
-    
-    catch (error) {
-        next(error)
-    }
 }
 
 
-export const getJobsById = async (req: Request, res: Response, next: NextFunction) => {
 
-    const page = req.query.page || "1"
-    const id = req.params.id
 
-    console.log(page)
-    
-    try {
-        const response  = await fetch(`https://www.arbeitnow.com/api/job-board-api?page=${page}`)
-        
-        if(!response.ok) {
-            return next(new Error('API request failed'))
-        }
-        
-        const data = await response.json()
-        const validatedData = jobsResponseSchema.safeParse(data)
+export const getJobsById = (req: Request, res: Response, next: NextFunction) => {
 
-        if(!validatedData.success) return next(new Error('Invalid API response'))
-
-        const job = validatedData.data?.data.find((job: Job) => job.slug === id)
-
-        if(!job) return next(notFound('No job was found'))
-
-        res.json(job)
-    } 
-    
-    catch (error) {
-        next(error)
-    }
 }
 
+
+
+
+export const addJob = (req: Request, res: Response, next: NextFunction) => {
+
+}
+
+
+
+export const replaceJob = (req: Request, res: Response, next: NextFunction) => {
+
+}
+
+
+
+export const updateJobFields = (req: Request, res: Response, next: NextFunction) => {
+
+}
+
+
+
+export const removeJob = (req: Request, res: Response, next: NextFunction) => {
+
+}
