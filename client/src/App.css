@@ -23,7 +23,7 @@
   --bg-card: #ffffff;   
   --bg-input: #f8fafc;  
   --text-main: #0f1115;
-   --text-main-hover: #030405;
+   --text-main-hover: rgb(0, 0, 0);
   --border-main: #e2e8f0; 
   --text-muted: #64748b;
   --box-shadow: 0 4px 10px rgba(15, 17, 21, 0.12);
@@ -95,7 +95,8 @@ h1{
     color: var(--text-main);
     border-radius: 16px;
     box-shadow: var(--box-shadow);
-    width: 35rem;
+    width: 20rem;
+    font-size: 0.9rem;
 }
 
 .job-card-title{
@@ -112,7 +113,7 @@ h1{
 }
 
 .job-card-title h2 {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
 }
 
 .card-container{
@@ -134,7 +135,7 @@ h1{
 
 .job-info-span{
     font-weight: 600;
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     color: var(--text-muted);
     padding-right: 0.4rem;
 }
@@ -391,18 +392,21 @@ input, a, button{
 }
 
 .apply-button{
+    display: flex;
+    align-items: center;
     padding: 12px 0;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: var(--apply-button-bg);
     color: white;
     font-weight: bold;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     cursor: pointer;
     transition: all 0.25s ease;
     margin-top: 0.5rem;
-    width: 100%;
     text-align: center;
+    width: 60%;
+    padding-left: 2rem;
 }
 
 .job-details-container{
@@ -504,7 +508,7 @@ input, a, button{
     transform: translateY(-2.5px);
 }
 
-.nav-container-1 ul{
+.nav-container-1 ul, .nav-container-not-auth ul{
     display: flex;
     align-items: center;
     gap: 2rem;
@@ -556,12 +560,12 @@ input, a, button{
     margin-bottom: 1.2rem;
 }
 
+.job-search-title p{
+    color: var(--text-muted);
+}
+
 .nav a {
-  text-decoration: none;
-  padding: 6px 0;
-  position: relative;
-  font-weight: 500;
-  color: var(--text-main);
+    padding-bottom: 0.3rem;
 }
 
 .nav a:hover {
@@ -571,4 +575,38 @@ input, a, button{
 .nav a.active {
   color: var(--active-link);
   border-bottom: 2px solid var(--active-link-border);
+}
+
+.job-apply-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-container-not-auth{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.nav-container-not-auth a{
+    cursor: pointer;
+}
+
+.hero-img{
+    width: 25rem;
+}
+
+.dashboard-hero-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+}
+
+.hero-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
 }

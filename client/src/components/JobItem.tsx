@@ -3,6 +3,7 @@
 
 import type { Job } from "../types/JobType";
 import { Link } from "react-router";
+import { Heart, ChevronRight } from "lucide-react";
 
 
 type JobProps = {
@@ -37,7 +38,13 @@ const JobItem = ({job}: JobProps) => {
                 <li><span className="job-info-span">Location: </span> {job.location}</li>
                 <div className="job-custom-hr"></div>
 
-                <Link className="apply-button" to={`/jobs/${job.slug}`}>View Details</Link>
+                <div className="job-apply-container">
+                    <Link className="apply-button" to={`/jobs/${job.slug}`}>
+                    <ChevronRight/>View Details
+                    </Link>
+                    <Heart></Heart>
+                </div>
+                
                 
             </ul>
             

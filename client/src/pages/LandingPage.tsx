@@ -11,8 +11,8 @@ const LandingPage = () => {
     <div className="hero-section">
 
       <div className="hero-section-text">
-          <h2>Find Your Next Opportunity Faster</h2>
-          <p>Browse thousands of verified job listings from trusted companies. Simple search. Real opportunities.</p>
+        <h2>Find Your Next Opportunity Faster</h2>
+        <p>Browse thousands of verified job listings from trusted companies. Simple search. Real opportunities.</p>
       </div>
 
       <div className="homepage-buttons">

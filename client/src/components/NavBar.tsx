@@ -16,15 +16,14 @@ type NavBarProps = {
 
 
 const NavBar = ({ darkMode, setDarkMode, currentPage, isAuthenticated}: NavBarProps) => {
-
-  const user = localStorage.getItem('firstName')
+  
 
   return (
 
     <>
       <nav className="nav-main-container">
 
-        <div className="nav-container-1">
+        <div className={isAuthenticated ? "nav-container-1" : "nav-container-not-auth"}>
 
           <NavLink to="/" className="job-chaser-title">
           <Briefcase className="briefcase-icon"></Briefcase>
@@ -58,14 +57,17 @@ const NavBar = ({ darkMode, setDarkMode, currentPage, isAuthenticated}: NavBarPr
         </div>
         
 
+        {isAuthenticated &&
         <div className="nav-container-2">
           <div className="nav-div-user">
             <CircleUserRound className="user-icon"></CircleUserRound>
-            {user &&<div className="user-name-div">{user?.charAt(0).toUpperCase() + user?.slice(1)}</div>}
+            <div className="user-name-div">My account</div>
             <ChevronDown className="arrow-down-icon"></ChevronDown>
           </div>
           <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} />
         </div>
+        }
+        
 
 
       </nav>
