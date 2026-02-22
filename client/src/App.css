@@ -5,7 +5,7 @@
   --bg-card: #161a20;
   --bg-input: #1a1d23;
   --text-main: #e5e7eb;
-  --text-main-hover: #f3f4f6;
+  --text-main-hover: rgb(255, 255, 255);
   --border-main: #2a2f3a;
   --text-muted: #ffffffc0;
   --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
@@ -13,6 +13,8 @@
   --sign-up-container-shadow: 0px 0px 18px rgba(0, 0, 0, 0.9);
   --custom-hr-color: rgba(255, 255, 255, 0.08);
   --apply-button-bg: linear-gradient(135deg, #23272f, #2e3440);
+  --active-link: #F87171;
+  --active-link-border: #F87171;
 }
 
 /* LIGHT MODE STYLING */
@@ -21,7 +23,7 @@
   --bg-card: #ffffff;   
   --bg-input: #f8fafc;  
   --text-main: #0f1115;
-   --text-main-hover: #272c33;
+   --text-main-hover: #030405;
   --border-main: #e2e8f0; 
   --text-muted: #64748b;
   --box-shadow: 0 4px 10px rgba(15, 17, 21, 0.12);
@@ -29,6 +31,8 @@
   --sign-up-container-shadow: 0px 0px 18px rgba(0, 0, 0, 0.2);
   --custom-hr-color: rgba(0, 0, 0, 0.08);
   --apply-button-bg: linear-gradient(135deg, #4f46e5, #6366f1);
+  --active-link: #2563eb;
+  --active-link-border: #2563eb;
 }
 /* LIGHT MODE STYLING */
 
@@ -59,6 +63,7 @@ body{
     font-family: 'Inter', system-ui, sans-serif;
     background: var(--bg-main);
     color: var(--text-main);
+    letter-spacing: 0.35px;
 }
 
 h1{
@@ -74,7 +79,7 @@ h1{
 
 .header-title{
     font-size: 1.35rem;
-    font-weight: 600;
+    font-weight: 550;
 }
 
 .job-card{
@@ -482,7 +487,7 @@ input, a, button{
 .job-chaser-title{
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 1rem;
 }
 
 .nav-container-1{
@@ -531,7 +536,7 @@ input, a, button{
 }
 
 .briefcase-icon, .sun-moon-icon, .user-icon, .arrow-down-icon{
-    stroke-width: 1.8;
+    stroke-width: 1.9;
     cursor: pointer;
 }
 
@@ -540,5 +545,30 @@ input, a, button{
 }
 
 .user-name-div{
-    font-weight: 700;
+    font-weight: 600;
+}
+
+.job-search-title{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.2rem;
+}
+
+.nav a {
+  text-decoration: none;
+  padding: 6px 0;
+  position: relative;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.nav a:hover {
+  color: var(--text-main-hover);
+}
+
+.nav a.active {
+  color: var(--active-link);
+  border-bottom: 2px solid var(--active-link-border);
 }

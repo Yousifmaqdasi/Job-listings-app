@@ -13,9 +13,14 @@ const JobSearchBar = ({setSearchJob}: SearchBarProps) => {
 
     return (
         <> 
-            <div className="job-input">
-                <input onChange={handleInputChange} type="text" placeholder="Enter job title or company name" />
-            </div>
+        <div className="job-search-title">
+            <h1>Find Your Next Opportunity</h1>
+            <p>Search thousands of jobs easily </p>
+        </div>
+        
+        <div className="job-input">
+            <input onChange={handleInputChange} type="text" placeholder="Enter job title or company name" />
+        </div>
         </>
     )
 }

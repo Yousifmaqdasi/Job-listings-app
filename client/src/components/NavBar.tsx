@@ -1,7 +1,7 @@
 
 
 
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { Briefcase, ChevronDown, CircleUserRound } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
@@ -26,31 +26,31 @@ const NavBar = ({ darkMode, setDarkMode, currentPage, isAuthenticated}: NavBarPr
 
         <div className="nav-container-1">
 
-          <Link to="/" className="job-chaser-title">
+          <NavLink to="/" className="job-chaser-title">
           <Briefcase className="briefcase-icon"></Briefcase>
           <h1 className="header-title">JOB CHASER</h1>
-          </Link>
+          </NavLink>
           
-          <ul>
+          <ul className="nav">
             <li>
-              <Link to={`/jobs?page=${currentPage}`}>Jobs</Link>
+              <NavLink to={`/jobs?page=${currentPage}`}>Jobs</NavLink>
             </li>
             
             {!isAuthenticated && 
             <li>
-              <Link to="/signin">Sign in</Link>
+              <NavLink to="/signin">Sign in</NavLink>
             </li>
             }
 
             {isAuthenticated &&
             <li>
-              <Link to={"/myjobs"}>Saved Jobs</Link>
+              <NavLink to={"/myjobs"}>Saved Jobs</NavLink>
             </li>
             }
 
             {isAuthenticated &&
             <li>
-              <Link to={"/profile"}>Profile</Link>
+              <NavLink to={"/profile"}>Profile</NavLink>
             </li>
             }
 
@@ -64,7 +64,6 @@ const NavBar = ({ darkMode, setDarkMode, currentPage, isAuthenticated}: NavBarPr
             {user &&<div className="user-name-div">{user?.charAt(0).toUpperCase() + user?.slice(1)}</div>}
             <ChevronDown className="arrow-down-icon"></ChevronDown>
           </div>
-          
           <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} />
         </div>
 
