@@ -89,7 +89,7 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
             {expiresIn: '1d'}
         )
 
-        res.status(200).json({token: token})
+        res.status(200).json({token: token, firstName: user.firstName})
     } 
     
     catch (error) {

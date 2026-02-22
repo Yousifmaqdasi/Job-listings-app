@@ -24,7 +24,7 @@
    - Kör `npx drizzle-kit generate` för att generera migrationer.
    - Kör `npx drizzle-kit migrate` för att applicera dem på databasen. -->
 
-### 2. Implementera REST-endpoints för jobs
+<!-- ### 2. Implementera REST-endpoints för jobs
    - Skapa en `routes/jobs.ts`-fil för att organisera dina routes.
    - Implementera alla CRUD-endpoints:
      - `GET /jobs` – Hämta alla jobb från databasen.
@@ -32,7 +32,8 @@
      - `POST /jobs` – Skapa ett nytt jobb (validera inkommande data).
      - `PUT /jobs/:id` – Uppdatera alla fält på ett jobb.
      - `PATCH /jobs/:id` – Uppdatera enskilda fält på ett jobb.
-     - `DELETE /jobs/:id` – Ta bort ett jobb.
+     - `DELETE /jobs/:id` – Ta bort ett jobb. -->
+     
    - Använd Drizzle ORM för alla databasoperationer.
 
 ### 3. Implementera endpoints för users

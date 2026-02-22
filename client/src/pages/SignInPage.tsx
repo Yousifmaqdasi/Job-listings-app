@@ -36,11 +36,10 @@ const SignInPage = () => {
 
       if(result.token) {
         localStorage.setItem("token", result.token)
+        localStorage.setItem("firstName", result.firstName )
         navigate('/')
         window.location.reload()
       }
-
-      console.log('Logged in successfully!')
     } 
     
     catch (error) {

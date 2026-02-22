@@ -16,7 +16,7 @@ function App() {
   const [currentPage, setCurrentPage] = useState<number>(pageFromUrl);
   const [searchJob, setSearchJob] = useState("");
   const [loading, setLoading] = useState(false);
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false)
 
