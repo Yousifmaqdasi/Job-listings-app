@@ -6,10 +6,11 @@ export type Job = {
     company_name: string;
     title: string;           
     job_types: string[];
-    created_at: number;  // You need to take this then do new Date(the number multiplied by 1000)   
+    created_at: number; 
     location: string;       
     description: string;
-    url?: string
+    url?: string;
+    tags?: string[]
 };
 
 

@@ -15,24 +15,33 @@ import DashboardPage from "../pages/DashboardPage";
 import type { Job } from "../types/JobType";
 
 
+
 type Props = {
   loading: boolean;
   setSearchJob: React.Dispatch<React.SetStateAction<string>>;
   filteredJobs: Job[];
   setCurrentPage:  React.Dispatch<React.SetStateAction<number>>;
   currentPage: number;
-  isAuthenticated: boolean
+  isAuthenticated: boolean;
+  jobCategories: string[]
 }
 
 
-const AppRoutes = ({loading, setSearchJob, filteredJobs, setCurrentPage, currentPage, isAuthenticated}: Props) => {
+const AppRoutes = ({
+  loading, 
+  setSearchJob, 
+  filteredJobs, 
+  setCurrentPage, 
+  currentPage, 
+  isAuthenticated,
+  jobCategories}: Props) => {
 
   return (
 
     <>
       <Routes>
         
-        <Route path="/" element={isAuthenticated ? <DashboardPage/> : <LandingPage/>}/>
+        <Route path="/" element={isAuthenticated ? <DashboardPage jobCategories={jobCategories}/> : <LandingPage/>}/>
   
         <Route path="jobs" element={<JobsPage 
         loading={loading} 

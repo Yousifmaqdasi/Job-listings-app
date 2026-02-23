@@ -19,6 +19,9 @@ function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [jobCategories, setJobCategories] = useState<string[]>([])
+  const [showAllCategories, setShowAllCategories] = useState<boolean>(false)
+
 
 
   useEffect(() => {
@@ -27,7 +30,6 @@ function App() {
     if(token) {
       setIsAuthenticated(true)
     }
-
   }, [])
 
 
@@ -59,6 +61,7 @@ function App() {
   },[currentPage])
   
 
+
   useEffect(() => {
     document.body.className = darkMode ? "" : "light-mode";
   }, [darkMode]);
@@ -69,12 +72,27 @@ function App() {
       job.title.toLowerCase().includes(searchJob.toLowerCase()) || 
       job.company_name.toLowerCase().includes(searchJob.toLowerCase())
   );
+  
 
   useEffect(() => {
-  setSearchParams({ page: currentPage.toString() });
-}, [currentPage]);
-  
-  
+    setSearchParams({ page: currentPage.toString() });
+  }, [currentPage]);
+
+
+  useEffect(() => {
+    const categories: string[] = []
+
+    jobs.forEach(job => {
+      job.tags?.forEach(tag => {
+        if(categories.includes(tag)) return
+        categories.push(tag)
+      })
+    })
+    
+    setJobCategories(showAllCategories ? categories : categories.slice(0, 20))
+  }, [jobs, showAllCategories])
+
+
   return (
   
   <div className="main-container">
@@ -91,7 +109,9 @@ function App() {
     filteredJobs={filteredJobs}
     setCurrentPage={setCurrentPage}
     currentPage={currentPage}
-    isAuthenticated={isAuthenticated}/>
+    isAuthenticated={isAuthenticated}
+    jobCategories={jobCategories}
+    />
 
   </div>
 

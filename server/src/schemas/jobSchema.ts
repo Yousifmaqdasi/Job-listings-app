@@ -12,6 +12,7 @@ export const jobsSchema = z.object({
   location: z.string(),
   description: z.string(),
   url: z.string().optional(),
+  tags: z.array(z.string()).optional()
 })
 
 export const jobsResponseSchema = z.object({

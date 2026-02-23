@@ -13,7 +13,10 @@ type JobProps = {
 
 const JobItem = ({job}: JobProps) => {
 
+    const date = new Date(job.created_at * 1000).toLocaleDateString()
+
   return (
+
 
     <>
     
@@ -28,7 +31,7 @@ const JobItem = ({job}: JobProps) => {
                 <li><span className="job-info-span">Position: </span>{job.title}</li>
                 <div className="job-custom-hr"></div>
 
-                <li><span className="job-info-span">Posted: </span>{job.created_at ? job.created_at : "-" }</li>
+                <li><span className="job-info-span">Posted: </span>{job.created_at ? date : "-" }</li>
                 <div className="job-custom-hr"></div>
 
                 <li><span className="job-info-span">Contract: </span>{job.job_types.length !== 0? job.job_types.join(", ") : "Not specified"}</li>
@@ -37,6 +40,7 @@ const JobItem = ({job}: JobProps) => {
 
                 <li><span className="job-info-span">Location: </span> {job.location}</li>
                 <div className="job-custom-hr"></div>
+
 
                 <div className="job-apply-container">
                     <Link className="apply-button" to={`/jobs/${job.slug}`}>
