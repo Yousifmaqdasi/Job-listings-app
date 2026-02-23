@@ -237,7 +237,7 @@ a{
 }
 
 .browse-button:hover, .sign-up-button:hover, .return-home-link:hover, .apply-button:hover, 
-.job-details-links a:hover, .page-btn:hover, .search-jobs-btn:hover, .show-all-cat:hover{
+.job-details-links a:hover, .page-btn:hover, .search-jobs-btn:hover, .show-all-cat:hover, .show-less-cat:hover{
     box-shadow: var(--hover-box-shadow);       
     transform: translateY(-1px); 
     background-color: rgba(27, 32, 39, 1)
@@ -643,7 +643,7 @@ input, a, button{
     margin-bottom: 2.5rem;
 }
 
-.category-card, .show-all-cat{
+.category-card, .show-all-cat, .show-less-cat{
     all: unset;
     padding: 0.8rem 1.65rem;
     background-color: var(--bg-card);
@@ -665,7 +665,7 @@ input, a, button{
     transform: translateY(-1.6px);
 }
 
-.show-all-cat{
+.show-all-cat, .show-less-cat{
     background: var(--apply-button-bg);
     color: white;
     display: block;

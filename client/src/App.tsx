@@ -89,7 +89,7 @@ function App() {
       })
     })
     
-    setJobCategories(showAllCategories ? categories : categories.slice(0, 20))
+    setJobCategories(showAllCategories ? categories : categories.slice(0, 17))
   }, [jobs, showAllCategories])
 
 
@@ -111,6 +111,8 @@ function App() {
     currentPage={currentPage}
     isAuthenticated={isAuthenticated}
     jobCategories={jobCategories}
+    setShowAllCategories={setShowAllCategories}
+    showAllCategories={showAllCategories}
     />
 
   </div>

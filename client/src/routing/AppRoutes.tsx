@@ -1,7 +1,6 @@
 
 
 
-
 import { Routes, Route } from "react-router-dom";
 import LandingPage from "../pages/LandingPage";
 import SignUpPage from "../pages/SignUpPage";
@@ -14,62 +13,85 @@ import SavedPage from "../pages/SavedJobsPage";
 import DashboardPage from "../pages/DashboardPage";
 import type { Job } from "../types/JobType";
 
-
-
 type Props = {
   loading: boolean;
   setSearchJob: React.Dispatch<React.SetStateAction<string>>;
   filteredJobs: Job[];
-  setCurrentPage:  React.Dispatch<React.SetStateAction<number>>;
+  setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
   currentPage: number;
   isAuthenticated: boolean;
-  jobCategories: string[]
-}
-
+  jobCategories: string[];
+  setShowAllCategories: React.Dispatch<React.SetStateAction<boolean>>;
+  showAllCategories: boolean;
+};
 
 const AppRoutes = ({
-  loading, 
-  setSearchJob, 
-  filteredJobs, 
-  setCurrentPage, 
-  currentPage, 
+  loading,
+  setSearchJob,
+  filteredJobs,
+  setCurrentPage,
+  currentPage,
   isAuthenticated,
-  jobCategories}: Props) => {
-
+  jobCategories,
+  setShowAllCategories,
+  showAllCategories
+}: Props) => {
   return (
-
     <>
+    
       <Routes>
+
+        <Route
+          path="/"
+          element={
+            isAuthenticated ? (
+              <DashboardPage
+                jobCategories={jobCategories}
+                setShowAllCategories={setShowAllCategories}
+                showAllCategories={showAllCategories}
+              />
+            ) : (
+              <LandingPage />
+            )
+          }
+        />
+
+        <Route
+          path="jobs"
+          element={
+            <JobsPage
+              loading={loading}
+              setSearchJob={setSearchJob}
+              filteredJobs={filteredJobs}
+              setCurrentPage={setCurrentPage}
+            />
+          }
+        />
+
+        <Route
+          path="jobs/:id"
+          element={<JobPage currentPage={currentPage} />}
+        />
+
+        {!isAuthenticated && (
+          <>
+            <Route path="signup" element={<SignUpPage />} />
+            <Route path="signin" element={<SignInPage />} />
+          </>
+        )}
+
+        {isAuthenticated && (
+          <>
+            <Route path="profile" element={<ProfilePage />} />
+            <Route path="myjobs" element={<SavedPage />} />
+          </>
+        )}
+
+        <Route path="*" element={<NotFoundPage />}></Route>
         
-        <Route path="/" element={isAuthenticated ? <DashboardPage jobCategories={jobCategories}/> : <LandingPage/>}/>
-  
-        <Route path="jobs" element={<JobsPage 
-        loading={loading} 
-        setSearchJob={setSearchJob} 
-        filteredJobs={filteredJobs} 
-        setCurrentPage={setCurrentPage}/>}/>
-
-        <Route path="jobs/:id" element={<JobPage currentPage={currentPage}/>}/>
-
-        {!isAuthenticated && 
-        <>
-        <Route path="signup" element={<SignUpPage/>}/>
-        <Route path="signin" element={<SignInPage/>}/>
-        </>
-        }
-       
-        {isAuthenticated &&
-        <>
-        <Route path="profile" element={<ProfilePage/>}/>
-        <Route path="myjobs" element={<SavedPage/>}/>
-        </>
-        }
-        
-        <Route path="*" element={<NotFoundPage/>}></Route>
-
       </Routes>
     </>
-  )
-}
+  );
+};
 
-export default AppRoutes
+export default AppRoutes;

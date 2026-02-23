@@ -10,10 +10,12 @@ import { JobCategories } from '../components/JobCategories'
 
 type Props = {
   jobCategories: string[]
+  setShowAllCategories:  React.Dispatch<React.SetStateAction<boolean>>;
+  showAllCategories: boolean;
 }
 
 
-const DashboardPage = ({jobCategories}: Props) => {
+const DashboardPage = ({jobCategories, setShowAllCategories, showAllCategories}: Props) => {
 
   const user = localStorage.getItem('firstName')
 
@@ -23,7 +25,7 @@ const DashboardPage = ({jobCategories}: Props) => {
     <div className='dashboard-main-container'>
 
       <div className='dashboard-hero-container'>
-        
+
         <div className='hero-container'>
           <h1>Welcome, {user?.charAt(0).toUpperCase() + user?.slice(1)!}</h1>
           <p>Find and apply for your dream job with ease</p>
@@ -36,7 +38,10 @@ const DashboardPage = ({jobCategories}: Props) => {
       <img src={heroSvg} alt="hero-pic" className='hero-img'/>
       </div>
 
-      <JobCategories jobCategories={jobCategories}/>
+      <JobCategories 
+      jobCategories={jobCategories} 
+      setShowAllCategories={setShowAllCategories} 
+      showAllCategories={showAllCategories}/>
 
     </div>
 

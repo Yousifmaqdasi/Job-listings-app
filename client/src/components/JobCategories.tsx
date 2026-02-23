@@ -4,10 +4,12 @@
 
 type Props = {
   jobCategories: string[]
+  setShowAllCategories:  React.Dispatch<React.SetStateAction<boolean>>;
+  showAllCategories: boolean;
 }
 
 
-export const JobCategories = ({jobCategories}: Props) => {
+export const JobCategories = ({jobCategories, setShowAllCategories, showAllCategories}: Props) => {
 
 
   return (
@@ -22,7 +24,12 @@ export const JobCategories = ({jobCategories}: Props) => {
         })}
       </div>
 
-      <button className="show-all-cat">Show all categories</button>
+      {!showAllCategories ? (
+        <button onClick={() => setShowAllCategories(true)} className="show-all-cat">Show all categories</button>
+      ) : (
+        <button onClick={() => setShowAllCategories(false)} className="show-less-cat">Show less</button>
+      )
+      }
     </div>
 
     </>
