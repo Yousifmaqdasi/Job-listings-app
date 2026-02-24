@@ -23,7 +23,7 @@
   --bg-main: #f5f7fb;    
   --bg-card: #ffffff;   
   --bg-input: #f8fafc;  
-  --text-main: #303339;
+  --text-main: #454950;
    --text-main-hover: rgb(0, 0, 0);
   --border-main: #e2e8f0; 
   --text-muted: #64748b;
@@ -179,7 +179,7 @@ body{
     justify-content: space-between;
     align-items: center;
     width: 94%;
-    margin: 0.55rem;
+    margin: 1rem;
     font-size: 0.95rem;
 }
 
@@ -548,6 +548,7 @@ input, a, button{
 
 .user-name-div{
     font-weight: 600;
+    cursor: pointer;
 }
 
 .job-search-title{
@@ -573,6 +574,7 @@ input, a, button{
 .nav a.active {
   color: var(--active-link);
   border-bottom: 2px solid var(--active-link-border);
+  transition: 0.12s all ease-in-out;
 }
 
 .job-apply-container{
@@ -592,7 +594,7 @@ input, a, button{
 }
 
 .hero-img{
-    width: 24rem;
+    width: 30rem;
 }
 
 .dashboard-hero-container{
@@ -607,6 +609,11 @@ input, a, button{
     justify-content: space-between;
     flex-direction: column;
     gap: 1.2rem;
+    font-size: 1.3rem;
+}
+
+.hero-container h1{
+    font-size: 2.5rem;
 }
 
 .search-jobs-btn{
@@ -615,7 +622,7 @@ input, a, button{
     align-items: center;
     gap: 0.5rem;
     padding-left: 1.5rem;
-    width: 46%;
+    width: 40%;
     background-color: #5B6CFF;
 }
 
@@ -672,3 +679,16 @@ input, a, button{
     margin: auto;
     transition: 0.2s all ease-in-out;
 }
+
+.heart-job-icon.liked{
+    color: red;
+    fill: red;
+}
+
+
+
+
+
+
+
+

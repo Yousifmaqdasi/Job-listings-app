@@ -89,7 +89,7 @@ function App() {
       })
     })
     
-    setJobCategories(showAllCategories ? categories : categories.slice(0, 17))
+    setJobCategories(showAllCategories ? categories.slice(0, 30) : categories.slice(0, 15))
   }, [jobs, showAllCategories])
 
 

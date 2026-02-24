@@ -12,11 +12,11 @@ import {
     updateJobFields, 
     removeJob 
 } 
-from "../controllers/savedJobsController";
+from "../controllers/userJobsController";
 
 
 
-const jobRouter = Router()
+export const jobRouter = Router()
 
 
 jobRouter.get("/", getJobs);

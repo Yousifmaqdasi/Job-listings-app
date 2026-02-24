@@ -21,7 +21,6 @@ const DashboardPage = ({jobCategories, setShowAllCategories, showAllCategories}:
 
   return (
     <>
-
     <div className='dashboard-main-container'>
 
       <div className='dashboard-hero-container'>
@@ -34,8 +33,8 @@ const DashboardPage = ({jobCategories, setShowAllCategories, showAllCategories}:
             <Search className='search-job-icon'/>Search Jobs
           </Link>
         </div>
-      
-      <img src={heroSvg} alt="hero-pic" className='hero-img'/>
+        
+        <img src={heroSvg} alt="hero-pic" className='hero-img'/>
       </div>
 
       <JobCategories 
@@ -44,9 +43,6 @@ const DashboardPage = ({jobCategories, setShowAllCategories, showAllCategories}:
       showAllCategories={showAllCategories}/>
 
     </div>
-
-   
-
     </>
   )
 }

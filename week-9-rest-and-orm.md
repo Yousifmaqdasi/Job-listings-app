@@ -33,17 +33,16 @@
      - `PUT /jobs/:id` – Uppdatera alla fält på ett jobb.
      - `PATCH /jobs/:id` – Uppdatera enskilda fält på ett jobb.
      - `DELETE /jobs/:id` – Ta bort ett jobb. -->
-     
-   - Använd Drizzle ORM för alla databasoperationer.
+   <!-- - Använd Drizzle ORM för alla databasoperationer. -->
 
-### 3. Implementera endpoints för users
+<!-- ### 3. Implementera endpoints för users
    - Skapa en `routes/users.ts`-fil.
    - Implementera grundläggande endpoints:
      - `GET /users` – Hämta alla användare.
      - `GET /users/:id` – Hämta en specifik användare med tillhörande jobb (via relation).
      - `POST /users` – Skapa en ny användare.
      - `DELETE /users/:id` – Ta bort en användare.
-   - Använd Drizzles relationer för att hämta kopplade jobb.
+   - Använd Drizzles relationer för att hämta kopplade jobb. -->
 
 ### 4. Lägg till felhantering
    - Returnera korrekta HTTP-statuskoder:

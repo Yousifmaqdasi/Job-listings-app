@@ -6,7 +6,7 @@
 const SavedPage = () => {
   return (
     <div>
-        SavedPage
+      SavedPage
     </div>
   )
 }
