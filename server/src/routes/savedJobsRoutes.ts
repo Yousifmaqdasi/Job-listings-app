@@ -12,7 +12,7 @@ import {
     updateJobFields, 
     removeJob 
 } 
-from "../controllers/jobsController";
+from "../controllers/savedJobsController";
 
 
 

@@ -22,7 +22,7 @@ export const getJobsById = (req: Request, res: Response, next: NextFunction) => 
 
 
 export const addJob = (req: Request, res: Response, next: NextFunction) => {
-
+    
 }
 
 
