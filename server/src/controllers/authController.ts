@@ -15,15 +15,14 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
 
     try {
         const result = validateSignUpForm(req.body)
-        if(!result.success) return res.status(400).json({message: 'Could not register user'})
+        if(!result.success) return res.status(400).json({message: 'Invalid request data'})
 
         const {firstName, lastName, email, phoneNumber, password} = result.data
 
         const hashedPassword = await bcrypt.hash(password, 12)
         
 
-        const newUser = await db
-        .insert(usersTable)
+        const newUser = await db.insert(usersTable)
         .values({
             firstName, 
             lastName,

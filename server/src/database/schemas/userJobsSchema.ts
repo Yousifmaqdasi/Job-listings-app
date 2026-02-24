@@ -4,7 +4,7 @@ import { pgTable, serial , integer, text, timestamp, unique} from "drizzle-orm/p
 import { usersTable } from "./userSchema";
 
 
-export const likedJobsTable = pgTable("saved_jobs", {
+export const savedJobsTable = pgTable("saved_jobs", {
 
     id: serial("id").primaryKey(),
 
@@ -21,5 +21,4 @@ export const likedJobsTable = pgTable("saved_jobs", {
 }, (table) => ({
   uniqueLike: unique().on(table.userId, table.jobId)
 }));
-
 

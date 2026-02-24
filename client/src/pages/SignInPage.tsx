@@ -37,7 +37,6 @@ const SignInPage = () => {
       if(result.token) {
         localStorage.setItem("token", result.token)
         localStorage.setItem("firstName", result.firstName)
-        localStorage.setItem("userId", result.userId)
         navigate('/')
         window.location.reload()
       }
