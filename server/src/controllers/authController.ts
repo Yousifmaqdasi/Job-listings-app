@@ -85,7 +85,7 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
         const token = jwt.sign(
             {userId: user.id},
             process.env.JWT_SECRET!,
-            {expiresIn: '30m'}
+            {expiresIn: '12h'}
         )
 
         res.status(200).json({token: token, firstName: user.firstName, userId: user.id})

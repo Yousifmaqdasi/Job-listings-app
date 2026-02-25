@@ -23,7 +23,7 @@ export const getJobs = async (req: Request, res: Response, next: NextFunction) =
         .from(savedJobsTable)
         .where(eq(savedJobsTable.userId, userId))
 
-        if(jobs.length === 0) return next(notFound('No job was found'))
+        if (jobs.length === 0) return res.status(200).json([])
         
         res.status(200).json(jobs)
     } 

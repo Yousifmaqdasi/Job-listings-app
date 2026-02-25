@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { Heart, ChevronRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import { toggleSavedJob } from "./ToggleSaveJob";
+import { FetchSavedJobs } from "./FetchSavedJobs";
 
 
 type JobProps = {
@@ -17,30 +18,21 @@ const JobItem = ({job}: JobProps) => {
     
     const [isLiked, setIsLiked] = useState(false)
     const date = new Date(job.created_at * 1000).toLocaleDateString()
+    
 
     useEffect(() => {
-        const FetchSavedJobs = async () => {
+        const loadSavedJobs = async () => {
 
-        const token = localStorage.getItem("token");
+            const data = await FetchSavedJobs()
+            if(!data) return
 
-        try {
-            const response = await fetch(`http://localhost:3000/api/userjobs`, {
-            headers: { Authorization: `Bearer ${token}` },
-            });
+            setIsLiked(data
+                .map(job => job.jobId)
+                .includes(job.slug))
+        }
 
-            if (!response.ok) {
-            throw new Error("Could not get job");
-            }
-
-            const data: {jobId: string}[] = await response.json()
-            setIsLiked(data.map(job => job.jobId).includes(job.slug))
-        } 
-        
-        catch (error) {
-            console.error(error);
-        }};
-        FetchSavedJobs()
-    }, [job.slug]);
+        loadSavedJobs()
+    }, [job.slug, job]);
 
 
   return (
