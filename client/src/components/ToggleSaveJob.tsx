@@ -12,7 +12,7 @@ type JobProps = {
 
 
 
-export const handleSaveJob = async({job, setIsLiked}: JobProps) => {
+export const handleSaveJob = async ({job, setIsLiked}: JobProps) => {
     
     const token = localStorage.getItem('token')
     const jobId = job.slug

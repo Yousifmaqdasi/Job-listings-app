@@ -1,7 +1,6 @@
 
 
 
-
 import { Router } from "express";
 
 import { 
@@ -14,10 +13,12 @@ import {
 } 
 from "../controllers/userJobsController";
 
+import { authenticate } from "../middleware/authMiddleware";
 
 
 export const jobRouter = Router()
 
+jobRouter.use(authenticate)
 
 jobRouter.get("/", getJobs);
 jobRouter.get("/:id", getJobsById);

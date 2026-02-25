@@ -681,8 +681,8 @@ input, a, button{
 }
 
 .heart-job-icon.liked{
-    color: red;
-    fill: red;
+    color: #ff4d6d;
+    fill: #ff4d6d;
 }
 
 .login-error-message{

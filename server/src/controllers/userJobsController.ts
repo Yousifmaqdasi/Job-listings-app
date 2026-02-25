@@ -6,14 +6,31 @@ import { Request, Response, NextFunction } from "express";
 import { savedJobsTable } from "../database/schemas/userJobsSchema";
 import { validateUserJobSchema } from "../schemas/userJobSchema";
 import { db } from "../database";
-import jwt from "jsonwebtoken";
 import { eq, and } from "drizzle-orm";
+import { notFound } from "../errors/httpErrors";
 
 
 
 
-export const getJobs = (req: Request, res: Response, next: NextFunction) => {
+export const getJobs = async (req: Request, res: Response, next: NextFunction) => {
 
+    try {
+        const userId = (req as any).userId
+
+        const jobs = await db.select({
+            jobId: savedJobsTable.jobId
+        })
+        .from(savedJobsTable)
+        .where(eq(savedJobsTable.userId, userId))
+
+        if(jobs.length === 0) return next(notFound('No job was found'))
+        
+        res.status(200).json(jobs)
+    } 
+    
+    catch (error) {
+        next(error)
+    }
 }
 
 
@@ -30,21 +47,10 @@ export const addJob = async (req: Request, res: Response, next: NextFunction) =>
 
     try {
 
-        const authHeader = req.headers['authorization']
-
-        const token = authHeader && authHeader.split(' ')[1]
-        if(!token) return res.status(401).json({message: "Unauthorized"})
-
-        const decoded = jwt.verify(token, process.env.JWT_SECRET!) as {userId: number}
-        const userId = decoded.userId
-
-        if (!userId) {
-            return res.status(401).json({ message: "Invalid token payload" })
-        }
-
         const result = validateUserJobSchema(req.body)
         if(!result.success) return res.status(400).json({message: "Invalid request data"})
 
+        const userId = (req as any).userId
         const jobId = result.data.jobId
 
         const newSavedJob = await db.insert(savedJobsTable)
@@ -83,18 +89,8 @@ export const updateJobFields = (req: Request, res: Response, next: NextFunction)
 export const removeJob = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
-        const authHeader = req.headers['authorization']
 
-        const token = authHeader && authHeader.split(' ')[1]
-        if(!token) return res.status(401).json({message: "Unauthorized"})
-
-        const decoded = jwt.verify(token, process.env.JWT_SECRET!) as {userId: number}
-        const userId = decoded.userId
-
-        if (!userId) {
-            return res.status(401).json({ message: "Invalid token payload" })
-        }
-
+        const userId = (req as any).userId
         const jobId = req.params.id as string
 
         const removedJob = await db

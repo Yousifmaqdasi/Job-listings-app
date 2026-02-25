@@ -4,7 +4,7 @@
 import type { Job } from "../types/JobType";
 import { Link } from "react-router";
 import { Heart, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toggleSavedJob } from "./ToggleSaveJob";
 
 
@@ -14,9 +14,34 @@ type JobProps = {
 
 
 const JobItem = ({job}: JobProps) => {
-
+    
     const [isLiked, setIsLiked] = useState(false)
     const date = new Date(job.created_at * 1000).toLocaleDateString()
+
+    useEffect(() => {
+        const FetchSavedJobs = async () => {
+
+        const token = localStorage.getItem("token");
+
+        try {
+            const response = await fetch(`http://localhost:3000/api/userjobs`, {
+            headers: { Authorization: `Bearer ${token}` },
+            });
+
+            if (!response.ok) {
+            throw new Error("Could not get job");
+            }
+
+            const data: {jobId: string}[] = await response.json()
+            setIsLiked(data.map(job => job.jobId).includes(job.slug))
+        } 
+        
+        catch (error) {
+            console.error(error);
+        }};
+        FetchSavedJobs()
+    }, [job.slug]);
+
 
   return (
 
@@ -48,8 +73,8 @@ const JobItem = ({job}: JobProps) => {
                     <Link className="apply-button" to={`/jobs/${job.slug}`}>
                     <ChevronRight/>View Details
                     </Link>
-                    <Heart className={`heart-job-icon ${isLiked ? "liked" : ""}`} 
-                    onClick={() => toggleSavedJob(isLiked, {job, setIsLiked})}>
+                    <Heart onClick={() => toggleSavedJob(isLiked, {job, setIsLiked})}
+                    className={`heart-job-icon ${isLiked ? "liked" : ""}`}>
                     </Heart>
                 </div>
                 

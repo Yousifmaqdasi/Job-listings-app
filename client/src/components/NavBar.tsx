@@ -6,7 +6,6 @@ import { Briefcase, ChevronDown, CircleUserRound } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 
-
 type NavBarProps = {
   darkMode: boolean;
   setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
