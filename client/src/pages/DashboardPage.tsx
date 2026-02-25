@@ -17,7 +17,7 @@ type Props = {
 
 const DashboardPage = ({jobCategories, setShowAllCategories, showAllCategories}: Props) => {
 
-  const user = localStorage.getItem('firstName')
+  const user = localStorage.getItem('firstName') || "User"
 
   return (
     <>

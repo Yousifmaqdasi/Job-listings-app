@@ -6,6 +6,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { signInFormSchema, type SignInForm } from "../schemas/FormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router";
+import { useState } from "react";
 
 
 
@@ -17,9 +18,13 @@ const SignInPage = () => {
     useForm<SignInForm>({
       resolver: zodResolver(signInFormSchema)
   })
+
+  const [loginError, setLoginError] = useState<string | null>(null)
   
 
   const onSubmit: SubmitHandler<SignInForm> = async (data) => {
+
+    setLoginError(null)
 
     try {
       const response = await fetch('http://localhost:3000/api/auth/login', {
@@ -29,7 +34,7 @@ const SignInPage = () => {
       })
 
       if(!response.ok) {
-        throw new Error('Sign in failed')
+        setLoginError("Invalid email or password")
       }
 
       const result = await response.json()
@@ -74,6 +79,8 @@ const SignInPage = () => {
           <button disabled={isSubmitting} className="sign-up-button">
             {isSubmitting ? "Loading..." : "Log in"}
           </button>
+
+          {loginError && <p className="error-message login-error-message">{loginError}</p>}
           
           <div className="no-account">
             <p>No account yet?</p>
