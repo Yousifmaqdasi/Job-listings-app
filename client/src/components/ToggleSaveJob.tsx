@@ -7,7 +7,7 @@ import type { Job } from "../types/JobType"
 
 type JobProps = {
     job: Job;
-    setIsLiked: React.Dispatch<React.SetStateAction<boolean>>;
+    setIsLiked?: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 
@@ -32,7 +32,7 @@ export const handleSaveJob = async ({job, setIsLiked}: JobProps) => {
         }
 
         const data = await response.json()
-        setIsLiked(prev => !prev)
+        setIsLiked?.(prev => !prev)
         console.log(data)
     } 
     
@@ -62,7 +62,7 @@ export const handleRemoveSavedJob = async ({job, setIsLiked}: JobProps) => {
         }
 
         const data = await response.json()
-        setIsLiked(prev => !prev)
+        setIsLiked?.(prev => !prev)
         console.log(data)
     } 
     
@@ -80,3 +80,16 @@ export const toggleSavedJob = async (isLiked: boolean, {job, setIsLiked}: JobPro
     await handleSaveJob({job, setIsLiked})
      
 };
+
+
+
+
+
+
+
+
+
+
+
+
+

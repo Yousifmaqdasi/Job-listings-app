@@ -4,9 +4,10 @@
 import { useState, useEffect } from "react"
 import { FetchSavedJobs } from "../components/FetchSavedJobs"
 import type { Job } from "../types/JobType"
-import { Trash, Search } from "lucide-react"
+import { Trash2, Search, ChevronRight } from "lucide-react"
 import happyBirdSvg from '../assets/undraw_happy-music_na4p.svg'
 import { Link } from "react-router"
+import { handleRemoveSavedJob } from "../components/ToggleSaveJob"
 
 
 type Props = {
@@ -17,7 +18,7 @@ type Props = {
 const SavedPage = ({apiJobs}: Props) => {
 
   const [savedJobsId, setSavedJobsId] = useState<string[]>([])
-  
+
 
   useEffect(() => {
     const loadSavedJobs = async () => {
@@ -28,17 +29,18 @@ const SavedPage = ({apiJobs}: Props) => {
       setSavedJobsId(data.map(job => job.jobId))
     }
     loadSavedJobs()
-  }, [])
+  }, [savedJobsId])
 
 
   const savedJobs = apiJobs.filter(job => savedJobsId.includes(job.slug))
- 
+
+  
 
   return (
     <>
 
-    {savedJobs ? (
-      
+    {savedJobs.length !== 0 || undefined ? (
+
       <div className="saved-jobs-main-container">
         
         <div className="saved-jobs-title">
@@ -49,13 +51,26 @@ const SavedPage = ({apiJobs}: Props) => {
         {savedJobs.map(job => (
           
           <div key={job.slug} className="saved-job-card">
-            <div>{job.title}</div>
-            <div>{job.company_name}</div>
-            <div>{job.location}</div>
-            <div>{job.tags && job.tags}</div>
-            <a href={job.url} target="_blank">Apply Now</a>
-            <Trash></Trash>
+
+            <div className="saved-job-title-container">
+              <div className="saved-job-title">
+                {job.title}
+              </div>
+
+              <div className="company-name-location">
+                <span>{job.company_name}</span> - <span>{job.location}</span>
+              </div>
+            </div>
+            
+            <div className="apply-delete-container">
+              <a className="apply-button saved-job-apply-btn" href={job.url} target="_blank">
+                <ChevronRight></ChevronRight> Apply Now
+              </a>
+              <Trash2 onClick={() => handleRemoveSavedJob({job})} className="trash-icon"></Trash2>
+            </div>
+
           </div>
+          
         ))}
       </div>
       ) : (
