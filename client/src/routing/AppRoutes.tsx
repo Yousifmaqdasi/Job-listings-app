@@ -23,6 +23,7 @@ type Props = {
   jobCategories: string[];
   setShowAllCategories: React.Dispatch<React.SetStateAction<boolean>>;
   showAllCategories: boolean;
+  jobs: Job[]
 };
 
 const AppRoutes = ({
@@ -34,7 +35,8 @@ const AppRoutes = ({
   isAuthenticated,
   jobCategories,
   setShowAllCategories,
-  showAllCategories
+  showAllCategories,
+  jobs
 }: Props) => {
   return (
     <>
@@ -83,7 +85,7 @@ const AppRoutes = ({
         {isAuthenticated && (
           <>
             <Route path="profile" element={<ProfilePage />} />
-            <Route path="myjobs" element={<SavedPage />} />
+            <Route path="myjobs" element={<SavedPage apiJobs={jobs} />} />
           </>
         )}
 

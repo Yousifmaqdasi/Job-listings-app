@@ -113,6 +113,7 @@ function App() {
     jobCategories={jobCategories}
     setShowAllCategories={setShowAllCategories}
     showAllCategories={showAllCategories}
+    jobs={jobs}
     />
 
   </div>

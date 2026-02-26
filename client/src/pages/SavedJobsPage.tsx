@@ -3,13 +3,18 @@
 
 import { useState, useEffect } from "react"
 import { FetchSavedJobs } from "../components/FetchSavedJobs"
+import type { Job } from "../types/JobType"
 
 
+type Props = {
+  apiJobs: Job[]
+}
 
-const SavedPage = () => {
 
-  const [savedUserJobs, setSavedUserJobs] = useState<string[]>([])
+const SavedPage = ({apiJobs}: Props) => {
 
+  const [savedJobsId, setSavedJobsId] = useState<string[]>([])
+  
 
   useEffect(() => {
     const loadSavedJobs = async () => {
@@ -17,17 +22,31 @@ const SavedPage = () => {
 
       if(!data) return
 
-      setSavedUserJobs(data.map(job => job.jobId))
+      setSavedJobsId(data.map(job => job.jobId))
     }
     loadSavedJobs()
   }, [])
 
+
+  const filteredSavedJobs = apiJobs.filter(job => savedJobsId.includes(job.slug))
+
+  useEffect(() => {
+    console.log(filteredSavedJobs)
+  })
+
+
+
+
   return (
-    <div>
-      {savedUserJobs.map(job => (
-        <div key={job}>{job}</div>
+    <>
+      {filteredSavedJobs.map(job => (
+
+        <div>
+          
+        </div>
+      
       ))}
-    </div>
+    </>
   )
 }
 

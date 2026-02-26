@@ -7,7 +7,6 @@ import { savedJobsTable } from "../database/schemas/userJobsSchema";
 import { validateUserJobSchema } from "../schemas/userJobSchema";
 import { db } from "../database";
 import { eq, and } from "drizzle-orm";
-import { notFound } from "../errors/httpErrors";
 
 
 

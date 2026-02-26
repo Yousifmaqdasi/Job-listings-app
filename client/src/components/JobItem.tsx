@@ -32,7 +32,7 @@ const JobItem = ({job}: JobProps) => {
         }
 
         loadSavedJobs()
-    }, [job.slug, job]);
+    }, [job.slug]);
 
 
   return (
