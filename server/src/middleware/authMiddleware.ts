@@ -9,7 +9,6 @@ import jwt from 'jsonwebtoken'
 export const authenticate = (req: Request, res: Response, next: NextFunction) => {
     
     try {
-        
         const authHeader = req.headers['authorization']
         
         const token = authHeader && authHeader.split(' ')[1]

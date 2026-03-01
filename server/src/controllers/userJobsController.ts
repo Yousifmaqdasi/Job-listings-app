@@ -14,7 +14,7 @@ import { eq, and } from "drizzle-orm";
 export const getJobs = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
-        const userId = (req as any).userId
+        const userId: number = (req as any).userId
 
         const jobs = await db.select({
             jobId: savedJobsTable.jobId
@@ -35,13 +35,6 @@ export const getJobs = async (req: Request, res: Response, next: NextFunction) =
 
 
 
-export const getJobsById = (req: Request, res: Response, next: NextFunction) => {
-
-}
-
-
-
-
 export const addJob = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
@@ -49,7 +42,7 @@ export const addJob = async (req: Request, res: Response, next: NextFunction) =>
         const result = validateUserJobSchema(req.body)
         if(!result.success) return res.status(400).json({message: "Invalid request data"})
 
-        const userId = (req as any).userId
+        const userId: number = (req as any).userId
         const jobId = result.data.jobId
 
         const newSavedJob = await db.insert(savedJobsTable)
@@ -73,23 +66,11 @@ export const addJob = async (req: Request, res: Response, next: NextFunction) =>
 
 
 
-export const replaceJob = (req: Request, res: Response, next: NextFunction) => {
-
-}
-
-
-
-export const updateJobFields = (req: Request, res: Response, next: NextFunction) => {
-
-}
-
-
-
 export const removeJob = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
 
-        const userId = (req as any).userId
+        const userId: number = (req as any).userId
         const jobId = req.params.id as string
 
         const removedJob = await db

@@ -39,7 +39,7 @@ const SavedPage = ({apiJobs}: Props) => {
   return (
     <>
 
-    {savedJobs.length !== 0 || undefined ? (
+    {savedJobs.length !== 0 ? (
 
       <div className="saved-jobs-main-container">
         

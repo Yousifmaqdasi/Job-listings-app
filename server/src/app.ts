@@ -33,7 +33,6 @@ app.get('/health', (req, res) => {
 
 
 // ERROR HANDLERS //
-
 app.use((req: Request, res: Response) => {
     res.status(404).json({message: 'Not found'})
 })
@@ -41,7 +40,6 @@ app.use((req: Request, res: Response) => {
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
     res.status(err.status || 500).json({message: err.message})
 })
-
 // ERROR HANDLERS //
 
 

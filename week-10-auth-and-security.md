@@ -1,4 +1,4 @@
-# Vecka 10 – Autentisering, säkerhet och JWT
+<!-- # Vecka 10 – Autentisering, säkerhet och JWT
 
 ## User stories
 - Som användare vill jag kunna skapa ett konto (signup) och logga in (signin).
@@ -9,10 +9,10 @@
 - Autentisering med JWT
 - Lösenordshantering (hashning)
 - Middleware i Express
-- Grundläggande säkerhetstänk (tokens, skyddade routes)
+- Grundläggande säkerhetstänk (tokens, skyddade routes) -->
 
 ## Uppgift
-1. Skapa auth-endpoints:
+<!-- 1. Skapa auth-endpoints:
    - `POST /auth/signup` – skapa en ny användare:
      - Hasha lösenordet innan det sparas i databasen.
    - `POST /auth/signin` – logga in användare:
@@ -21,15 +21,15 @@
 2. Skapa middleware för auth:
    - Läser `Authorization`-header med bearer token.
    - Verifierar JWT.
-   - Lägger användarinfo på `req.user` om token är giltig.
-3. Skydda relevanta routes:
+   - Lägger användarinfo på `req.user` om token är giltig. -->
+<!-- 3. Skydda relevanta routes:
    - T.ex. `POST/PUT/DELETE /jobs` får bara användas av inloggade användare.
 8  - Koppla skapade jobb till `req.user.id` automatiskt.
-   - Filtrera `GET /jobs` så att användare endast ser sina egna jobb.
-4. Koppla frontend-formulären från `/signup` och `/signin`:
+   - Filtrera `GET /jobs` så att användare endast ser sina egna jobb. -->
+<!-- 4. Koppla frontend-formulären från `/signup` och `/signin`:
    - Skicka data till backend-auth-endpoints.
    - Spara JWT i frontend (t.ex. `localStorage` eller `http-only cookie`).
-   - Skicka token i `Authorization`-header vid skyddade anrop.
+   - Skicka token i `Authorization`-header vid skyddade anrop. -->
 
 ## Teori / reflektionsfrågor
 - Hur fungerar Middleware och vad används den till?

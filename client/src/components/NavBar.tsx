@@ -46,12 +46,6 @@ const NavBar = ({ darkMode, setDarkMode, currentPage, isAuthenticated}: NavBarPr
             </li>
             }
 
-            {isAuthenticated &&
-            <li>
-              <NavLink to={"/profile"}>Profile</NavLink>
-            </li>
-            }
-
           </ul>
         </div>
         
@@ -60,7 +54,7 @@ const NavBar = ({ darkMode, setDarkMode, currentPage, isAuthenticated}: NavBarPr
         <div className="nav-container-2">
           <div className="nav-div-user">
             <CircleUserRound className="user-icon"></CircleUserRound>
-            <div className="user-name-div">My account</div>
+            <div className="user-name-div">My Profile</div>
             <ChevronDown className="arrow-down-icon"></ChevronDown>
           </div>
           <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} />

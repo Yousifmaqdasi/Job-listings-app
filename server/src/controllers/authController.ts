@@ -40,7 +40,6 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
         })
 
 
-
         if(newUser.length === 0) return res.status(409).json({message: 'User already exists'})
 
         res.status(201).json(newUser[0])
@@ -85,10 +84,12 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
         const token = jwt.sign(
             {userId: user.id},
             process.env.JWT_SECRET!,
-            {expiresIn: '12h'}
+            {expiresIn: '3h'}
         )
 
         res.status(200).json({token: token, firstName: user.firstName, userId: user.id})
+        
+       
     } 
     
     catch (error) {

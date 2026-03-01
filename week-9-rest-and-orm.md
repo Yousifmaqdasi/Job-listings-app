@@ -43,7 +43,7 @@
      - `POST /users` – Skapa en ny användare.
      - `DELETE /users/:id` – Ta bort en användare.
    - Använd Drizzles relationer för att hämta kopplade jobb. -->
-
+<!-- 
 ### 4. Lägg till felhantering
    - Returnera korrekta HTTP-statuskoder:
      - `200 OK` – Lyckad hämtning.
@@ -52,15 +52,16 @@
      - `404 Not Found` – Resursen finns inte.
      - `500 Internal Server Error` – Serverfel.
    - Skapa tydliga felmeddelanden i JSON-format, t.ex. `{ "error": "Job not found" }`.
-   - Hantera edge cases (t.ex. försök att ta bort en användare som inte finns).
+   - Hantera edge cases (t.ex. försök att ta bort en användare som inte finns). -->
 
-### 5. Testa alla endpoints
+<!-- ### 5. Testa alla endpoints
    - Använd Thunder Client eller Postman.
    - Testa varje endpoint med olika scenarion:
      - Lyckade anrop 
      - Felaktiga ID:n (bör returnera 404).
      - Ogiltig indata (bör returnera 400).
-   - Spara gärna en request-collection i repot för enkel delning.
+   - Spara gärna en request-collection i repot för enkel delning. -->
+   
 
 ## Teori och reflektionsfrågor
 

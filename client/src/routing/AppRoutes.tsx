@@ -8,7 +8,6 @@ import SignInPage from "../pages/SignInPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import JobsPage from "../pages/JobsPage";
 import JobPage from "../pages/JobPage";
-import ProfilePage from "../pages/ProfilePage";
 import SavedPage from "../pages/SavedJobsPage";
 import DashboardPage from "../pages/DashboardPage";
 import type { Job } from "../types/JobType";
@@ -84,7 +83,6 @@ const AppRoutes = ({
 
         {isAuthenticated && (
           <>
-            <Route path="profile" element={<ProfilePage />} />
             <Route path="myjobs" element={<SavedPage apiJobs={jobs} />} />
           </>
         )}
