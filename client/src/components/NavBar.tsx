@@ -4,6 +4,7 @@
 import { NavLink } from "react-router-dom";
 import { Briefcase, ChevronDown, CircleUserRound } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import SignoutButton from "./SignoutButton";
 
 
 type NavBarProps = {
@@ -11,10 +12,16 @@ type NavBarProps = {
   setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
   currentPage: number;
   isAuthenticated: boolean;
+  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 
-const NavBar = ({ darkMode, setDarkMode, currentPage, isAuthenticated}: NavBarProps) => {
+const NavBar = ({ 
+  darkMode, 
+  setDarkMode, 
+  currentPage, 
+  isAuthenticated, 
+  setIsAuthenticated}: NavBarProps) => {
   
 
   return (
@@ -58,6 +65,8 @@ const NavBar = ({ darkMode, setDarkMode, currentPage, isAuthenticated}: NavBarPr
             <ChevronDown className="arrow-down-icon"></ChevronDown>
           </div>
           <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} />
+          
+          <SignoutButton setIsAuthenticated={setIsAuthenticated}></SignoutButton>
         </div>
         }
         

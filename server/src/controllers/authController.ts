@@ -11,6 +11,11 @@ import { eq } from "drizzle-orm";
 import { notFound } from "../errors/httpErrors";
 
 
+interface AuthRequest extends Request {
+    userId?: number
+}
+
+
 export const registerUser = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
@@ -97,14 +102,12 @@ export const loginUser = async (req: Request, res: Response, next: NextFunction)
         res.cookie("accessToken", accessToken, {
             httpOnly: true,
             secure: false,
-            sameSite: "lax",
             maxAge: 30 * 60 * 1000
         })
 
         res.cookie("refreshToken", refreshToken, {
             httpOnly: true,
             secure: false,
-            sameSite: "lax",
             maxAge: 14 * 24 * 60 * 60 * 1000
         })
 
@@ -118,9 +121,23 @@ export const loginUser = async (req: Request, res: Response, next: NextFunction)
 
 
 
-interface AuthRequest extends Request {
-    userId?: number
+export const logOut = (req: AuthRequest, res: Response, next: NextFunction) => {
+
+    res.clearCookie("accessToken", {
+        httpOnly: true,
+        secure: false,
+    })
+
+    res.clearCookie("refreshToken", {
+        httpOnly: true,
+        secure: false,
+    })
+
+    res.status(200).json({message: "Logged out successfully"})
 }
+
+
+
 
 export const getMe = async (req: AuthRequest, res: Response, next: NextFunction) => {
 

@@ -23,7 +23,6 @@ function App() {
   const [showAllCategories, setShowAllCategories] = useState<boolean>(false)
 
 
-
   useEffect(() => {
     const authenticate = async () => {
 
@@ -32,11 +31,13 @@ function App() {
         credentials: "include"
       })
 
-      const data = await response.json()
-      localStorage.setItem("firstName", data.firstName)
+      if (!response.ok) {
+      return setIsAuthenticated(false);
+      }
 
-      if (response.ok) setIsAuthenticated(true)
-      else setIsAuthenticated(false)
+      const data = await response.json();
+      localStorage.setItem("firstName", data.firstName);
+      setIsAuthenticated(true);
 
       }
       catch (error) {
@@ -116,7 +117,8 @@ function App() {
     darkMode={darkMode} 
     setDarkMode={setDarkMode} 
     currentPage={currentPage}
-    isAuthenticated={isAuthenticated}/>
+    isAuthenticated={isAuthenticated}
+    setIsAuthenticated={setIsAuthenticated}/>
 
     <AppRoutes 
     loading={loading} 

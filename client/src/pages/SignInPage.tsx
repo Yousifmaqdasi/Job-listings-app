@@ -40,6 +40,7 @@ const SignInPage = () => {
       }
       
       navigate('/')
+      window.location.reload()
     } 
     
     catch (error) {
