@@ -73,13 +73,25 @@
 
 ### Node.js och Express
 - Vad är Node.js och hur skiljer det sig från att köra JavaScript i webbläsaren?
+Node.js låter dig köra kod på servern medans i webbläsaren köra den istället i frontend
+
 - Vad är en **route** i backend-sammanhang och hur fungerar den?
+En route är en URL och en http metod som servern lyssnar på. 
+
 - Vilka problem löser Express.js och varför används det istället för att bygga allt från grunden?
+Express underlättar hur man jobbar med backend. Det gör det enklare att jobba med API:er och att bygga en server utan att behöva göra allting från grunden
 
 
 ### SQL och databaser
 - Vad är SQL och vad står förkortningen för?
+SQL står för Structured Query Language och det är ett språk för att hantera data i databaser 
+
 - Vilka är de vanligaste SQL-databaserna (PostgreSQL, MySQL, SQLite, SQL Server) och vad skiljer dem åt?
+De vanligaste SQL databser är PostgreSQL, MySQL, SQLite, SQL Server. 
+Postgresql är oftast den populäraste som är kraftfull och används i större system. 
+MySQL är också en snabb type av SQL som också används i webbappar. 
+SQLite är filbaserad och används mer för mindre projekt
+
 - Förstå följande databasbegrepp:
   - **Tabell** – en strukturerad samling av relaterade data
   - **Rad (record)** – en enskild post i tabellen
@@ -91,6 +103,8 @@
 
 ### Databasmodellering
 - Vad är ett ER-diagram (Entity-Relationship) och varför är det användbart?
+En visuell modell som visar hur tabeller hänger ihop och den görs oftast för att planera databasen innan man börjar bygga den
+
 - Förklara de tre typerna av relationer och hur de används för att skapa kopplingar mellan tabeller:
   - **One-to-one** – en post relaterar till exakt en annan post
   - **One-to-many** – en post kan relatera till flera andra poster
@@ -99,7 +113,14 @@
 
 ### API-testning och HTTP
 - Vad är syftet med verktyg som Thunder Client och Postman?
+Syftet med de är att kunna skicka requests och testa API:er utan frontend
+
 - Vilka är de vanligaste HTTP-metoderna (GET, POST, PUT, DELETE) och när används de?
+GET - Hämta data
+POST - Skapa ny data
+PUT - Uppdattera data
+DELETE - Radera data
+
 - Lär dig de viktigaste HTTP-statuskoderna:
   - **2xx** – Lyckade förfrågningar (200 OK, 201 Created, 204 No Content)
   - **4xx** – Klientfel (400 Bad Request, 401 Unauthorized, 404 Not Found)
@@ -108,5 +129,8 @@
 
 ### SQL vs NoSQL
 - Vad är skillnaden mellan en SQL-databas (relationsdatabas) och en NoSQL-databas (t.ex. MongoDB)?
+SQL kan ha relationer och en fast struktur medans noSQL har istället en flexibel struktur 
+
 - I vilka situationer passar respektive databastyp bäst?
+En tumregel kan vara att använda SQL när man har tydliga relationer och strukturerad data och noSQL när datan kanske ändras ofta
 

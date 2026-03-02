@@ -8,12 +8,15 @@ import userRouter from './routes/usersRoutes';
 import jobApiRouter from './routes/jobsApiRoutes';
 import { authRouter } from './routes/authRoutes';
 import { jobRouter } from './routes/userJobsRoutes';
-import cors from 'cors'
+import cors from 'cors';
+import cookieParser from 'cookie-parser' 
+
 
 const app = express();
 
 app.use(express.json())
-app.use(cors())
+app.use(cors({origin: "http://localhost:5173", credentials: true}))
+app.use(cookieParser())
 
 
 app.get('/', (req, res) => {

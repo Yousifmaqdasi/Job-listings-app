@@ -1,12 +1,13 @@
 
 
+
 import { Router } from "express";
-import { register, login } from "../controllers/authController";
+import { registerUser, loginUser, getMe } from "../controllers/authController";
+import { authenticate } from "../middleware/authMiddleware";
 
 
 export const authRouter = Router()
 
-
-// Create (register) a user
-authRouter.post('/register', register)
-authRouter.post('/login', login)
+authRouter.get('/me', authenticate, getMe)
+authRouter.post('/register', registerUser)
+authRouter.post('/login', loginUser)

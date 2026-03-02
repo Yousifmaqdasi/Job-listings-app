@@ -5,25 +5,29 @@ import { Request, Response, NextFunction } from "express";
 import jwt from 'jsonwebtoken'
 
 
+interface AuthRequest extends Request {
+    userId?: number
+}
 
-export const authenticate = (req: Request, res: Response, next: NextFunction) => {
+
+export const authenticate = (req: AuthRequest, res: Response, next: NextFunction) => {
     
     try {
-        const authHeader = req.headers['authorization']
+        const token = req.cookies.accessToken
         
-        const token = authHeader && authHeader.split(' ')[1]
-        if(!token) return res.status(401).json({message: "Unauthorized"})
+        if(!token) return res.status(401).json({message: "Not Authorized"})
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET!) as {userId: number}
+        const decoded = jwt.verify(token, process.env.JWT_ACCESS_TOKEN_SECRET!) as {userId: number}
+
         const userId = decoded.userId
-
         if (!userId) return res.status(401).json({ message: "Invalid token payload" });
 
-        (req as any).userId = userId
+        req.userId = userId
+
         next()
     } 
 
     catch (error) {
-        next(error)
+        res.status(401).json({error: 'Not Authorized'})
     }
 }

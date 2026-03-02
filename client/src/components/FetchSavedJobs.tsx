@@ -4,11 +4,10 @@
 
 export const FetchSavedJobs = async () => {
     
-    const token = localStorage.getItem("token");
-    
     try {
         const response = await fetch(`http://localhost:3000/api/userjobs`, {
-        headers: { Authorization: `Bearer ${token}` },
+            method: "GET",
+            credentials: "include"
         });
 
         if (!response.ok) {
@@ -16,9 +15,6 @@ export const FetchSavedJobs = async () => {
         }
 
         const data: {jobId: string}[] = await response.json()
-
-        if(!data) return
-        
         return data
     } 
     

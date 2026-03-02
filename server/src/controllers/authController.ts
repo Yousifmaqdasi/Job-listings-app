@@ -8,10 +8,10 @@ import jwt from 'jsonwebtoken';
 import { db } from "../database";
 import { usersTable } from "../database/schemas/userSchema";
 import { eq } from "drizzle-orm";
+import { notFound } from "../errors/httpErrors";
 
 
-
-export const register = async (req: Request, res: Response, next: NextFunction) => {
+export const registerUser = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
         const result = validateSignUpForm(req.body)
@@ -52,7 +52,7 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
 
 
 
-export const login = async (req: Request, res: Response, next: NextFunction) => {
+export const loginUser = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
 
@@ -81,18 +81,68 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
         if(!passwordMatch) return res.status(400).json({message: 'Invalid credentials'})
 
 
-        const token = jwt.sign(
+        const accessToken = jwt.sign(
             {userId: user.id},
-            process.env.JWT_SECRET!,
-            {expiresIn: '3h'}
+            process.env.JWT_ACCESS_TOKEN_SECRET!,
+            {expiresIn: '30m'}
         )
 
-        res.status(200).json({token: token, firstName: user.firstName, userId: user.id})
-        
-       
+        const refreshToken = jwt.sign(
+            {userId: user.id},
+            process.env.JWT_REFRESH_TOKEN_SECRET!,
+            {expiresIn: '14d'}
+        )
+
+
+        res.cookie("accessToken", accessToken, {
+            httpOnly: true,
+            secure: false,
+            sameSite: "lax",
+            maxAge: 30 * 60 * 1000
+        })
+
+        res.cookie("refreshToken", refreshToken, {
+            httpOnly: true,
+            secure: false,
+            sameSite: "lax",
+            maxAge: 14 * 24 * 60 * 60 * 1000
+        })
+
+        res.json({ message: "Logged in successfully" })
     } 
     
     catch (error) {
         next(error)
+    }
+}
+
+
+
+interface AuthRequest extends Request {
+    userId?: number
+}
+
+export const getMe = async (req: AuthRequest, res: Response, next: NextFunction) => {
+
+    try {
+        if(!req.userId) return res.status(401).json({message: "Not Authorized"})
+            
+        const user = await db.select({
+            id: usersTable.id,
+            firstName: usersTable.firstName,
+            lastName: usersTable.lastName,
+            email: usersTable.email,
+            phoneNumber: usersTable.phoneNumber
+        })
+        .from(usersTable)
+        .where(eq(usersTable.id, req.userId))
+        
+        if(user.length === 0) return next(notFound("User was not found"))
+        
+        res.status(200).json(user[0])
+    } 
+
+    catch (error) {
+        next(error) 
     }
 }

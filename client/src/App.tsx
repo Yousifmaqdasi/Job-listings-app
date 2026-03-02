@@ -25,11 +25,26 @@ function App() {
 
 
   useEffect(() => {
-    const token = localStorage.getItem("token")
+    const authenticate = async () => {
 
-    if(token) {
-      setIsAuthenticated(true)
+      try {
+        const response = await fetch(`http://localhost:3000/api/auth/me`, {
+        credentials: "include"
+      })
+
+      const data = await response.json()
+      localStorage.setItem("firstName", data.firstName)
+
+      if (response.ok) setIsAuthenticated(true)
+      else setIsAuthenticated(false)
+
+      }
+      catch (error) {
+        setIsAuthenticated(false)
+      }
     }
+
+    authenticate()
   }, [])
 
 

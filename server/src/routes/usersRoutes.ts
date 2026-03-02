@@ -3,6 +3,7 @@
   
 
 import { Router } from "express";
+import { authenticate } from "../middleware/authMiddleware";
 
 import { 
     getUsers, 
@@ -15,6 +16,7 @@ from "../controllers/userController";
 
 const userRouter = Router()
 
+userRouter.use(authenticate)
 
 // Get user
 userRouter.get('/', getUsers)

@@ -14,16 +14,13 @@ type JobProps = {
 
 export const handleSaveJob = async ({job, setIsLiked}: JobProps) => {
     
-    const token = localStorage.getItem('token')
     const jobId = job.slug
     
     try {
         const response = await fetch('http://localhost:3000/api/userjobs', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
+            headers: {'Content-Type': 'application/json'},
+            credentials: "include",
             body: JSON.stringify({jobId})
         })
 
@@ -44,17 +41,14 @@ export const handleSaveJob = async ({job, setIsLiked}: JobProps) => {
 
 
 export const handleRemoveSavedJob = async ({job, setIsLiked}: JobProps) => {
-    
-    const token = localStorage.getItem('token')
+
     const jobId = job.slug
     
     try {
         const response = await fetch(`http://localhost:3000/api/userjobs/${jobId}`, {
             method: 'DELETE',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
+            headers: {'Content-Type': 'application/json'},
+            credentials: "include",
         })
 
         if(!response.ok) {
