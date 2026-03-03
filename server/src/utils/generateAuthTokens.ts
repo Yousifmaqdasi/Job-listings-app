@@ -9,7 +9,7 @@ export const generateAuthTokens = (res: Response, userId: number ) => {
     const accessToken = jwt.sign(
         {userId: userId},
         process.env.JWT_ACCESS_TOKEN_SECRET!,
-        {expiresIn: '3h'}
+        {expiresIn: '30m'}
     )
     
     const refreshToken = jwt.sign(
@@ -22,7 +22,7 @@ export const generateAuthTokens = (res: Response, userId: number ) => {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
-        maxAge: 3 * 60 * 60 * 1000
+        maxAge: 30 * 60 * 1000
     })
 
     res.cookie("refreshToken", refreshToken, {

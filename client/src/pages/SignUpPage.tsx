@@ -24,6 +24,7 @@ const SignUpPage = () => {
       const response = await fetch('http://localhost:3000/api/auth/register', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
+        credentials: "include",
         body: JSON.stringify(data)
       });
 
@@ -31,10 +32,11 @@ const SignUpPage = () => {
         throw new Error('Sign up failed');
       }
 
-      const result = await response.json();
-      console.log('User was created!')
-      console.log(result)
-      navigate('/signin')
+      // const result = await response.json();
+      console.log('User created!')
+      navigate('/')
+      window.location.reload()
+      
     } 
     
     catch (error) {
