@@ -2,12 +2,14 @@
 
 
 import { useNavigate } from "react-router";
+import { LogOut } from "lucide-react";
 
 type Props = {
   setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean>>;
+  setDarkMode: React.Dispatch<React.SetStateAction<boolean>>
 };
 
-const SignoutButton = ({ setIsAuthenticated }: Props) => {
+const SignoutButton = ({ setIsAuthenticated, setDarkMode }: Props) => {
 
   const navigate = useNavigate()
 
@@ -24,6 +26,7 @@ const SignoutButton = ({ setIsAuthenticated }: Props) => {
       }
 
       setIsAuthenticated(false);
+      setDarkMode(false)
       navigate('/')
 
     } catch (error) {
@@ -33,7 +36,7 @@ const SignoutButton = ({ setIsAuthenticated }: Props) => {
 
   return (
     <div>
-      <button onClick={handleSignOutButton}>Signout</button>
+      <button className="sign-out-btn" onClick={handleSignOutButton}>Signout<LogOut className="log-out-icon"/></button>
     </div>
   );
 };

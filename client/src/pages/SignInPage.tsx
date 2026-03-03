@@ -73,10 +73,10 @@ const SignInPage = () => {
          </div>
 
           <button disabled={isSubmitting} className="sign-up-button">
-            {isSubmitting ? "Loading..." : "Log in"}
+            {isSubmitting ? "Signing in..." : "Log in"}
           </button>
 
-          {loginError && <p className="error-message login-error-me#ssage">{loginError}</p>}
+          {loginError && <p className="error-message login-error-message">{loginError}</p>}
           
           <div className="no-account">
             <p>No account yet?</p>

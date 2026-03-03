@@ -2,9 +2,9 @@
 
 
 import { NavLink } from "react-router-dom";
-import { Briefcase, ChevronDown, CircleUserRound } from "lucide-react";
-import ThemeToggle from "./ThemeToggle";
-import SignoutButton from "./SignoutButton";
+import { Briefcase, Settings} from "lucide-react";
+import DropDownMenu from "./DropDownMenu";
+import { useState } from "react";
 
 
 type NavBarProps = {
@@ -22,6 +22,9 @@ const NavBar = ({
   currentPage, 
   isAuthenticated, 
   setIsAuthenticated}: NavBarProps) => {
+    
+  
+  const [dropDownIsOpen, setDropDownIsOpen] = useState(false)
   
 
   return (
@@ -58,20 +61,26 @@ const NavBar = ({
         
 
         {isAuthenticated &&
+
         <div className="nav-container-2">
-          <div className="nav-div-user">
-            <CircleUserRound className="user-icon"></CircleUserRound>
-            <div className="user-name-div">My Profile</div>
-            <ChevronDown className="arrow-down-icon"></ChevronDown>
+
+          <div onClick={() => setDropDownIsOpen(prev => !prev)} className="nav-div-user">
+            <Settings className="settings-icon"></Settings>
+            <div className="user-name-div">Settings</div>
+
           </div>
-          <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} />
-          
-          <SignoutButton setIsAuthenticated={setIsAuthenticated}></SignoutButton>
+
+          {dropDownIsOpen && (
+            <DropDownMenu 
+            darkMode={darkMode} 
+            setDarkMode={setDarkMode} 
+            setIsAuthenticated={setIsAuthenticated}>
+            </DropDownMenu>
+          )}
+
         </div>
         }
-        
-
-
+      
       </nav>
 
       <div className="custom-title-hr"></div>

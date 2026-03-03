@@ -14,10 +14,12 @@ export const authenticate = (req: AuthRequest, res: Response, next: NextFunction
     
     try {
         const token = req.cookies.accessToken
-        
         if(!token) return res.status(401).json({message: "Not Authorized"})
 
-        const decoded = jwt.verify(token, process.env.JWT_ACCESS_TOKEN_SECRET!) as {userId: number}
+        const secret = process.env.JWT_ACCESS_TOKEN_SECRET
+        if(!secret) throw new Error('JWT secret not defined')
+
+        const decoded = jwt.verify(token, secret) as {userId: number}
 
         const userId = decoded.userId
         if (!userId) return res.status(401).json({ message: "Invalid token payload" });

@@ -1,8 +1,8 @@
 
 
 
-import { SunMoon } from "lucide-react";
 import type { DarkModeProps } from "../types/DarkModeType";
+import { Lightbulb } from "lucide-react";
 
 export const ThemeToggle = ({darkMode, setDarkMode}: DarkModeProps ) => {
 
@@ -10,7 +10,7 @@ export const ThemeToggle = ({darkMode, setDarkMode}: DarkModeProps ) => {
 
     <div>
         <button className="toggle-theme-btn" onClick={() => setDarkMode(!darkMode)}>
-            <SunMoon className="sun-moon-icon"/>
+          {darkMode ? <>Light Mode <Lightbulb className="lightbulb-icon"/> </> : <>Dark Mode <Lightbulb className="lightbulb-icon"/></>}
         </button>
     </div>
 

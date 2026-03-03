@@ -336,7 +336,6 @@ input, a, button{
     font-size: 0.85rem;
     color: #ff6b6b;            
     font-weight: 400;
-
     display: flex;
     align-items: center;
     gap: 6px;
@@ -373,6 +372,10 @@ input, a, button{
 
 .toggle-theme-btn{
     all: unset;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.45rem;
 }
 
 .sun-moon-icon{
@@ -537,13 +540,23 @@ input, a, button{
     gap: 0.45rem;
 }
 
-.briefcase-icon, .sun-moon-icon, .user-icon, .arrow-down-icon, .search-job-icon, .trash-icon{
+.briefcase-icon, .sun-moon-icon, .settings-icon, .arrow-down-icon, .search-job-icon, .trash-icon{
     stroke-width: 1.9;
     cursor: pointer;
 }
 
-.briefcase-icon:hover, .sun-moon-icon:hover, .user-icon:hover, .arrow-down-icon:hover, .trash-icon:hover{
+.briefcase-icon:hover, .sun-moon-icon:hover, .settings-icon:hover, .arrow-down-icon:hover, .trash-icon:hover{
     color: var(--text-main-hover)
+}
+
+.settings-icon{
+    width: 1.3rem;
+    margin-top: 1.5px;
+}
+
+.lightbulb-icon, .log-out-icon, .settings-icon{
+    width: 1.15rem;
+    stroke-width: 2.4;
 }
 
 .user-name-div{
@@ -757,4 +770,44 @@ input, a, button{
 
 .arrow-down-icon{
     width: 1.2rem;
+}
+
+.sign-out-btn{
+    all: unset;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+
+.nav-container-2 {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;       
+  right: 0;    
+  background: var(--bg-card);
+  border: 1px solid var(--border-main);
+  border-radius: 6px;
+  min-width: 10rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+
+.dropdown-menu li {
+  padding: 0.8rem;
+  cursor: pointer;
+}
+
+.dropdown-menu li:hover {
+  background: var(--bg-input);
+}
+
+.dropdown-hr{
+    border: 0.5px solid var(--border-main);
 }

@@ -4,11 +4,12 @@ import { Request, Response, NextFunction } from "express";
 import { validateSignUpForm } from "../schemas/userSignUpSchema";
 import { validateSignInForm } from "../schemas/userSignInSchema";
 import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
 import { db } from "../database";
 import { usersTable } from "../database/schemas/userSchema";
 import { eq } from "drizzle-orm";
 import { notFound } from "../errors/httpErrors";
+import { generateAuthTokens } from "../utils/generateAuthTokens";
+import { clearAuthTokens } from "../utils/clearAuthTokens";
 
 
 interface AuthRequest extends Request {
@@ -47,6 +48,8 @@ export const registerUser = async (req: Request, res: Response, next: NextFuncti
 
         if(newUser.length === 0) return res.status(409).json({message: 'User already exists'})
 
+        generateAuthTokens(res, newUser[0].id)
+        
         res.status(201).json(newUser[0])
     } 
     
@@ -85,31 +88,7 @@ export const loginUser = async (req: Request, res: Response, next: NextFunction)
 
         if(!passwordMatch) return res.status(400).json({message: 'Invalid credentials'})
 
-
-        const accessToken = jwt.sign(
-            {userId: user.id},
-            process.env.JWT_ACCESS_TOKEN_SECRET!,
-            {expiresIn: '30m'}
-        )
-
-        const refreshToken = jwt.sign(
-            {userId: user.id},
-            process.env.JWT_REFRESH_TOKEN_SECRET!,
-            {expiresIn: '14d'}
-        )
-
-
-        res.cookie("accessToken", accessToken, {
-            httpOnly: true,
-            secure: false,
-            maxAge: 30 * 60 * 1000
-        })
-
-        res.cookie("refreshToken", refreshToken, {
-            httpOnly: true,
-            secure: false,
-            maxAge: 14 * 24 * 60 * 60 * 1000
-        })
+        generateAuthTokens(res, user.id)
 
         res.json({ message: "Logged in successfully" })
     } 
@@ -121,17 +100,9 @@ export const loginUser = async (req: Request, res: Response, next: NextFunction)
 
 
 
-export const logOut = (req: AuthRequest, res: Response, next: NextFunction) => {
+export const logOutUser = (req: AuthRequest, res: Response, next: NextFunction) => {
 
-    res.clearCookie("accessToken", {
-        httpOnly: true,
-        secure: false,
-    })
-
-    res.clearCookie("refreshToken", {
-        httpOnly: true,
-        secure: false,
-    })
+    clearAuthTokens(res)
 
     res.status(200).json({message: "Logged out successfully"})
 }
