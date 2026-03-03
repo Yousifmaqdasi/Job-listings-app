@@ -10,16 +10,17 @@ import NextPrevPage from "./NextPrevPage";
 type JobListProps = {
   jobs: Job[]
   setCurrentPage: React.Dispatch<React.SetStateAction<number>>
+  isAuthenticated: boolean
 }
 
-const JobList = ({jobs, setCurrentPage}: JobListProps) => {
+const JobList = ({jobs, setCurrentPage, isAuthenticated}: JobListProps) => {
   return (
 
     <>
         {jobs.length === 0 ? <p className="no-jobs">No Jobs Available</p> : 
 
         <div className="card-container">
-          {jobs.map(job => (<JobItem key={job.slug} job={job}/>))}
+          {jobs.map(job => (<JobItem key={job.slug} job={job} isAuthenticated={isAuthenticated}/>))}
           <NextPrevPage setCurrentPage={setCurrentPage}/>
         </div>
         }

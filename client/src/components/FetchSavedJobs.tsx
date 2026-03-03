@@ -15,6 +15,7 @@ export const FetchSavedJobs = async () => {
         }
 
         const data: {jobId: string}[] = await response.json()
+        if(data.length === 0) return
         return data
     } 
     

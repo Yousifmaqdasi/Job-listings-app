@@ -11,16 +11,20 @@ import { FetchSavedJobs } from "./FetchSavedJobs";
 
 type JobProps = {
     job: Job;
+    isAuthenticated: boolean
 }
 
 
-const JobItem = ({job}: JobProps) => {
+const JobItem = ({job, isAuthenticated}: JobProps) => {
     
     const [isLiked, setIsLiked] = useState(false)
     const date = new Date(job.created_at * 1000).toLocaleDateString()
     
 
     useEffect(() => {
+
+        if(!isAuthenticated) return 
+
         const loadSavedJobs = async () => {
 
             const data = await FetchSavedJobs()
@@ -65,9 +69,12 @@ const JobItem = ({job}: JobProps) => {
                     <Link className="apply-button" to={`/jobs/${job.slug}`}>
                     <ChevronRight/>View Details
                     </Link>
+                    {isAuthenticated &&
                     <Heart onClick={() => toggleSavedJob(isLiked, {job, setIsLiked})}
                     className={`heart-job-icon ${isLiked ? "liked" : ""}`}>
                     </Heart>
+                    }
+                    
                 </div>
                 
                 

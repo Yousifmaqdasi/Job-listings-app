@@ -65,6 +65,7 @@ const AppRoutes = ({
               setSearchJob={setSearchJob}
               filteredJobs={filteredJobs}
               setCurrentPage={setCurrentPage}
+              isAuthenticated={isAuthenticated}
             />
           }
         />

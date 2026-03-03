@@ -11,10 +11,11 @@ type Props = {
   setSearchJob: React.Dispatch<React.SetStateAction<string>>;
   filteredJobs: Job[];
   setCurrentPage: React.Dispatch<React.SetStateAction<number>>
+  isAuthenticated: boolean
 };
 
 
-const JobsPage = ({ loading, setSearchJob, filteredJobs, setCurrentPage}: Props) => {
+const JobsPage = ({ loading, setSearchJob, filteredJobs, setCurrentPage, isAuthenticated}: Props) => {
 
   return (
 
@@ -26,7 +27,8 @@ const JobsPage = ({ loading, setSearchJob, filteredJobs, setCurrentPage}: Props)
           <JobSearchBar setSearchJob={setSearchJob} />
           <JobList 
           jobs={filteredJobs}
-          setCurrentPage={setCurrentPage} />
+          setCurrentPage={setCurrentPage}
+          isAuthenticated={isAuthenticated} />
         </>
 
       )}
