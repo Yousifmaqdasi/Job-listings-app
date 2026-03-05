@@ -206,26 +206,14 @@ a{
     text-decoration: none;
 }
 
-.hero-section, .hero-section-text{
+.hero-section-container{
     display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
     flex-direction: column;
-    gap: 2.5rem;
-    margin-top: 1rem;
     font-size: 1.2rem;
 }
 
-.feature-item{
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-weight: bold;
-}
-
 .browse-button, .sign-up-button, .return-home-link, .page-btn{
-  background: #161a20;          
+  background: var(--apply-button-bg);          
   color: #e5e7eb;
   padding: 0.75rem 2rem;
   border-radius: 8px;
@@ -233,10 +221,15 @@ a{
   font-weight: bold;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
-  border: 1px solid #2a2f3a;
+  border: 0.5px solid var(--border-main);
 }
 
-.browse-button:hover, .sign-up-button:hover, .return-home-link:hover, .apply-button:hover, 
+.browse-button:hover{
+    box-shadow: var(--hover-box-shadow);
+    transform: translateY(-1px); 
+}
+
+.sign-up-button:hover, .return-home-link:hover, .apply-button:hover, 
 .job-details-links a:hover, .page-btn:hover, .search-jobs-btn:hover, .show-all-cat:hover, .show-less-cat:hover{
     box-shadow: var(--hover-box-shadow);       
     transform: translateY(-1px); 
@@ -245,14 +238,6 @@ a{
 
 .browse-button:active {
   transform: translateY(0);
-}
-
-.homepage-buttons{
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    width: 50%;
-    margin: 0.75rem;
 }
 
 input, a, button{
@@ -524,7 +509,7 @@ input, a, button{
 .custom-title-hr{
     border: 0.5px solid var(--border-main);
     width: 100%;
-    margin-bottom: 5rem;
+    margin-bottom: 4rem;
 }
 
 .nav-container-2{
@@ -811,3 +796,156 @@ input, a, button{
 .dropdown-hr{
     border: 0.5px solid var(--border-main);
 }
+
+.hero-section div p{
+    margin: 1.5rem 0;
+    width: 80%;
+    font-size: 1.05rem;
+}
+
+.browse-button{
+    padding: 0.55rem 2rem;
+}
+
+.feature-item-cards{
+    margin: 8rem 0;
+}
+
+.feature-card img{
+    width: 5.5rem;
+    height: 5.5rem;
+}
+
+.feature-card-text{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-section-div{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+}
+
+.hero-section{
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    max-width: 520px;
+}
+
+.hero-section h2{
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.hero-section p{
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.landing-page-img{
+    width: 36rem;
+    max-width: 100%;
+}
+
+
+.homepage-buttons{
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.browse-button{
+  background: #5B6CFF;
+  border: none;
+  color: white;
+  padding: 0.8rem 1.8rem;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+
+.homepage-buttons a:nth-child(2) .browse-button{
+    background: transparent;
+    border: 1px solid var(--border-main);
+    color: var(--text-main);
+}
+
+.browse-button:hover{
+    transform: translateY(-2px);
+    box-shadow: var(--hover-box-shadow);
+}
+
+.feature-item-cards{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 6rem;
+}
+
+.feature-card{
+    border-radius: 14px;
+    padding: 1.6rem;
+    text-align: center;
+    box-shadow: var(--box-shadow);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    background-color: #f5f6ff84;
+}
+
+.feature-card:hover{
+    transform: translateY(-6px);
+    box-shadow: var(--hover-box-shadow);
+}
+
+.feature-card img{
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.feature-card-text{
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.feature-card-text h2{
+    font-size: 1.05rem;
+    font-weight: 600;
+    background: #5B6CFF;
+    color: rgb(248, 246, 246);
+    padding: 0.35rem;
+    border-radius: 0.35rem;
+    width: 12.5rem;
+    font-size: 0.92rem;
+}
+
+.feature-card-text p{
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 550;
+}
+
+.feature-card-h2{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+}
+
+.feature-card-icon{
+    width: 1.3rem;
+}
+
+
+
