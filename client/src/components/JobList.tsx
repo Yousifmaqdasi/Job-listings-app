@@ -10,7 +10,7 @@ import NextPrevPage from "./NextPrevPage";
 type JobListProps = {
   jobs: Job[]
   setCurrentPage: React.Dispatch<React.SetStateAction<number>>
-  isAuthenticated: boolean
+  isAuthenticated: boolean | null
 }
 
 const JobList = ({jobs, setCurrentPage, isAuthenticated}: JobListProps) => {

@@ -7,11 +7,12 @@ import SignoutButton from "./SignoutButton";
 type Props = {
   darkMode: boolean;
   setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
-  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean>>
+  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean | null>>
+  setDropDownIsOpen: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 
-const DropDownMenu = ({darkMode, setDarkMode, setIsAuthenticated}: Props) => {
+const DropDownMenu = ({darkMode, setDarkMode, setIsAuthenticated, setDropDownIsOpen}: Props) => {
 
   return (
     
@@ -19,7 +20,13 @@ const DropDownMenu = ({darkMode, setDarkMode, setIsAuthenticated}: Props) => {
         <ul>
             <li><ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} /></li>
             <hr className="dropdown-hr" />
-            <li><SignoutButton setIsAuthenticated={setIsAuthenticated} setDarkMode={setDarkMode}></SignoutButton></li>
+            <li>
+              <SignoutButton 
+                setIsAuthenticated={setIsAuthenticated} 
+                setDarkMode={setDarkMode} 
+                setDropDownIsOpen={setDropDownIsOpen}>
+              </SignoutButton>
+            </li>
         </ul>
         
     </div>

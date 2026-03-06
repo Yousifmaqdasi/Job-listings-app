@@ -1,21 +1,26 @@
 
 
-import { Ghost } from "lucide-react";
-import { Link } from "react-router";
 
-const NotFoundPage = () => {
+import { Link } from "react-router";
+import notFoundSVG from '../assets/notFound.svg'
+
+
+type Props = {
+  isAuthenticated: boolean | null
+}
+
+const NotFoundPage = ({isAuthenticated}: Props) => {
   return (
 
     <div className="not-found-container">
 
-      <div className="ghost-404">
-        <Ghost className="ghost-icon"/>
-        <div className="not-found-404">404</div>
+      <div className="not-found-div">
+        <img className="not-found-svg" src={notFoundSVG} alt="not found svg" />
         <div>Page Not Found</div>
         <div>The page you’re looking for doesn’t exist</div>
       </div>
       
-      <Link to="/" className="return-home-link">Return home</Link>
+      <Link to={isAuthenticated ? "/dashboard" : "/home"} className="return-home-link">Return home</Link>
 
     </div>
     

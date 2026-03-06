@@ -7,6 +7,7 @@ import type { Job } from "./types/JobType";
 import AppRoutes from "./routing/AppRoutes";
 import NavBar from "./components/NavBar";
 import { useSearchParams } from "react-router-dom";
+import Authenticate from "./components/Authenticate";
 
 
 function App() {
@@ -18,35 +19,15 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
   const [jobs, setJobs] = useState<Job[]>([]);
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null)
   const [jobCategories, setJobCategories] = useState<string[]>([])
   const [showAllCategories, setShowAllCategories] = useState<boolean>(false)
-
-
+  
+  
   useEffect(() => {
-    const authenticate = async () => {
-
-      try {
-        const response = await fetch(`http://localhost:3000/api/auth/me`, {
-        credentials: "include"
-      })
-
-      if (!response.ok) {
-      return setIsAuthenticated(false);
-      }
-
-      const data = await response.json();
-      localStorage.setItem("firstName", data.firstName);
-      setIsAuthenticated(true);
-
-      }
-      catch (error) {
-        setIsAuthenticated(false)
-      }
-    }
-
-    authenticate()
+    Authenticate(setIsAuthenticated)
   }, [])
+
 
 
   useEffect(() => {
@@ -90,9 +71,12 @@ function App() {
   );
   
 
+
   useEffect(() => {
+  if (window.location.pathname === "/jobs") {
     setSearchParams({ page: currentPage.toString() });
-  }, [currentPage]);
+  }
+}, [currentPage, setSearchParams]);
 
 
   useEffect(() => {
@@ -131,6 +115,7 @@ function App() {
     setShowAllCategories={setShowAllCategories}
     showAllCategories={showAllCategories}
     jobs={jobs}
+    setIsAuthenticated={setIsAuthenticated}
     />
 
   </div>

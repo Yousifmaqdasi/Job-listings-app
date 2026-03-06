@@ -11,7 +11,7 @@ import { FetchSavedJobs } from "./FetchSavedJobs";
 
 type JobProps = {
     job: Job;
-    isAuthenticated: boolean
+    isAuthenticated: boolean | null
 }
 
 

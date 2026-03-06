@@ -11,8 +11,8 @@ type NavBarProps = {
   darkMode: boolean;
   setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
   currentPage: number;
-  isAuthenticated: boolean;
-  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean>>
+  isAuthenticated: boolean | null;
+  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean | null>>
 }
 
 
@@ -34,7 +34,7 @@ const NavBar = ({
 
         <div className={isAuthenticated ? "nav-container-1" : "nav-container-not-auth"}>
 
-          <NavLink to="/" className="job-chaser-title">
+          <NavLink to={isAuthenticated ? "dashboard" : "home"} className="job-chaser-title">
           <Briefcase className="briefcase-icon"></Briefcase>
           <h1 className="header-title">JOB CHASER</h1>
           </NavLink>
@@ -74,7 +74,8 @@ const NavBar = ({
             <DropDownMenu 
             darkMode={darkMode} 
             setDarkMode={setDarkMode} 
-            setIsAuthenticated={setIsAuthenticated}>
+            setIsAuthenticated={setIsAuthenticated}
+            setDropDownIsOpen={setDropDownIsOpen}>
             </DropDownMenu>
           )}
 

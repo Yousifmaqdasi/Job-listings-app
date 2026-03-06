@@ -147,22 +147,51 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
+    border: 1px solid var(--border-main);
+    box-shadow: var(--box-shadow);
+    border-radius: 0.5rem;
+    font-size: 1rem;
 }
 
 .job-input input{
-    width: 20rem;
-    padding: 0.85rem;
-    border-radius: 8px;
-    outline: none;
-    font-size: 1rem;
-    background: var(--bg-input);
+    border: none;
+    background: transparent;
     color: var(--text-main);
-    border: 1px solid var(--border-main);
-    box-shadow: var(--box-shadow);
+    padding: 0 1.05rem;
+    width: 25rem;
 }
+
+
 
 .job-input input::placeholder, .sign-up-form input::placeholder{
     color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.search-bar-search{
+    padding: 0.7rem;
+    border-radius: 0 0.35rem 0.35rem 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.95rem;
+}
+
+.search-bar-icon{
+    width: 1.2rem;
+}
+
+.search-field-container{
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+}
+
+.filter-settings{
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
 }
 
 .no-jobs, .job-not-found{
@@ -305,11 +334,11 @@ input, a, button{
     display: flex;
     justify-content: center;
     gap: 0.5rem;
-    color: var(--text-muted); 
+    color: var(--text-muted);
 }
 
 .have-account span, .no-account span{
-    color: #6EA8FF;
+    color: #5B6CFF;
 }
 
 .have-account span:hover, .no-account span:hover{
@@ -336,10 +365,9 @@ input, a, button{
 
 }
 
-.ghost-icon{
-    width: 9.5rem;
-    height: 9.5rem;
-    cursor: pointer;
+.not-found-svg{
+    width: 22rem;
+    margin-bottom: 2rem;
 }
 
 .not-found-404{
@@ -348,12 +376,16 @@ input, a, button{
 }
 
 
-.ghost-404{
+.not-found-div{
     display: flex;
     align-items: center;
     flex-direction: column;
     gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 400;
 }
+
+
 
 .toggle-theme-btn{
     all: unset;
@@ -552,9 +584,10 @@ input, a, button{
 .job-search-title{
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 0.75rem;
     margin-bottom: 1.2rem;
+    justify-content: center;
+    align-items: center;
 }
 
 .job-search-title p, .no-job-text{
@@ -757,6 +790,10 @@ input, a, button{
     width: 1.2rem;
 }
 
+.filter-icon{
+    cursor: pointer;
+}
+
 .sign-out-btn{
     all: unset;
     display: flex;
@@ -946,6 +983,3 @@ input, a, button{
 .feature-card-icon{
     width: 1.3rem;
 }
-
-
-

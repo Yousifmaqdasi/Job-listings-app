@@ -8,8 +8,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router";
 
 
+type Props = {
+  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean | null>>;
+}
 
-const SignUpPage = () => {
+
+const SignUpPage = ({setIsAuthenticated}: Props) => {
 
   const navigate = useNavigate()
 
@@ -32,10 +36,8 @@ const SignUpPage = () => {
         throw new Error('Sign up failed');
       }
 
-      // const result = await response.json();
-      console.log('User created!')
-      navigate('/')
-      window.location.reload()
+      setIsAuthenticated(true)
+      navigate('/dashboard')
       
     } 
     

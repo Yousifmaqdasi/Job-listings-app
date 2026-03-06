@@ -2,21 +2,37 @@
 
 
 
-import { Outlet } from "react-router";
-import { useNavigate } from "react-router";
+import { Outlet, Navigate } from "react-router-dom";
+
 
 type Props = {
-    isAuthenticated: boolean
+  isAuthenticated: boolean | null
 }
 
-const ProtectedRoute = ({isAuthenticated}: Props) => {
-    const navigate = useNavigate()
-    
-    if (!isAuthenticated) {
-        navigate('/signin')
-    }
- 
-  return <Outlet />;
+export const ProtectedRouteNotAuthenticated = ({ isAuthenticated }: Props) => {
+
+  if (isAuthenticated === null) {
+    return 
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/signin" replace />
+  }
+
+  return <Outlet />
 }
 
-export default ProtectedRoute
+
+
+export const ProtectedRouteAuthenticated = ({ isAuthenticated }: Props) => {
+
+  if(isAuthenticated) {
+    return <Navigate to={"dashboard"}/>
+  }
+
+  return <Outlet/>
+}
+
+
+
+

@@ -5,12 +5,15 @@ import { Link } from "react-router";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { signInFormSchema, type SignInForm } from "../schemas/FormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 
+type Props = {
+  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean | null>>;
+}
 
-const SignInPage = () => {
+const SignInPage = ({ setIsAuthenticated }: Props) => {
 
   const navigate = useNavigate()
 
@@ -38,9 +41,9 @@ const SignInPage = () => {
         setLoginError("Invalid email or password")
         return
       }
-      
-      navigate('/')
-      window.location.reload()
+
+      setIsAuthenticated(true)
+      navigate('/dashboard')
     } 
     
     catch (error) {
@@ -48,6 +51,7 @@ const SignInPage = () => {
     }
   }
 
+ 
 
   return (
 

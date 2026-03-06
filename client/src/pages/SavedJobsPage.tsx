@@ -17,19 +17,18 @@ type Props = {
 
 const SavedPage = ({apiJobs}: Props) => {
 
-  const [savedJobsId, setSavedJobsId] = useState<string[]>([])
+  const [savedJobsId, setSavedJobs] = useState<string[]>([])
 
 
   useEffect(() => {
     const loadSavedJobs = async () => {
       const data = await FetchSavedJobs()
-
       if(!data) return
 
-      setSavedJobsId(data.map(job => job.jobId))
+      setSavedJobs(data.map(job => job.jobId))
     }
     loadSavedJobs()
-  }, [savedJobsId])
+  }, [])
 
 
   const savedJobs = apiJobs.filter(job => savedJobsId.includes(job.slug))
@@ -66,7 +65,9 @@ const SavedPage = ({apiJobs}: Props) => {
               <a className="apply-button saved-job-apply-btn" href={job.url} target="_blank">
                 <ChevronRight></ChevronRight> Apply Now
               </a>
-              <Trash2 onClick={() => handleRemoveSavedJob({job})} className="trash-icon"></Trash2>
+              <Trash2 className="trash-icon" onClick={async () => {await handleRemoveSavedJob({ job })
+              setSavedJobs(prev => prev.filter(savedJobs => !savedJobs.includes(job.slug) ))
+              }}/>
             </div>
 
           </div>

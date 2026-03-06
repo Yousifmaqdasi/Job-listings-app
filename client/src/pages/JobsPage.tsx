@@ -11,7 +11,7 @@ type Props = {
   setSearchJob: React.Dispatch<React.SetStateAction<string>>;
   filteredJobs: Job[];
   setCurrentPage: React.Dispatch<React.SetStateAction<number>>
-  isAuthenticated: boolean
+  isAuthenticated: boolean | null
 };
 
 
