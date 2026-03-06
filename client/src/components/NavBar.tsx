@@ -67,7 +67,6 @@ const NavBar = ({
           <div onClick={() => setDropDownIsOpen(prev => !prev)} className="nav-div-user">
             <Settings className="settings-icon"></Settings>
             <div className="user-name-div">Settings</div>
-
           </div>
 
           {dropDownIsOpen && (

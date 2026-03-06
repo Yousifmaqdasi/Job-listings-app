@@ -1,16 +1,24 @@
 
 
-
+import { useState } from "react";
+import type { Job } from "../types/JobType";
 import { Search, ChevronDown } from "lucide-react";
+import { LocationDropDown, ContractTypeDropDown, IndustryDropDown } from "./FilterDropDown";
 
 interface SearchBarProps {
   setSearchJob: React.Dispatch<React.SetStateAction<string>>;
+  jobs: Job[]
+  jobCategories: string[]
 }
 
-const JobSearchBar = ({ setSearchJob }: SearchBarProps) => {
+const JobSearchBar = ({ setSearchJob, jobs, jobCategories }: SearchBarProps) => {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchJob(e.target.value);
   };
+
+  const [locationFilterIsOpen, setLocationFilterIsOpen] = useState(false)
+  const [contractFilterIsOpen, setContractFilterIsOpen] = useState(false)
+  const [industryFilterIsOpen, setIndustryFilterIsOpen] = useState(false)
 
   return (
     <>
@@ -28,11 +36,15 @@ const JobSearchBar = ({ setSearchJob }: SearchBarProps) => {
           </div>
 
           <div className="filter-settings">
-            <div>Location <ChevronDown/></div>
-            <div>Contract Type <ChevronDown/></div>
-            <div>Industry <ChevronDown/></div>
-            <div>Sort By Date <ChevronDown/></div>
+            <div onClick={() => setLocationFilterIsOpen(prev => !prev)} className="filter-item">Location <ChevronDown/></div>
+            <div onClick={() => setContractFilterIsOpen(prev => !prev)} className="filter-item">Contract Type <ChevronDown/></div>
+            <div onClick={() => setIndustryFilterIsOpen(prev => !prev)} className="filter-item">Industry <ChevronDown/></div>
           </div>
+
+          {locationFilterIsOpen && <LocationDropDown jobs={jobs}/>}
+          {contractFilterIsOpen && <ContractTypeDropDown jobs={jobs}/>}
+          {industryFilterIsOpen && <IndustryDropDown jobCategories={jobCategories}/>}
+
         </div>
 
       </div>

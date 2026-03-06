@@ -46,7 +46,10 @@ const AppRoutes = ({
       <Routes>
         <Route element={<ProtectedRouteNotAuthenticated isAuthenticated={isAuthenticated}/>}>
           <Route path="myjobs" element={<SavedPage apiJobs={jobs} />} />
-          <Route path="dashboard" element={ <DashboardPage jobCategories={jobCategories} setShowAllCategories={setShowAllCategories}showAllCategories={showAllCategories}/>}/>
+          <Route path="dashboard" element={ <DashboardPage 
+          jobCategories={jobCategories} 
+          setShowAllCategories={setShowAllCategories}
+          showAllCategories={showAllCategories}/>}/>
         </Route>
 
         <Route element={<ProtectedRouteAuthenticated isAuthenticated={isAuthenticated}/>}>
@@ -55,7 +58,14 @@ const AppRoutes = ({
           <Route path="signin" element={<SignInPage setIsAuthenticated={setIsAuthenticated}/>} />
         </Route>
 
-        <Route path="jobs" element={<JobsPage loading={loading} setSearchJob={setSearchJob} filteredJobs={filteredJobs} setCurrentPage={setCurrentPage} isAuthenticated={isAuthenticated}/>}/>
+        <Route path="jobs" element={<JobsPage 
+        loading={loading} 
+        setSearchJob={setSearchJob} 
+        filteredJobs={filteredJobs} 
+        setCurrentPage={setCurrentPage} 
+        isAuthenticated={isAuthenticated}
+        jobs={jobs}
+        jobCategories={jobCategories}/>}/>
         <Route path="jobs/:id" element={<JobPage currentPage={currentPage} />}/>
         
         <Route path="*" element={<NotFoundPage isAuthenticated={isAuthenticated} />}></Route>

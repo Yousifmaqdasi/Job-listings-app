@@ -7,6 +7,7 @@ import { Heart, ChevronRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import { toggleSavedJob } from "./ToggleSaveJob";
 import { FetchSavedJobs } from "./FetchSavedJobs";
+import { formatDistanceToNowStrict } from "date-fns";
 
 
 type JobProps = {
@@ -18,7 +19,7 @@ type JobProps = {
 const JobItem = ({job, isAuthenticated}: JobProps) => {
     
     const [isLiked, setIsLiked] = useState(false)
-    const date = new Date(job.created_at * 1000).toLocaleDateString()
+    const date = formatDistanceToNowStrict(new Date(job.created_at * 1000), { addSuffix: true })
     
 
     useEffect(() => {
