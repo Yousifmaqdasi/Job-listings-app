@@ -8,29 +8,28 @@ import NavBar from "./components/NavBar";
 import { useSearchParams } from "react-router-dom";
 import {authenticate} from "./components/Authenticate";
 import { useThemeStore } from "./stores/themeStore";
-import { useJobStore } from "./stores/jobStore";
+import { useJobStore, useJobCategoriesStore, useViewCategories } from "./stores/jobStore";
 import { usePageStore } from "./stores/pageStore";
-import { useJobCategoriesStore } from "./stores/jobStore";
-
+import { useAuthStore } from "./stores/authStore";
 
 function App() {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const pageFromUrl = Number(searchParams.get("page")) || 1;
   const [loading, setLoading] = useState(false);
-  const [showAllCategories, setShowAllCategories] = useState<boolean>(false)
 
   const jobs = useJobStore(state => state.jobs)
   const setJobs = useJobStore(state => state.setJobs)
   const darkMode = useThemeStore(state => state.darkMode)
   const currentPage = usePageStore(state => state.currentPage)
   const setCurrentPage = usePageStore(state => state.setCurrentPage)
-  const jobCategories = useJobCategoriesStore(state => state.jobCategories)
   const setJobCategories = useJobCategoriesStore(state => state.setJobCategories)
+  const showAllCategories = useViewCategories(state => state.showAllCategories)
+  const setIsAuthenticated = useAuthStore.getState().setIsAuthenticated
 
   
   useEffect(() => {
-    authenticate()
+    authenticate(setIsAuthenticated)
   }, [])
   
   
@@ -70,7 +69,7 @@ function App() {
 
   useEffect(() => {
     document.body.className = darkMode ? "" : "light-mode";
-    localStorage.setItem("darkMode", darkMode.toString())
+    localStorage.setItem("darkMode", String(darkMode))
   }, [darkMode]);
 
 
@@ -104,8 +103,6 @@ function App() {
 
     <AppRoutes 
     loading={loading} 
-    setShowAllCategories={setShowAllCategories}
-    showAllCategories={showAllCategories}
     />
 
   </div>

@@ -7,6 +7,7 @@ import { signUpformSchema, type SignUpForm } from "../schemas/FormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router";
 import { authenticate } from "../components/Authenticate";
+import { useAuthStore } from "../stores/authStore";
 
 
 
@@ -18,6 +19,8 @@ const SignUpPage = () => {
     useForm<SignUpForm>({
       resolver: zodResolver(signUpformSchema)
   })
+
+  const setIsAuthenticated = useAuthStore(state => state.setIsAuthenticated)
 
   const onSubmit: SubmitHandler<SignUpForm> = async (data) => {
 
@@ -33,7 +36,7 @@ const SignUpPage = () => {
         throw new Error('Sign up failed');
       }
 
-      await authenticate()
+      await authenticate(setIsAuthenticated)
       navigate('/dashboard')
     } 
     

@@ -1,16 +1,19 @@
 
 
 
+
+
 import type { Job } from "../types/JobType";
 import { create } from "zustand";
 
 
 
+
+// STORE FOR JOBS
 type JobStore = {
     jobs: Job[]
     setJobs: (value: Job[]) => void
 }
-
 
 export const useJobStore = create<JobStore> ((set) => ({
     jobs: [],
@@ -19,6 +22,7 @@ export const useJobStore = create<JobStore> ((set) => ({
 
 
 
+// STORE FOR SEARCH BAR
 type JobSearchStore = {
   searchJob: string;
   setSearchJob: (value: string) => void;
@@ -31,13 +35,30 @@ export const useJobSearchStore = create<JobSearchStore>((set) => ({
 
 
 
+
+// STORE FOR CATEGORIES
 type JobCategoriesStore = {
   jobCategories: string[]
   setJobCategories: (value: string[]) => void
 }
 
-
 export const useJobCategoriesStore = create<JobCategoriesStore> ((set) => ({
   jobCategories: [],
   setJobCategories: (value) => set({jobCategories: value})
 }))
+
+
+
+
+// STORE FOR VIEW CATEGORIES
+type ViewCategories = {
+  showAllCategories: boolean
+  setShowAllCategories: (value: boolean) => void
+}
+
+export const useViewCategories = create<ViewCategories> ((set) => ({
+  showAllCategories: false,
+  setShowAllCategories: (value) => set({showAllCategories: value})
+}))
+
+

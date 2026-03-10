@@ -4,14 +4,13 @@ import { useState } from "react";
 import { Search, ChevronDown } from "lucide-react";
 import { LocationDropDown, ContractTypeDropDown, IndustryDropDown } from "./FilterDropDown";
 import { useJobSearchStore } from "../stores/jobStore";
+import { useJobCategoriesStore } from "../stores/jobStore";
 
-interface SearchBarProps {
-  jobCategories: string[]
-}
 
-const JobSearchBar = ({ jobCategories }: SearchBarProps) => {
+const JobSearchBar = () => {
 
   const setSearchJob = useJobSearchStore(state => state.setSearchJob)
+  const jobCategories = useJobCategoriesStore(state => state.jobCategories)
 
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {

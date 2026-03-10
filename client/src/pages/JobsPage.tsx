@@ -6,11 +6,10 @@ import JobSearchBar from "../components/JobSearchBar";
 
 type Props = {
   loading: boolean;
-  jobCategories: string[]
 };
 
 
-const JobsPage = ({ loading, jobCategories}: Props) => {
+const JobsPage = ({ loading}: Props) => {
 
   
 
@@ -21,7 +20,7 @@ const JobsPage = ({ loading, jobCategories}: Props) => {
         <p className="loading-p">Loading jobs...</p>
       ) : (
         <>
-          <JobSearchBar jobCategories={jobCategories} />
+          <JobSearchBar />
           <JobList />
         </>
 

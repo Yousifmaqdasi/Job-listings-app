@@ -14,14 +14,10 @@ import { ProtectedRouteNotAuthenticated, ProtectedRouteAuthenticated } from "./P
 
 type Props = {
   loading: boolean;
-  setShowAllCategories: React.Dispatch<React.SetStateAction<boolean>>;
-  showAllCategories: boolean;
 };
 
 const AppRoutes = ({
   loading,
-  setShowAllCategories,
-  showAllCategories,
 }: Props) => {
 
 
@@ -31,10 +27,7 @@ const AppRoutes = ({
       <Routes>
         <Route element={<ProtectedRouteNotAuthenticated/>}>
           <Route path="myjobs" element={<SavedPage />} />
-          <Route path="dashboard" element={ <DashboardPage 
-          jobCategories={jobCategories} 
-          setShowAllCategories={setShowAllCategories}
-          showAllCategories={showAllCategories}/>}/>
+          <Route path="dashboard" element={ <DashboardPage />}/>
         </Route>
 
         <Route element={<ProtectedRouteAuthenticated/>}>
@@ -44,8 +37,7 @@ const AppRoutes = ({
         </Route>
 
         <Route path="jobs" element={<JobsPage 
-        loading={loading}  
-        jobCategories={jobCategories}/>}/>
+        loading={loading} />}/>
         <Route path="jobs/:id" element={<JobPage />}/>
         
         <Route path="*" element={<NotFoundPage/>}></Route>

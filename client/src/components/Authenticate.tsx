@@ -1,7 +1,7 @@
 
 
 
-import { useAuthStore } from "../stores/authStore";
+
 
 
 
@@ -20,9 +20,7 @@ const refreshToken = () =>
 )
 
 
-export const authenticate = async () => {
-
-  const setIsAuthenticated = useAuthStore.getState().setIsAuthenticated
+export const authenticate = async (setIsAuthenticated: (value: boolean | null) => void) => {
 
   try {
     let response = await getMe();

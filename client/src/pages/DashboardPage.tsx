@@ -8,14 +8,8 @@ import { Search } from 'lucide-react'
 import { JobCategories } from '../components/JobCategories'
 
 
-type Props = {
-  jobCategories: string[]
-  setShowAllCategories:  React.Dispatch<React.SetStateAction<boolean>>;
-  showAllCategories: boolean;
-}
 
-
-const DashboardPage = ({jobCategories, setShowAllCategories, showAllCategories}: Props) => {
+const DashboardPage = () => {
 
   const user = localStorage.getItem('firstName') || "User"
 
@@ -37,10 +31,7 @@ const DashboardPage = ({jobCategories, setShowAllCategories, showAllCategories}:
         <img src={heroSvg} alt="hero-pic" className='hero-img'/>
       </div>
 
-      <JobCategories 
-      jobCategories={jobCategories} 
-      setShowAllCategories={setShowAllCategories} 
-      showAllCategories={showAllCategories}/>
+      <JobCategories />
 
     </div>
     </>

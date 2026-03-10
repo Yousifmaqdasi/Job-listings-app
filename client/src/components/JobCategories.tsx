@@ -2,15 +2,15 @@
 
 
 
-type Props = {
-  jobCategories: string[]
-  setShowAllCategories:  React.Dispatch<React.SetStateAction<boolean>>;
-  showAllCategories: boolean;
-}
+import { useJobCategoriesStore } from "../stores/jobStore"
+import { useViewCategories } from "../stores/jobStore"
 
 
-export const JobCategories = ({jobCategories, setShowAllCategories, showAllCategories}: Props) => {
+export const JobCategories = () => {
 
+  const jobCategories = useJobCategoriesStore(state => state.jobCategories)
+  const showAllCategories = useViewCategories(state => state.showAllCategories)
+  const setShowAllCategories = useViewCategories(state => state.setShowAllCategories)
 
   return (
     <>

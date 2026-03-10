@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { authenticate } from "../components/Authenticate";
+import { useAuthStore } from "../stores/authStore";
 
 
 const SignInPage = () => {
@@ -20,7 +21,8 @@ const SignInPage = () => {
   })
 
   const [loginError, setLoginError] = useState<string | null>(null)
-  
+
+  const setIsAuthenticated = useAuthStore(state => state.setIsAuthenticated)
 
   const onSubmit: SubmitHandler<SignInForm> = async (data) => {
 
@@ -39,7 +41,7 @@ const SignInPage = () => {
         return
       }
 
-      await authenticate()
+      await authenticate(setIsAuthenticated)
 
       navigate('/dashboard')
     } 
