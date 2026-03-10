@@ -1,20 +1,20 @@
 
 
 
-
-import type { Job } from "../types/JobType"
 import { useEffect, useState } from "react"
+import { useJobStore } from "../stores/jobStore"
 
 
 type Props = {
-    jobs?: Job[]
     jobCategories?: string[]
 }
 
 
-export const LocationDropDown = ({jobs}: Props) => {
+export const LocationDropDown = () => {
 
     const [locations, setLocations] = useState<string[]>([])
+
+    const jobs = useJobStore(state => state.jobs)
 
     useEffect(() => {
         const jobLocations: string[] = []
@@ -46,9 +46,11 @@ export const LocationDropDown = ({jobs}: Props) => {
 
 
 
-export const ContractTypeDropDown = ({jobs}: Props) => {
+export const ContractTypeDropDown = () => {
 
     const [contractType, setContractType] = useState<string[]>([])
+
+    const jobs = useJobStore(state => state.jobs)
 
     useEffect(() => {
         const jobContractType: string[] = []

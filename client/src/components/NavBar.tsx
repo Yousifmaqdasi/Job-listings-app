@@ -5,28 +5,18 @@ import { NavLink } from "react-router-dom";
 import { Briefcase, Settings} from "lucide-react";
 import DropDownMenu from "./DropDownMenu";
 import { useState } from "react";
+import { useAuthStore } from "../stores/authStore";
+import { usePageStore } from "../stores/pageStore";
 
 
-type NavBarProps = {
-  darkMode: boolean;
-  setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
-  currentPage: number;
-  isAuthenticated: boolean | null;
-  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean | null>>
-}
 
-
-const NavBar = ({ 
-  darkMode, 
-  setDarkMode, 
-  currentPage, 
-  isAuthenticated, 
-  setIsAuthenticated}: NavBarProps) => {
+const NavBar = () => {
     
-  
   const [dropDownIsOpen, setDropDownIsOpen] = useState(false)
   
-
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
+  const currentPage = usePageStore(state => state.currentPage)
+  
   return (
 
     <>
@@ -71,9 +61,6 @@ const NavBar = ({
 
           {dropDownIsOpen && (
             <DropDownMenu 
-            darkMode={darkMode} 
-            setDarkMode={setDarkMode} 
-            setIsAuthenticated={setIsAuthenticated}
             setDropDownIsOpen={setDropDownIsOpen}>
             </DropDownMenu>
           )}

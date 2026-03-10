@@ -8,18 +8,20 @@ import { useState, useEffect } from "react";
 import { toggleSavedJob } from "./ToggleSaveJob";
 import { FetchSavedJobs } from "./FetchSavedJobs";
 import { formatDistanceToNowStrict } from "date-fns";
+import { useAuthStore } from "../stores/authStore";
 
 
 type JobProps = {
     job: Job;
-    isAuthenticated: boolean | null
 }
 
 
-const JobItem = ({job, isAuthenticated}: JobProps) => {
+const JobItem = ({job}: JobProps) => {
     
     const [isLiked, setIsLiked] = useState(false)
     const date = formatDistanceToNowStrict(new Date(job.created_at * 1000), { addSuffix: true })
+
+    const isAuthenticated = useAuthStore(state => state.isAuthenticated)
     
 
     useEffect(() => {

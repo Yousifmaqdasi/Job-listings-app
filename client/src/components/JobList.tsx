@@ -3,25 +3,33 @@
 
 
 import JobItem from "./JobItem";
-import type { Job } from "../types/JobType";
 import NextPrevPage from "./NextPrevPage";
+import { useJobStore, useJobSearchStore } from "../stores/jobStore";
 
 
-type JobListProps = {
-  jobs: Job[]
-  setCurrentPage: React.Dispatch<React.SetStateAction<number>>
-  isAuthenticated: boolean | null
-}
 
-const JobList = ({jobs, setCurrentPage, isAuthenticated}: JobListProps) => {
+
+
+const JobList = () => {
+
+  const jobs = useJobStore(state => state.jobs)
+  const searchJob = useJobSearchStore(state => state.searchJob)
+  
+
+  const filteredJobs = jobs.filter(
+    (job) => 
+      job.title.toLowerCase().includes(searchJob.toLowerCase()) || 
+      job.company_name.toLowerCase().includes(searchJob.toLowerCase())
+  );
+
   return (
 
     <>
         {jobs.length === 0 ? <p className="no-jobs">No Jobs Available</p> : 
 
         <div className="card-container">
-          {jobs.map(job => (<JobItem key={job.slug} job={job} isAuthenticated={isAuthenticated}/>))}
-          <NextPrevPage setCurrentPage={setCurrentPage}/>
+          {filteredJobs.map(job => (<JobItem key={job.slug} job={job}/>))}
+          <NextPrevPage />
         </div>
         }
     </>

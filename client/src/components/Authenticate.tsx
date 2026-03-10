@@ -1,11 +1,8 @@
 
 
 
+import { useAuthStore } from "../stores/authStore";
 
-
-type Props = {
-  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean | null>>;
-};
 
 
 const getMe = () =>
@@ -23,7 +20,10 @@ const refreshToken = () =>
 )
 
 
-export const authenticate = async ({ setIsAuthenticated }: Props) => {
+export const authenticate = async () => {
+
+  const setIsAuthenticated = useAuthStore.getState().setIsAuthenticated
+
   try {
     let response = await getMe();
 

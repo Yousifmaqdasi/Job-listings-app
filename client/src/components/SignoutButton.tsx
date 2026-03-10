@@ -3,16 +3,19 @@
 
 import { useNavigate } from "react-router";
 import { LogOut } from "lucide-react";
+import { useAuthStore } from "../stores/authStore";
+import { useThemeStore } from "../stores/themeStore";
 
 type Props = {
-  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean | null>>;
-  setDarkMode: React.Dispatch<React.SetStateAction<boolean>>
   setDropDownIsOpen: React.Dispatch<React.SetStateAction<boolean>>
 };
 
-const SignoutButton = ({ setIsAuthenticated, setDarkMode, setDropDownIsOpen }: Props) => {
+const SignoutButton = ({ setDropDownIsOpen }: Props) => {
 
   const navigate = useNavigate()
+
+  const setIsAuthenticated = useAuthStore(state => state.setIsAuthenticated)
+  const setDarkMode = useThemeStore(state => state.setDarkMode)
 
   const handleSignOutButton = async () => {
 

@@ -3,13 +3,14 @@
 
 import { Link } from "react-router";
 import notFoundSVG from '../assets/notFound.svg'
+import { useAuthStore } from "../stores/authStore";
 
 
-type Props = {
-  isAuthenticated: boolean | null
-}
 
-const NotFoundPage = ({isAuthenticated}: Props) => {
+const NotFoundPage = () => {
+
+  const isAuthenticated = useAuthStore(state => state.isAuthenticated)
+
   return (
 
     <div className="not-found-container">

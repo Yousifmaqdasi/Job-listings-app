@@ -10,11 +10,7 @@ import { useState } from "react";
 import { authenticate } from "../components/Authenticate";
 
 
-type Props = {
-  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean | null>>;
-}
-
-const SignInPage = ({ setIsAuthenticated }: Props) => {
+const SignInPage = () => {
 
   const navigate = useNavigate()
 
@@ -43,7 +39,7 @@ const SignInPage = ({ setIsAuthenticated }: Props) => {
         return
       }
 
-      await authenticate({ setIsAuthenticated })
+      await authenticate()
 
       navigate('/dashboard')
     } 

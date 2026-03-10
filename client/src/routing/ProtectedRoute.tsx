@@ -3,16 +3,15 @@
 
 
 import { Outlet, Navigate } from "react-router-dom";
+import { useAuthStore } from "../stores/authStore";
 
 
-type Props = {
-  isAuthenticated: boolean | null
-}
+export const ProtectedRouteNotAuthenticated = () => {
 
-export const ProtectedRouteNotAuthenticated = ({ isAuthenticated }: Props) => {
+  const isAuthenticated = useAuthStore(state => state.isAuthenticated)
 
   if (isAuthenticated === null) {
-    return 
+    return null
   }
 
   if (!isAuthenticated) {
@@ -24,7 +23,14 @@ export const ProtectedRouteNotAuthenticated = ({ isAuthenticated }: Props) => {
 
 
 
-export const ProtectedRouteAuthenticated = ({ isAuthenticated }: Props) => {
+export const ProtectedRouteAuthenticated = () => {
+
+  const isAuthenticated = useAuthStore(state => state.isAuthenticated)
+
+  if (isAuthenticated === null) {
+    return null
+  }
+
 
   if(isAuthenticated) {
     return <Navigate to={"dashboard"}/>

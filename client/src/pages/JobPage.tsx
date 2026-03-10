@@ -4,13 +4,11 @@
 import type { Job } from "../types/JobType";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
+import { usePageStore } from "../stores/pageStore";
 
 
-type Props = {
-  currentPage: number
-}
 
-const JobPage = ({currentPage}: Props) => {
+const JobPage = () => {
 
   const [job, setJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(true)
@@ -18,6 +16,9 @@ const JobPage = ({currentPage}: Props) => {
   const [jobNotFound, setJobNotFound] = useState(false)
   const navigate = useNavigate()
 
+  const currentPage = usePageStore(state => state.currentPage)
+
+  
   useEffect(() => {
 
     let timer: number;

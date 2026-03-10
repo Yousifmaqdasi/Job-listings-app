@@ -1,12 +1,16 @@
 
 
 
-import type { DarkModeProps } from "../types/DarkModeType";
 import { Lightbulb } from "lucide-react";
+import { useThemeStore } from "../stores/themeStore";
 
-export const ThemeToggle = ({darkMode, setDarkMode}: DarkModeProps ) => {
+export const ThemeToggle = () => {
+
+  const darkMode = useThemeStore(state => state.darkMode)
+  const setDarkMode = useThemeStore(state => state.setDarkMode)
 
   return (
+
 
     <div>
         <button className="toggle-theme-btn" onClick={() => setDarkMode(!darkMode)}>

@@ -3,22 +3,20 @@
 
 import { useState, useEffect } from "react"
 import { FetchSavedJobs } from "../components/FetchSavedJobs"
-import type { Job } from "../types/JobType"
 import { Trash2, Search, ChevronRight } from "lucide-react"
 import happyBirdSvg from '../assets/undraw_happy-music_na4p.svg'
 import { Link } from "react-router"
 import { handleRemoveSavedJob } from "../components/ToggleSaveJob"
+import { useJobStore } from "../stores/jobStore"
 
 
-type Props = {
-  apiJobs: Job[]
-}
 
 
-const SavedPage = ({apiJobs}: Props) => {
+const SavedPage = () => {
 
   const [savedJobsId, setSavedJobs] = useState<string[]>([])
 
+  const jobs = useJobStore(state => state.jobs)
 
   useEffect(() => {
     const loadSavedJobs = async () => {
@@ -31,9 +29,8 @@ const SavedPage = ({apiJobs}: Props) => {
   }, [])
 
 
-  const savedJobs = apiJobs.filter(job => savedJobsId.includes(job.slug))
+  const savedJobs = jobs.filter(job => savedJobsId.includes(job.slug))
 
-  
 
   return (
     <>

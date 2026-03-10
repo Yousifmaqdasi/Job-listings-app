@@ -9,12 +9,8 @@ import { useNavigate } from "react-router";
 import { authenticate } from "../components/Authenticate";
 
 
-type Props = {
-  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean | null>>;
-}
 
-
-const SignUpPage = ({setIsAuthenticated}: Props) => {
+const SignUpPage = () => {
 
   const navigate = useNavigate()
 
@@ -37,7 +33,7 @@ const SignUpPage = ({setIsAuthenticated}: Props) => {
         throw new Error('Sign up failed');
       }
 
-      await authenticate({setIsAuthenticated})
+      await authenticate()
       navigate('/dashboard')
     } 
     
