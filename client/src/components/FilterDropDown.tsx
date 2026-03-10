@@ -1,13 +1,12 @@
 
 
 
-import { useEffect, useState } from "react"
+import { Fragment, useEffect, useState } from "react"
 import { useJobStore } from "../stores/jobStore"
+import { useJobCategoriesStore } from "../stores/jobStore"
 
+import { useJobFilters } from "../stores/jobStore"
 
-type Props = {
-    jobCategories?: string[]
-}
 
 
 export const LocationDropDown = () => {
@@ -15,6 +14,7 @@ export const LocationDropDown = () => {
     const [locations, setLocations] = useState<string[]>([])
 
     const jobs = useJobStore(state => state.jobs)
+    const setLocation = useJobFilters(state => state.setLocation)
 
     useEffect(() => {
         const jobLocations: string[] = []
@@ -27,16 +27,16 @@ export const LocationDropDown = () => {
         setLocations(jobLocations)
     }, [jobs])
 
-    console.log(locations)
+
 
     return(
         <div className="location-dropdown filter-dropdown">
             <ul>
                 {locations.map(location => (
-                    <>
-                        <li key={location}>{location}</li>
-                        <hr className="dropdown-hr" />
-                    </>
+                    <Fragment key={location}>
+                    <li onClick={() => setLocation(location)} >{location}</li>
+                    <span className="dropdown-hr"></span>
+                    </Fragment>
                 ))}
             </ul>
         </div>
@@ -51,6 +51,7 @@ export const ContractTypeDropDown = () => {
     const [contractType, setContractType] = useState<string[]>([])
 
     const jobs = useJobStore(state => state.jobs)
+    const setContract = useJobFilters(state => state.setContract)
 
     useEffect(() => {
         const jobContractType: string[] = []
@@ -66,13 +67,14 @@ export const ContractTypeDropDown = () => {
     }, [jobs])
 
     return(
-        <div className="contract-dropdown filter-dropdown">
+         <div className="contract-dropdown filter-dropdown">
             <ul>
                 {contractType.map(contract => (
-                    <>
-                        <li key={contract}>{contract}</li>
-                        <hr className="dropdown-hr" />
-                    </>
+                    <Fragment key={contract}>
+                    <li onClick={() => setContract(contract)}>{contract}</li>
+                    <span className="dropdown-hr"></span>
+                    </Fragment>
+
                 ))}
             </ul>
         </div>
@@ -81,16 +83,20 @@ export const ContractTypeDropDown = () => {
 
 
 
-export const IndustryDropDown = ({jobCategories}: Props) => {
+export const IndustryDropDown = () => {
+
+    const jobCategories = useJobCategoriesStore(state => state.jobCategories)
+    const setCategory = useJobFilters(state => state.setCategory)
 
     return(
         <div className="industry-dropdown filter-dropdown">
             <ul>
                 {jobCategories?.map(category => (
-                    <>
-                        <li key={category}>{category}</li>
-                        <hr className="dropdown-hr" />
-                    </>
+                    <Fragment key={category}>
+                    <li onClick={() => setCategory(category)}>{category}</li>
+                    <span className="dropdown-hr"></span>
+                    </Fragment>
+
                 ))}
             </ul>
         </div>

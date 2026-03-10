@@ -62,3 +62,27 @@ export const useViewCategories = create<ViewCategories> ((set) => ({
 }))
 
 
+
+
+type JobFilters = {
+  location: string
+  setLocation: (value: string) => void
+
+  contract: string
+  setContract: (value: string) => void
+
+  category: string
+  setCategory: (value: string) => void
+}
+
+
+export const useJobFilters = create<JobFilters>((set) => ({
+  location: "",
+  setLocation: (value) => set({location: value}),
+
+  contract: "",
+  setContract: (value) => set({contract: value}),
+
+  category: "",
+  setCategory: (value) => set({category: value})
+}))

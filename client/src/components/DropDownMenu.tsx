@@ -16,11 +16,9 @@ const DropDownMenu = ({ setDropDownIsOpen}: Props) => {
     <div className="dropdown-menu">
         <ul>
             <li><ThemeToggle /></li>
-            <hr className="dropdown-hr" />
+            <span className="dropdown-hr"></span>
             <li>
-              <SignoutButton 
-                setDropDownIsOpen={setDropDownIsOpen}>
-              </SignoutButton>
+              <SignoutButton setDropDownIsOpen={setDropDownIsOpen}></SignoutButton>
             </li>
         </ul>
         

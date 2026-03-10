@@ -4,13 +4,12 @@ import { useState } from "react";
 import { Search, ChevronDown } from "lucide-react";
 import { LocationDropDown, ContractTypeDropDown, IndustryDropDown } from "./FilterDropDown";
 import { useJobSearchStore } from "../stores/jobStore";
-import { useJobCategoriesStore } from "../stores/jobStore";
-
+import { useJobFilters } from "../stores/jobStore";
+import { X } from "lucide-react";
 
 const JobSearchBar = () => {
 
   const setSearchJob = useJobSearchStore(state => state.setSearchJob)
-  const jobCategories = useJobCategoriesStore(state => state.jobCategories)
 
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -18,6 +17,10 @@ const JobSearchBar = () => {
   };
 
   const [openDropDown, setOpenDropDown] = useState<string>()
+
+  const location = useJobFilters(state => state.location)
+  const contract = useJobFilters(state => state.contract)
+  const category = useJobFilters(state => state.category)
   
 
   return (
@@ -43,7 +46,13 @@ const JobSearchBar = () => {
 
           {openDropDown === "location" && <LocationDropDown />}
           {openDropDown === "contract" && <ContractTypeDropDown />}
-          {openDropDown === "industry" && <IndustryDropDown jobCategories={jobCategories}/>}
+          {openDropDown === "industry" && <IndustryDropDown />}
+
+           <div className="chosen-filters-div">
+            <div>{location} <X/> </div>
+            <div>{contract} <X/></div>
+            <div>{category} <X/></div>
+          </div>
 
         </div>
 

@@ -837,9 +837,6 @@ input, a, button{
   background: var(--bg-input);
 }
 
-.dropdown-hr{
-    border: 0.5px solid var(--border-main);
-}
 
 .hero-section div p{
     margin: 1.5rem 0;
@@ -1032,15 +1029,20 @@ input, a, button{
     padding: 0;
 }
 
-.filter-dropdown li{
+.filter-dropdown ul li {
     padding: 0.75rem 1rem;
-    cursor: pointer;
 }
 
 .filter-dropdown li:hover{
     background: var(--bg-input);
 }
 
-.dropdown-hr{
-    border: 0.5px solid var(--border-main);
+.dropdown-hr {
+  display: block;
+  height: 1px;
+  background-color: var(--border-main);
+}
+
+.chosen-filters-div{
+    
 }

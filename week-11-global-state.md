@@ -13,7 +13,7 @@
 - **Zustand** – Lättviktigt bibliotek för globalt state
 - **Auth-state** – Hantera inloggningsstatus i hela applikationen
 - **Jämförelse med Context API** – Förstå skillnader och användningsområden -->
-
+<!-- 
 ## Uppgift
 
 ### 1. Hantera auth-state i frontend
@@ -25,14 +25,14 @@
      - `login(user, token)` – Spara användare och token vid inloggning.
      - `logout()` – Rensa användare och token vid utloggning.
    - Persistera token i `localStorage` så att användaren förblir inloggad vid sidomladdning.
-   - Visa/dölj UI-element baserat på om användaren är inloggad (t.ex. visa "Logga ut" istället för "Logga in").
+   - Visa/dölj UI-element baserat på om användaren är inloggad (t.ex. visa "Logga ut" istället för "Logga in"). -->
 
-### 2. Skydda routes i frontend
+<!-- ### 2. Skydda routes i frontend
    - Skapa en `ProtectedRoute`-komponent som:
      - Kontrollerar om användaren är inloggad via auth-storen.
      - Redirectar till `/signin` om användaren inte är inloggad.
      - Renderar barn-komponenten om användaren är inloggad.
-   - Använd `ProtectedRoute` för sidor som kräver inloggning (t.ex. skapa jobb, mina jobb).
+   - Använd `ProtectedRoute` för sidor som kräver inloggning (t.ex. skapa jobb, mina jobb). -->
 
 ### 3. Implementera avancerad filtrering med useReducer
    - Skapa en reducer för filter-state med actions:

@@ -31,7 +31,6 @@ export const ProtectedRouteAuthenticated = () => {
     return null
   }
 
-
   if(isAuthenticated) {
     return <Navigate to={"dashboard"}/>
   }

@@ -25,6 +25,7 @@ const AppRoutes = ({
     <>
     
       <Routes>
+
         <Route element={<ProtectedRouteNotAuthenticated/>}>
           <Route path="myjobs" element={<SavedPage />} />
           <Route path="dashboard" element={ <DashboardPage />}/>
@@ -36,8 +37,7 @@ const AppRoutes = ({
           <Route path="signin" element={<SignInPage/>} />
         </Route>
 
-        <Route path="jobs" element={<JobsPage 
-        loading={loading} />}/>
+        <Route path="jobs" element={<JobsPage loading={loading} />}/>
         <Route path="jobs/:id" element={<JobPage />}/>
         
         <Route path="*" element={<NotFoundPage/>}></Route>

@@ -11,8 +11,6 @@ type Props = {
 
 const JobsPage = ({ loading}: Props) => {
 
-  
-
   return (
 
     <>

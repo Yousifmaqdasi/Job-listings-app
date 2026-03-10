@@ -100,7 +100,6 @@ function App() {
   <div className="main-container">
 
     <NavBar />
-
     <AppRoutes 
     loading={loading} 
     />
