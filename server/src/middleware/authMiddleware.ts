@@ -20,8 +20,8 @@ export const authenticate = (req: AuthRequest, res: Response, next: NextFunction
         if(!secret) throw new Error('JWT secret not defined')
 
         const decoded = jwt.verify(token, secret) as {userId: number}
-
         const userId = decoded.userId
+
         if (!userId) return res.status(401).json({ message: "Invalid token payload" });
 
         req.userId = userId

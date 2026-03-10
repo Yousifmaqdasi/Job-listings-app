@@ -8,8 +8,9 @@ import { db } from "../database";
 import { usersTable } from "../database/schemas/userSchema";
 import { eq } from "drizzle-orm";
 import { notFound } from "../errors/httpErrors";
-import { generateAuthTokens } from "../utils/generateAuthTokens";
+import { generateAccessToken, generateRefreshToken } from "../utils/generateAuthTokens";
 import { clearAuthTokens } from "../utils/clearAuthTokens";
+import jwt from 'jsonwebtoken'
 
 
 interface AuthRequest extends Request {
@@ -48,7 +49,8 @@ export const registerUser = async (req: Request, res: Response, next: NextFuncti
 
         if(newUser.length === 0) return res.status(409).json({message: 'User already exists'})
 
-        generateAuthTokens(res, newUser[0].id)
+        generateAccessToken(res, newUser[0].id)
+        generateRefreshToken(res, newUser[0].id)
         
         res.status(201).json(newUser[0])
     } 
@@ -88,9 +90,10 @@ export const loginUser = async (req: Request, res: Response, next: NextFunction)
 
         if(!passwordMatch) return res.status(400).json({message: 'Invalid credentials'})
 
-        generateAuthTokens(res, user.id)
+        generateAccessToken(res, user.id)
+        generateRefreshToken(res, user.id)
 
-        res.json({ message: "Logged in successfully" })
+        res.json({ message: "Logged in successfully", firstName: user.firstName })
     } 
     
     catch (error) {
@@ -132,5 +135,32 @@ export const getMe = async (req: AuthRequest, res: Response, next: NextFunction)
 
     catch (error) {
         next(error) 
+    }
+}
+
+
+
+export const refreshToken = (req: Request, res: Response, next: NextFunction) => {
+
+    try {
+        const refreshToken = req.cookies.refreshToken
+        
+        if(!refreshToken) return res.status(401).json({message: "Not Authorized"})
+
+        const secret = process.env.JWT_REFRESH_TOKEN_SECRET
+        if(!secret) throw new Error('JWT secret not defined')
+            
+        const decoded = jwt.verify(refreshToken, secret) as {userId: number}
+        const userId = decoded.userId
+
+        if (!userId) return res.status(401).json({ message: "Invalid token payload" });
+
+        generateAccessToken(res, userId)
+
+        res.json({message: "Token was refreshed"})  
+    } 
+    
+    catch (error) {
+        next(error)
     }
 }

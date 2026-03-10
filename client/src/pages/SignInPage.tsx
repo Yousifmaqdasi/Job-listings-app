@@ -7,6 +7,7 @@ import { signInFormSchema, type SignInForm } from "../schemas/FormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { authenticate } from "../components/Authenticate";
 
 
 type Props = {
@@ -42,7 +43,8 @@ const SignInPage = ({ setIsAuthenticated }: Props) => {
         return
       }
 
-      setIsAuthenticated(true)
+      await authenticate({ setIsAuthenticated })
+
       navigate('/dashboard')
     } 
     

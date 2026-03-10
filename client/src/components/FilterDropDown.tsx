@@ -30,7 +30,7 @@ export const LocationDropDown = ({jobs}: Props) => {
     console.log(locations)
 
     return(
-        <div className="filter-dropdown">
+        <div className="location-dropdown filter-dropdown">
             <ul>
                 {locations.map(location => (
                     <>
@@ -64,7 +64,7 @@ export const ContractTypeDropDown = ({jobs}: Props) => {
     }, [jobs])
 
     return(
-        <div className="filter-dropdown">
+        <div className="contract-dropdown filter-dropdown">
             <ul>
                 {contractType.map(contract => (
                     <>
@@ -82,7 +82,7 @@ export const ContractTypeDropDown = ({jobs}: Props) => {
 export const IndustryDropDown = ({jobCategories}: Props) => {
 
     return(
-        <div className="filter-dropdown">
+        <div className="industry-dropdown filter-dropdown">
             <ul>
                 {jobCategories?.map(category => (
                     <>

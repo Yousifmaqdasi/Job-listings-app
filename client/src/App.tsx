@@ -7,7 +7,7 @@ import type { Job } from "./types/JobType";
 import AppRoutes from "./routing/AppRoutes";
 import NavBar from "./components/NavBar";
 import { useSearchParams } from "react-router-dom";
-import Authenticate from "./components/Authenticate";
+import {authenticate} from "./components/Authenticate";
 
 
 function App() {
@@ -17,7 +17,7 @@ function App() {
   const [currentPage, setCurrentPage] = useState<number>(pageFromUrl);
   const [searchJob, setSearchJob] = useState("");
   const [loading, setLoading] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(localStorage.getItem("darkMode") === "true");
   const [jobs, setJobs] = useState<Job[]>([]);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null)
   const [jobCategories, setJobCategories] = useState<string[]>([])
@@ -25,7 +25,8 @@ function App() {
   
   
   useEffect(() => {
-    Authenticate(setIsAuthenticated)
+    
+    authenticate({setIsAuthenticated})
   }, [])
 
 
@@ -61,6 +62,7 @@ function App() {
 
   useEffect(() => {
     document.body.className = darkMode ? "" : "light-mode";
+    localStorage.setItem("darkMode", darkMode.toString())
   }, [darkMode]);
 
 

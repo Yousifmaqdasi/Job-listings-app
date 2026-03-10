@@ -6,6 +6,7 @@ import {useForm, type SubmitHandler} from 'react-hook-form';
 import { signUpformSchema, type SignUpForm } from "../schemas/FormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router";
+import { authenticate } from "../components/Authenticate";
 
 
 type Props = {
@@ -36,9 +37,8 @@ const SignUpPage = ({setIsAuthenticated}: Props) => {
         throw new Error('Sign up failed');
       }
 
-      setIsAuthenticated(true)
+      await authenticate({setIsAuthenticated})
       navigate('/dashboard')
-      
     } 
     
     catch (error) {

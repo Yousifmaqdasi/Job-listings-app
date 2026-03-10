@@ -1,16 +1,18 @@
-# Vecka 11 – Global state-hantering med useReducer och Zustand
+
+
+<!-- # Vecka 11 – Global state-hantering med useReducer och Zustand
 
 ## User stories
 - Som användare vill jag kunna filtrera jobb efter flera villkor (t.ex. kategori, ort, fritext), så att jag snabbt hittar relevanta jobbansökningar.
 - Som användare vill jag att mina filterinställningar och inloggningsstatus ska gälla oavsett vilken sida jag är på, så att jag slipper ställa in samma saker flera gånger.
 - Som användare vill jag bli omdirigerad till inloggningssidan om jag försöker nå en skyddad sida utan att vara inloggad.
-- Som utvecklare vill jag strukturera komplex state-hantering på ett tydligt och underhållbart sätt.
+- Som utvecklare vill jag strukturera komplex state-hantering på ett tydligt och underhållbart sätt. -->
 
-## Teknikfokus
+<!-- ## Teknikfokus
 - **useReducer** – Hantera komplex state-logik med actions och reducer
 - **Zustand** – Lättviktigt bibliotek för globalt state
 - **Auth-state** – Hantera inloggningsstatus i hela applikationen
-- **Jämförelse med Context API** – Förstå skillnader och användningsområden
+- **Jämförelse med Context API** – Förstå skillnader och användningsområden -->
 
 ## Uppgift
 

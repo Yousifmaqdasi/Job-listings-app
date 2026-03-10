@@ -16,9 +16,8 @@ const JobSearchBar = ({ setSearchJob, jobs, jobCategories }: SearchBarProps) => 
     setSearchJob(e.target.value);
   };
 
-  const [locationFilterIsOpen, setLocationFilterIsOpen] = useState(false)
-  const [contractFilterIsOpen, setContractFilterIsOpen] = useState(false)
-  const [industryFilterIsOpen, setIndustryFilterIsOpen] = useState(false)
+  const [openDropDown, setOpenDropDown] = useState<string>()
+  
 
   return (
     <>
@@ -36,14 +35,14 @@ const JobSearchBar = ({ setSearchJob, jobs, jobCategories }: SearchBarProps) => 
           </div>
 
           <div className="filter-settings">
-            <div onClick={() => setLocationFilterIsOpen(prev => !prev)} className="filter-item">Location <ChevronDown/></div>
-            <div onClick={() => setContractFilterIsOpen(prev => !prev)} className="filter-item">Contract Type <ChevronDown/></div>
-            <div onClick={() => setIndustryFilterIsOpen(prev => !prev)} className="filter-item">Industry <ChevronDown/></div>
+            <div onClick={() => setOpenDropDown(prev => prev === "location" ? "" : "location")} className="filter-item">Location <ChevronDown/></div>
+            <div onClick={() => setOpenDropDown(prev => prev === "contract" ? "" : "contract")} className="filter-item">Contract Type <ChevronDown/></div>
+            <div onClick={() => setOpenDropDown(prev => prev === "industry" ? "" : "industry")} className="filter-item">Industry <ChevronDown/></div>
           </div>
 
-          {locationFilterIsOpen && <LocationDropDown jobs={jobs}/>}
-          {contractFilterIsOpen && <ContractTypeDropDown jobs={jobs}/>}
-          {industryFilterIsOpen && <IndustryDropDown jobCategories={jobCategories}/>}
+          {openDropDown === "location" && <LocationDropDown jobs={jobs}/>}
+          {openDropDown === "contract" && <ContractTypeDropDown jobs={jobs}/>}
+          {openDropDown === "industry" && <IndustryDropDown jobCategories={jobCategories}/>}
 
         </div>
 

@@ -4,18 +4,14 @@ import { Response } from "express"
 import jwt from 'jsonwebtoken';
 
 
-export const generateAuthTokens = (res: Response, userId: number ) => {
+
+
+export const generateAccessToken = (res: Response, userId: number ) => {
     
     const accessToken = jwt.sign(
         {userId: userId},
         process.env.JWT_ACCESS_TOKEN_SECRET!,
-        {expiresIn: '30m'}
-    )
-    
-    const refreshToken = jwt.sign(
-        {userId: userId},
-        process.env.JWT_REFRESH_TOKEN_SECRET!,
-        {expiresIn: '14d'}
+        {expiresIn: '1m'}
     )
 
     res.cookie("accessToken", accessToken, {
@@ -24,6 +20,16 @@ export const generateAuthTokens = (res: Response, userId: number ) => {
         sameSite: "lax",
         maxAge: 30 * 60 * 1000
     })
+}
+
+
+export const generateRefreshToken = (res: Response, userId: number ) => {
+    
+   const refreshToken = jwt.sign(
+        {userId: userId},
+        process.env.JWT_REFRESH_TOKEN_SECRET!,
+        {expiresIn: '14d'}
+    )
 
     res.cookie("refreshToken", refreshToken, {
         httpOnly: true,
@@ -32,3 +38,7 @@ export const generateAuthTokens = (res: Response, userId: number ) => {
         maxAge: 14 * 24 * 60 * 60 * 1000
     })
 }
+
+
+
+

@@ -25,7 +25,8 @@ const SignoutButton = ({ setIsAuthenticated, setDarkMode, setDropDownIsOpen }: P
       if (!response.ok) {
         throw new Error("Could not logout");
       }
-
+      
+      localStorage.removeItem("firstName");
       setIsAuthenticated(false);
       setDarkMode(false)
       setDropDownIsOpen(false)
