@@ -2,6 +2,7 @@
 
 import JobList from "../components/JobList";
 import JobSearchBar from "../components/JobSearchBar";
+import FilterSettings from "../components/FilterSettings";
 
 
 type Props = {
@@ -19,6 +20,7 @@ const JobsPage = ({ loading}: Props) => {
       ) : (
         <>
           <JobSearchBar />
+          <FilterSettings/>
           <JobList />
         </>
 

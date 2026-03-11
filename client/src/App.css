@@ -199,6 +199,7 @@ body{
     align-items: center;
     gap: 1rem;
     justify-content: center;
+    flex-direction: column;
 }
 
 .no-jobs, .job-not-found{
@@ -997,9 +998,10 @@ input, a, button{
     cursor: pointer;
 }
 
-.search-field-container{
+.filter-settings{
     position: relative;
 }
+
 
 .filter-dropdown{
     position: absolute;
@@ -1044,5 +1046,40 @@ input, a, button{
 }
 
 .chosen-filters-div{
-    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.chosen-filter{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
+    border-radius: 0.2rem;
+
+}
+
+.chosen-filter.light {
+  background: #E8F1FF;
+  color: #1D4ED8;
+  border: 1px solid #3B82F6;
+}
+
+.chosen-filter.dark {
+  background: #3F1D1D;
+  color: #FCA5A5;
+  border: 1px solid #EF4444;
+}
+
+.remove-filter{
+    cursor: pointer;
+}
+
+.filter-dropdown-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
 }
