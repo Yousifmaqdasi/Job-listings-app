@@ -1,7 +1,7 @@
 
 
 
-import { Search } from "lucide-react";
+
 import { useJobSearchStore } from "../stores/jobStore";
 
 const JobSearchBar = () => {

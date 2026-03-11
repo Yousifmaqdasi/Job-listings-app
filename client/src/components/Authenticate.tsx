@@ -2,9 +2,6 @@
 
 
 
-
-
-
 const getMe = () =>
     fetch("http://localhost:3000/api/auth/me", {
         credentials: "include",
