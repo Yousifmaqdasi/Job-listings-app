@@ -12,6 +12,7 @@ const JobSearchBar = () => {
     setSearchJob(e.target.value);
   };
 
+
   return (
     <>
       <div>
@@ -22,8 +23,7 @@ const JobSearchBar = () => {
 
         <div className="search-field-container">
           <div className="job-input">
-            <input onChange={handleInputChange} type="text"placeholder="Enter job title or company name"/>
-            <p className="search-bar-search">Search <Search className="search-bar-icon"/></p>
+            <input onChange={handleInputChange} type="text" placeholder="Enter job title or company name"/>
           </div>
         </div>
       </div>

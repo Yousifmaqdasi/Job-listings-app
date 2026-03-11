@@ -8,19 +8,16 @@ import { useJobStore, useJobSearchStore } from "../stores/jobStore";
 
 
 
-
-
 const JobList = () => {
 
   const jobs = useJobStore(state => state.jobs)
   const searchJob = useJobSearchStore(state => state.searchJob)
   
-
-  const filteredJobs = jobs.filter(
-    (job) => 
-      job.title.toLowerCase().includes(searchJob.toLowerCase()) || 
-      job.company_name.toLowerCase().includes(searchJob.toLowerCase())
+  const searchedJob = jobs.filter(job => 
+    job.title.toLowerCase().includes(searchJob.toLowerCase()) || 
+    job.company_name.toLowerCase().includes(searchJob.toLowerCase())
   );
+
 
   return (
 
@@ -28,7 +25,7 @@ const JobList = () => {
         {jobs.length === 0 ? <p className="no-jobs">No Jobs Available</p> : 
 
         <div className="card-container">
-          {filteredJobs.map(job => (<JobItem key={job.slug} job={job}/>))}
+          {searchedJob.map(job => (<JobItem key={job.slug} job={job}/>))}
           <NextPrevPage />
         </div>
         }

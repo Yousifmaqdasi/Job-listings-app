@@ -159,33 +159,22 @@ body{
     margin-bottom: 0.8rem;
 }
 
-.job-input input{
-    border: none;
-    background: transparent;
-    color: var(--text-main);
-    padding: 0 1.05rem;
-    width: 25rem;
+.job-input input {
+  width: 32rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid #e3e6eb;
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
 }
+
 
 .job-input input::placeholder, .sign-up-form input::placeholder{
     color: var(--text-muted);
     font-size: 0.95rem;
-}
-
-.search-bar-search{
-    padding: 0.7rem;
-    border-radius: 0.1rem 0.35rem 0.35rem 0.1rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.95rem;
-    background-color: var(--search-button-bc);
-    color: var(--search-button-color);
-}
-
-.search-bar-icon{
-    width: 1.2rem;
 }
 
 .search-field-container{
@@ -1090,7 +1079,7 @@ input, a, button{
     align-items: center;
     cursor: pointer;
     gap: 0.5rem;
-    color: #eb2929;
+    color: #f05353;
     font-size: 1.05rem;
 }
 

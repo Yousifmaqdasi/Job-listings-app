@@ -57,7 +57,12 @@ return (
             <div onClick={() => setFilterDropDown(filterDropDown === "location" ? "" : "location")} className="filter-item">Location <ChevronDown/></div>
             <div onClick={() => setFilterDropDown(filterDropDown === "contract" ? "" : "contract")} className="filter-item">Contract Type <ChevronDown/></div>
             <div onClick={() => setFilterDropDown(filterDropDown === "industry" ? "" : "industry")} className="filter-item">Industry <ChevronDown/></div>
-            <div onClick={() => resetFilters()} className="reset-filters">Reset All <RotateCcw className="reset-icon"/></div>
+            {
+            (location || contract || category) && 
+            <div onClick={() => resetFilters()} className="reset-filters">Reset  
+                <RotateCcw className="reset-icon"/>
+            </div>
+            }
 
             {filterDropDown === "location" && <LocationDropDown />}
             {filterDropDown === "contract" && <ContractTypeDropDown />}
