@@ -45,12 +45,12 @@
   - ...eller andra fält som finns i ditt JSON-data/API
 - Storen ska alltid ha:
   - `textFilter` – Fritextsökning på valfria textfält -->
-  - `clearFilters()` – Återställ alla filter
+  <!-- - `clearFilters()` – Återställ alla filter
 - Skapa en `FilterPanel`-komponent med inputfält för varje filter
 - Konsumera storen i olika komponenter:
   - `FilterPanel` – Uppdaterar filter
   - `JobList` – Läser filter och visar filtrerade jobb
-  - `Header` – Visar antal aktiva filter (valfritt)
+  - `Header` – Visar antal aktiva filter (valfritt) -->
 
 ### 4. Behåll Theme Context
 - Låt tidigare Theme Context (dark/light mode) ligga kvar

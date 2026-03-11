@@ -86,3 +86,20 @@ export const useJobFilters = create<JobFilters>((set) => ({
   category: "",
   setCategory: (value) => set({category: value})
 }))
+
+
+
+
+type filterDropDown = {
+  filterDropDown: string
+  setFilterDropDown: (value: string) => void
+}
+
+
+export const useFilterDropDown = create<filterDropDown> ((set) => ({
+  filterDropDown: "",
+  setFilterDropDown: (value) => set({filterDropDown: value})
+})) 
+
+
+

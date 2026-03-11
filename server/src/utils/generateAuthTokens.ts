@@ -11,7 +11,7 @@ export const generateAccessToken = (res: Response, userId: number ) => {
     const accessToken = jwt.sign(
         {userId: userId},
         process.env.JWT_ACCESS_TOKEN_SECRET!,
-        {expiresIn: '1m'}
+        {expiresIn: '30m'}
     )
 
     res.cookie("accessToken", accessToken, {

@@ -1075,6 +1075,7 @@ input, a, button{
 
 .remove-filter{
     cursor: pointer;
+    width: 1.3rem;
 }
 
 .filter-dropdown-container{
@@ -1083,3 +1084,18 @@ input, a, button{
     align-items: center;
     gap: 1.5rem;
 }
+
+.reset-filters{
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 0.5rem;
+    color: #eb2929;
+    font-size: 1.05rem;
+}
+
+.reset-icon{
+    width: 1.2rem;
+}
+
+
