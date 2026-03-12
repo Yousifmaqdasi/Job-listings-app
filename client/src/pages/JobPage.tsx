@@ -4,8 +4,8 @@
 import type { Job } from "../types/JobType";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
-import { usePageStore } from "../stores/pageStore";
-
+import { useAuthStore } from "../stores/authStore";
+import { useSearchParams } from "react-router";
 
 
 const JobPage = () => {
@@ -15,8 +15,10 @@ const JobPage = () => {
   const { id } = useParams();
   const [jobNotFound, setJobNotFound] = useState(false)
   const navigate = useNavigate()
-
-  const currentPage = usePageStore(state => state.currentPage)
+  const isAuthenticated = useAuthStore(state => state.isAuthenticated)
+  
+  const [searchParams] = useSearchParams();
+  const page = Number(searchParams.get("page")) || 1;
 
   
   useEffect(() => {
@@ -28,17 +30,17 @@ const JobPage = () => {
         try {
           setLoading(true)
 
-            const response = await fetch(`http://localhost:3000/api/jobs/${id}?page=${currentPage}`);
-            
-            if (!response.ok) {
-                setJob(null)
-                setJobNotFound(true)
+            const response = await fetch(`http://localhost:3000/api/jobs/${id}?page=${page}`);
 
-               timer = setTimeout(() => {
-                  navigate('/')
-                }, 2000);
-                return
-            }
+            if (!response.ok) {
+              setJob(null)
+              setJobNotFound(true)
+
+              timer = setTimeout(() => {
+                navigate(isAuthenticated ? '/dashboard' : '/home')
+              }, 2000);
+              return
+          }
             
             const data = await response.json();
             setJob(data);
@@ -56,7 +58,7 @@ const JobPage = () => {
 
     return () => clearTimeout(timer)
 
-  }, [id, currentPage, navigate]);
+  }, [id, navigate, page, isAuthenticated]);
 
 
 

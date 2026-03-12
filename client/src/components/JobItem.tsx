@@ -10,6 +10,8 @@ import { FetchSavedJobs } from "./FetchSavedJobs";
 import { formatDistanceToNowStrict } from "date-fns";
 import { useAuthStore } from "../stores/authStore";
 
+import { useSearchParams } from "react-router";
+
 
 type JobProps = {
     job: Job;
@@ -22,6 +24,9 @@ const JobItem = ({job}: JobProps) => {
     const date = formatDistanceToNowStrict(new Date(job.created_at * 1000), { addSuffix: true })
 
     const isAuthenticated = useAuthStore(state => state.isAuthenticated)
+
+    const [searchParams] = useSearchParams();
+    const page = Number(searchParams.get("page")) || 1;
     
 
     useEffect(() => {
@@ -69,7 +74,7 @@ const JobItem = ({job}: JobProps) => {
 
 
                 <div className="job-apply-container">
-                    <Link className="apply-button" to={`/jobs/${job.slug}`}>
+                    <Link className="apply-button" to={`/jobs/${job.slug}?page=${page}`}>
                     <ChevronRight/>View Details
                     </Link>
                     {isAuthenticated &&

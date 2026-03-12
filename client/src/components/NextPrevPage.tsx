@@ -2,28 +2,30 @@
 
 
 import { MoveLeft, MoveRight } from "lucide-react";
-import { usePageStore } from "../stores/pageStore";
+import { useSearchParams } from "react-router";
 
 
 const NextPrevPage = () => {
 
-  const setCurrentPage = usePageStore(state => state.setCurrentPage)
-  const currentPage = usePageStore(state => state.currentPage)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const page = Number(searchParams.get("page") || 1)
   
-  const handleNextPageClick = () => {
-    setCurrentPage(currentPage + 1)
-  }
-  
-  const handlePreviousPageClick = () => {
-    setCurrentPage(currentPage === 1 ? 1 : currentPage - 1)
-  }
+  const nextPage = () => {
+    setSearchParams({ page: String(page + 1) });
+  };
+
+  const prevPage = () => {
+    if (page > 1) {
+      setSearchParams({ page: String(page - 1) });
+    }
+  };
   
   
   return (
     <>
       <div className="prev-next-page-btns">
-          <button className="page-btn" onClick={handlePreviousPageClick}><MoveLeft/> Previous page</button>
-          <button className="page-btn" onClick={handleNextPageClick}>Next page <MoveRight/></button>
+          <button className="page-btn" onClick={prevPage}><MoveLeft/> Previous page</button>
+          <button className="page-btn" onClick={nextPage}>Next page <MoveRight/></button>
       </div>
     </>
   )

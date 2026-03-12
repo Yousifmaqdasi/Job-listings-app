@@ -6,7 +6,7 @@ import { Briefcase, Settings} from "lucide-react";
 import DropDownMenu from "./DropDownMenu";
 import { useState } from "react";
 import { useAuthStore } from "../stores/authStore";
-import { usePageStore } from "../stores/pageStore";
+import { useSearchParams } from "react-router-dom";
 
 
 
@@ -15,7 +15,9 @@ const NavBar = () => {
   const [dropDownIsOpen, setDropDownIsOpen] = useState(false)
   
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
-  const currentPage = usePageStore(state => state.currentPage)
+
+  const [searchParams] = useSearchParams()
+  const page = Number(searchParams.get("page") || 1)
   
   return (
 
@@ -31,7 +33,7 @@ const NavBar = () => {
           
           <ul className="nav">
             <li>
-              <NavLink to={`/jobs?page=${currentPage}`}>Jobs</NavLink>
+              <NavLink to={`/jobs?page=${page}`}>Jobs</NavLink>
             </li>
             
             {!isAuthenticated && 
