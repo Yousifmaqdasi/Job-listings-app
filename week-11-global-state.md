@@ -52,29 +52,56 @@
   - `JobList` – Läser filter och visar filtrerade jobb
   - `Header` – Visar antal aktiva filter (valfritt) -->
 
-### 4. Behåll Theme Context
+<!-- ### 4. Behåll Theme Context
 - Låt tidigare Theme Context (dark/light mode) ligga kvar
-- Detta visar skillnaden mellan Context API och Zustand i samma app – Context passar bra för saker som sällan uppdateras (t.ex. tema), medan Zustand passar bättre för state som uppdateras ofta och delas mellan många komponenter
+- Detta visar skillnaden mellan Context API och Zustand i samma app – Context passar bra för saker som sällan uppdateras (t.ex. tema), medan Zustand passar bättre för state som uppdateras ofta och delas mellan många komponenter -->
 
 ## Teori och reflektionsfrågor
 
 ### Lokal vs global state
 - När räcker lokal state (komponent-nivå) i React?
+När datan inte används eller behöver återanvändas i många komponenter. 
+
 - Vilka problem uppstår när man behöver dela state mellan många komponenter?
+Propdrilling. Man måste skicka data genom andra komponenter. Man skriver då extra onödg kod som gör det svårare att läsa och underhålla senare. Varje gång man andrar staten, så behöver man ändra i varje komponent som använder den
+
 - Vad är "prop drilling" och varför är det problematiskt?
+Skicka data med props genom komponenter som egentligen kanske inte ens behöver själva datan. Om vi till exemepel har state i App.tsx och vill att JobCard.tsx ska använda staten, då kan det se ut så här App → Page → JobList → JobCard. Det blir bara onödig kod
 
 ### Context API vs Zustand
 - Vilka fördelar och nackdelar har Context API?
+
+Fördelar: 
+Bra för globalt state
+
+Nackdelar: 
+Onödiga re-renders
+Sämre för komplex state
+
+
 - Vilka fördelar har ett dedikerat state management-bibliotek som Zustand?
+
+Fördelar: 
+Bra och enkel syntax
+Utmärkt för globalt state
+Mindre boilerplate än till ex. redux
+Bättre prestanda
+
 - När är det motiverat att införa globalt state i ett projekt?
+När många komponenter behöver använda sig av samma state. Till exemepl för auth, användare och tema
 
 ### Auth-state i frontend
 - Varför är det viktigt att hantera auth-state reaktivt (inte bara läsa från `localStorage`)?
-- Hur säkerställer man att skyddade routes verkligen är skyddade?
-- Vad händer om en token går ut medan användaren är aktiv i appen?
+För att UI kanske inte är syncad med state om man läser direkt från localStorage. Om man istälet använder state med Zustand så uppdatteras state och UI tillsammans
 
-## Extrauppgifter
+- Hur säkerställer man att skyddade routes verkligen är skyddade?
+Man kan skapa en ProtectedRoute och skydda routsen genom att kolla om användaren är autentiserad med auth-state
+
+- Vad händer om en token går ut medan användaren är aktiv i appen?
+API kommer att svara med statuskod 401 (Not Authorized) och kommer att logga ut användaren och skicka tillbaka till login sida om inte refresh token finns
+
+<!-- ## Extrauppgifter
 - Lägg till "favoritjobb" eller "sparade jobb" i Zustand-storen
 - Implementera automatisk utloggning när JWT-token går ut
 - Använd Zustand devtools-middleware för att logga state-ändringar
-- Visa antal aktiva filter i `Header`
+- Visa antal aktiva filter i `Header` -->

@@ -36,16 +36,16 @@ export const getApiJobs = async (req: Request, res: Response, next: NextFunction
 
 
 export const getApiJobsById = async (req: Request, res: Response, next: NextFunction) => {
-  
-  const page = Number(req.query.page) || 1
-  const id = req.params.id
+    
+    const page = req.query.page || "1"
+    const id = req.params.id
 
 
   try {
       const response  = await fetch(`https://www.arbeitnow.com/api/job-board-api?page=${page}`)
       
       if (!response.ok) {
-          return next(new Error('API request failed'))
+        return next(new Error('API request failed'))
       }
       
       const data = await response.json()
@@ -56,6 +56,8 @@ export const getApiJobsById = async (req: Request, res: Response, next: NextFunc
           return next(new Error("Invalid API response"));
       }
 
+      if(!id) return 
+      
       const job = validatedData.data?.data.find((job: Job) => job.slug === id)
 
       if(!job) return next(notFound('No job was found'))

@@ -65,7 +65,7 @@ const JobPage = () => {
   return (
     <>
     {jobNotFound ? (
-      <p className="job-not-found">The site you’re trying to access is not available. You will be redirected to the homepage</p>
+      <p className="job-not-found">The job you’re trying to access is currently not available. You will be redirected to the homepage</p>
       ) : loading ? (
         <p className="loading-p">Loading...</p>
       ) : (
