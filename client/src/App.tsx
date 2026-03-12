@@ -5,46 +5,45 @@ import "./App.css";
 import { useState, useEffect } from "react";
 import AppRoutes from "./routing/AppRoutes";
 import NavBar from "./components/NavBar";
-import { useSearchParams } from "react-router-dom";
 import {authenticate} from "./components/Authenticate";
 import { useThemeStore } from "./stores/themeStore";
 import { useJobStore, useJobCategoriesStore, useViewCategories } from "./stores/jobStore";
-import { usePageStore } from "./stores/pageStore";
 import { useAuthStore } from "./stores/authStore";
+import { useSearchParams } from "react-router";
+import { useLocation } from "react-router";
+
 
 function App() {
 
-  const [searchParams, setSearchParams] = useSearchParams();
-  const pageFromUrl = Number(searchParams.get("page")) || 1;
   const [loading, setLoading] = useState(false);
 
   const jobs = useJobStore(state => state.jobs)
   const setJobs = useJobStore(state => state.setJobs)
   const darkMode = useThemeStore(state => state.darkMode)
-  const currentPage = usePageStore(state => state.currentPage)
-  const setCurrentPage = usePageStore(state => state.setCurrentPage)
   const setJobCategories = useJobCategoriesStore(state => state.setJobCategories)
   const showAllCategories = useViewCategories(state => state.showAllCategories)
-  const setIsAuthenticated = useAuthStore.getState().setIsAuthenticated
+  const setIsAuthenticated = useAuthStore(state => state.setIsAuthenticated)
 
-  
+  const [searchParams] = useSearchParams();
+  const page = Number(searchParams.get("page")) || 1;
+  const location = useLocation();
+
+
   useEffect(() => {
     authenticate(setIsAuthenticated)
   }, [])
-  
-  
-  useEffect(() => {
-    setCurrentPage(pageFromUrl);
-  }, [pageFromUrl, setCurrentPage]);
 
 
   useEffect(() => {
+    
+    if (!location.pathname.startsWith("/jobs")) return;
+    
     const fetchJobs = async () => {
 
       try {
         setLoading(true)
 
-        const response = await fetch(`http://localhost:3000/api/jobs?page=${currentPage}`)
+        const response = await fetch(`http://localhost:3000/api/jobs?page=${page}`)
 
         if(!response.ok) {
           throw new Error(`Request failed: ${response.status}`)
@@ -63,7 +62,7 @@ function App() {
       }
     }
     fetchJobs()
-  },[currentPage])
+  },[page, location.pathname])
   
 
 
@@ -72,13 +71,6 @@ function App() {
     localStorage.setItem("darkMode", String(darkMode))
   }, [darkMode]);
 
-
-
-  useEffect(() => {
-  if (window.location.pathname === "/jobs") {
-    setSearchParams({ page: currentPage.toString() });
-  }
-}, [currentPage, setSearchParams]);
 
 
   useEffect(() => {
