@@ -4,8 +4,6 @@ import { Response } from "express"
 import jwt from 'jsonwebtoken';
 
 
-
-
 export const generateAccessToken = (res: Response, userId: number ) => {
     
     const accessToken = jwt.sign(

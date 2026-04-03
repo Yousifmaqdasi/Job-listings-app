@@ -82,7 +82,6 @@ export const loginUser = async (req: Request, res: Response, next: NextFunction)
         .where(eq(usersTable.email, email))
 
         const user = userInfo[0]
-
         
         if(!user) return res.status(400).json({message: 'Invalid credentials'})
             
@@ -103,7 +102,7 @@ export const loginUser = async (req: Request, res: Response, next: NextFunction)
 
 
 
-export const logOutUser = (req: AuthRequest, res: Response, next: NextFunction) => {
+export const logOutUser = (req: AuthRequest, res: Response) => {
 
     clearAuthTokens(res)
 
@@ -144,7 +143,6 @@ export const refreshToken = (req: Request, res: Response, next: NextFunction) =>
 
     try {
         const refreshToken = req.cookies.refreshToken
-        
         if(!refreshToken) return res.status(401).json({message: "Not Authorized"})
 
         const secret = process.env.JWT_REFRESH_TOKEN_SECRET
