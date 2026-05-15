@@ -1,11 +1,32 @@
 # Job Chaser
 
+## Screenshots
+
+### Landing Page
+
 ![Landing page](./assets/landing-page.png)
+
+### Register Page
+
 ![Register page](./assets/register-page.png)
+
+### Dashboard
+
 ![Dashboard page](./assets/dashboard.png)
+
+### Dark Mode Dashboard
+
 ![Dark dashboard page](./assets/dashboard-dark.png)
+
+### Jobs Page
+
 ![Jobs page](./assets/job-listing.png)
+
+### Saved Jobs
+
 ![Saved jobs page](./assets/saved-jobs.png)
+
+---
 
 A full-stack job listings application built with React, TypeScript, Node.js, and Express.
 
