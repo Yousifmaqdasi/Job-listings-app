@@ -1,6 +1,3 @@
-
-
-
 import { create } from "zustand";
 
 type ThemeStore = {
@@ -10,7 +7,7 @@ type ThemeStore = {
 
 export const useThemeStore = create<ThemeStore>((set) => ({
   darkMode: localStorage.getItem("darkMode") === "true",
-  
+
   setDarkMode: (value) => {
     localStorage.setItem("darkMode", value.toString());
     set({ darkMode: value });

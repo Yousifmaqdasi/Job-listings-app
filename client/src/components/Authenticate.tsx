@@ -1,24 +1,17 @@
-
-
-
-
 const getMe = () =>
-    fetch("http://localhost:3000/api/auth/me", {
-        credentials: "include",
-    }
-)
-
+  fetch("http://localhost:3000/api/auth/me", {
+    credentials: "include",
+  });
 
 const refreshToken = () =>
-    fetch("http://localhost:3000/api/auth/refresh", {
-        method: "POST",
-        credentials: "include",
-    }
-)
+  fetch("http://localhost:3000/api/auth/refresh", {
+    method: "POST",
+    credentials: "include",
+  });
 
-
-export const authenticate = async (setIsAuthenticated: (value: boolean | null) => void) => {
-
+export const authenticate = async (
+  setIsAuthenticated: (value: boolean | null) => void,
+) => {
   try {
     let response = await getMe();
 
@@ -33,7 +26,6 @@ export const authenticate = async (setIsAuthenticated: (value: boolean | null) =
     const user = await response.json();
     localStorage.setItem("firstName", user.firstName);
     setIsAuthenticated(true);
-
   } catch {
     setIsAuthenticated(false);
   }

@@ -1,21 +1,12 @@
-
-
-
 import { Router } from "express";
 
-import { 
-    getJobs, 
-    addJob, 
-    removeJob 
-} 
-from "../controllers/userJobsController";
+import { getJobs, addJob, removeJob } from "../controllers/userJobsController";
 
 import { authenticate } from "../middleware/authMiddleware";
 
+export const jobRouter = Router();
 
-export const jobRouter = Router()
-
-jobRouter.use(authenticate)
+jobRouter.use(authenticate);
 
 jobRouter.get("/", getJobs);
 jobRouter.post("/", addJob);

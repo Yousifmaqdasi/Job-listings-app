@@ -1,5 +1,3 @@
-
-
 import { Routes, Route } from "react-router-dom";
 import LandingPage from "../pages/LandingPage";
 import SignUpPage from "../pages/SignUpPage";
@@ -9,38 +7,34 @@ import JobsPage from "../pages/JobsPage";
 import JobPage from "../pages/JobPage";
 import SavedPage from "../pages/SavedJobsPage";
 import DashboardPage from "../pages/DashboardPage";
-import { ProtectedRouteNotAuthenticated, ProtectedRouteAuthenticated } from "./ProtectedRoute";
-
+import {
+  ProtectedRouteNotAuthenticated,
+  ProtectedRouteAuthenticated,
+} from "./ProtectedRoute";
 
 type Props = {
   loading: boolean;
 };
 
-const AppRoutes = ({
-  loading,
-}: Props) => {
-
-
+const AppRoutes = ({ loading }: Props) => {
   return (
     <>
-    
       <Routes>
-
-        <Route element={<ProtectedRouteNotAuthenticated/>}>
+        <Route element={<ProtectedRouteNotAuthenticated />}>
           <Route path="myjobs" element={<SavedPage />} />
-          <Route path="dashboard" element={ <DashboardPage />}/>
+          <Route path="dashboard" element={<DashboardPage />} />
         </Route>
 
-        <Route element={<ProtectedRouteAuthenticated/>}>
-          <Route path="home" element={ <LandingPage />}/>
+        <Route element={<ProtectedRouteAuthenticated />}>
+          <Route path="home" element={<LandingPage />} />
           <Route path="signup" element={<SignUpPage />} />
-          <Route path="signin" element={<SignInPage/>} />
+          <Route path="signin" element={<SignInPage />} />
         </Route>
 
-        <Route path="jobs" element={<JobsPage loading={loading} />}/>
-        <Route path="jobs/:id" element={<JobPage />}/>
-        
-        <Route path="*" element={<NotFoundPage/>}></Route>
+        <Route path="jobs" element={<JobsPage loading={loading} />} />
+        <Route path="jobs/:id" element={<JobPage />} />
+
+        <Route path="*" element={<NotFoundPage />}></Route>
       </Routes>
     </>
   );

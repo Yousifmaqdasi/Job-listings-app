@@ -1,29 +1,24 @@
-
-
 import ThemeToggle from "./ThemeToggle";
 import SignoutButton from "./SignoutButton";
 
-
 type Props = {
-  setDropDownIsOpen: React.Dispatch<React.SetStateAction<boolean>>
-}
+  setDropDownIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+};
 
-
-const DropDownMenu = ({ setDropDownIsOpen}: Props) => {
-
+const DropDownMenu = ({ setDropDownIsOpen }: Props) => {
   return (
-    
     <div className="dropdown-menu">
-        <ul>
-            <li><ThemeToggle /></li>
-            <span className="dropdown-hr"></span>
-            <li>
-              <SignoutButton setDropDownIsOpen={setDropDownIsOpen}></SignoutButton>
-            </li>
-        </ul>
-        
+      <ul>
+        <li>
+          <ThemeToggle />
+        </li>
+        <span className="dropdown-hr"></span>
+        <li>
+          <SignoutButton setDropDownIsOpen={setDropDownIsOpen}></SignoutButton>
+        </li>
+      </ul>
     </div>
-  )
-}
+  );
+};
 
-export default DropDownMenu
+export default DropDownMenu;

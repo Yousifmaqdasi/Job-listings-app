@@ -1,36 +1,33 @@
-
-
-import z from 'zod'
+import z from "zod";
 
 const updateUserSchema = z.object({
-
-    firstName: z
+  firstName: z
     .string()
     .trim()
-    .min(2, 'First name must be at least 2 characters')
-    .max(40, 'Too long! First name must be 40 characters or less')
-    .regex(/^[A-Za-z]+$/, 'First name can only contain letters'),
+    .min(2, "First name must be at least 2 characters")
+    .max(40, "Too long! First name must be 40 characters or less")
+    .regex(/^[A-Za-z]+$/, "First name can only contain letters"),
 
-    lastName: z
+  lastName: z
     .string()
     .trim()
-    .min(2, 'Last name must be at least 2 characters')
-    .max(40, 'Too long! Last name must be 40 characters or less')
-    .regex(/^[A-Za-z]+$/, 'Last name can only contain letters'),
-    
-    email: z
-    .email()
-    .trim(),
+    .min(2, "Last name must be at least 2 characters")
+    .max(40, "Too long! Last name must be 40 characters or less")
+    .regex(/^[A-Za-z]+$/, "Last name can only contain letters"),
 
-    phoneNumber: z
+  email: z.email().trim(),
+
+  phoneNumber: z
     .string()
     .trim()
     .min(8, "Enter a valid phone number")
     .max(15, "Enter a valid phone number")
-    .regex(/^\+[1-9]\d{7,14}$/, 'Phone number must start with + and contain only digits')
-})
+    .regex(
+      /^\+[1-9]\d{7,14}$/,
+      "Phone number must start with + and contain only digits",
+    ),
+});
 
 export const validateUpdateUserSchema = (data: unknown) => {
-    return updateUserSchema.safeParse(data)
-}
-
+  return updateUserSchema.safeParse(data);
+};

@@ -1,17 +1,11 @@
-
-
-
-
 import { useJobSearchStore } from "../stores/jobStore";
 
 const JobSearchBar = () => {
-
-  const setSearchJob = useJobSearchStore(state => state.setSearchJob)
+  const setSearchJob = useJobSearchStore((state) => state.setSearchJob);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchJob(e.target.value);
   };
-
 
   return (
     <>
@@ -23,7 +17,11 @@ const JobSearchBar = () => {
 
         <div className="search-field-container">
           <div className="job-input">
-            <input onChange={handleInputChange} type="text" placeholder="Enter job title or company name"/>
+            <input
+              onChange={handleInputChange}
+              type="text"
+              placeholder="Enter job title or company name"
+            />
           </div>
         </div>
       </div>
